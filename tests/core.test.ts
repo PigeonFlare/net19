@@ -68,7 +68,7 @@ test('theme stylesheets follow the styling-rule contract', () => {
   }
 });
 
-const ROOT_HAS_ALLOWED = new Set(['aol.css', 'booking.css', 'costco.css', 'discord.css', 'donorbox.css', 'glauncher.css', 'gmeet.css', 'instagram.css', 'linkedin.css', 'nih.css', 'shutterstock.css', 'tiktok.css', 'twitter.css', 'ubereats.css', 'weather.css', 'wechat.css', 'yahoo.css']);
+const ROOT_HAS_ALLOWED = new Set(['aol.css', 'booking.css', 'costco.css', 'discord.css', 'donorbox.css', 'glauncher.css', 'gmeet.css', 'instagram.css', 'linkedin.css', 'nih.css', 'shutterstock.css', 'tiktok.css', 'twitter.css', 'ubereats.css', 'wechat.css', 'yahoo.css']);
 test('no theme puts a descendant :has() on html or body, which recalculates the whole page on every change', () => {
   assert.deepEqual(rootHasSelectors('html:has(.a) b{x:1} html:has(> body.x){x:1} body[data-x]:has(video){x:1} html { &:has(.y) { x:1 } } div:has(.a){x:1} @media (min-width:1px){body:has(.z){x:1}}'),
     ['html:has(.a) b', 'body[data-x]:has(video)', '&:has(.y)', 'body:has(.z)']);

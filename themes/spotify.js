@@ -8,13 +8,26 @@ globalThis.net19Theme = {
 };
 (() => {
   if (location.hostname !== 'support.spotify.com') return;
-  const fix = () => { if (globalThis.net19Lang?.() === 'en') for (const f of document.querySelectorAll('[class*="EntryPoint_textareaWrapper"] textarea')) if (f.placeholder !== 'Search') f.placeholder = 'Search'; };
+  const hints = () => {
+    const want = new Set();
+    for (const input of document.querySelectorAll('input[data-testid="search-input"]')) for (let el = input.nextElementSibling; el; el = el.nextElementSibling) if (el.localName === 'div' && !el.querySelector('[role="listbox"], [role="option"]')) want.add(el);
+    for (const el of document.querySelectorAll('[data-n19-sp-hint]')) if (!want.has(el)) el.removeAttribute('data-n19-sp-hint');
+    for (const el of want) if (!el.hasAttribute('data-n19-sp-hint')) el.setAttribute('data-n19-sp-hint', '');
+  };
+  const fix = () => { hints(); if (globalThis.net19Lang?.() === 'en') for (const f of document.querySelectorAll('[class*="EntryPoint_textareaWrapper"] textarea')) if (f.placeholder !== 'Search') f.placeholder = 'Search'; };
   const start = () => { fix(); new MutationObserver(fix).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['placeholder'] }); };
   net19.onBody(start);
 })();
 (() => {
   if (location.hostname !== 'open.spotify.com') return;
+  const hints = () => {
+    const want = new Set();
+    for (const input of document.querySelectorAll('input[data-testid="search-input"]')) for (let el = input.nextElementSibling; el; el = el.nextElementSibling) if (el.localName === 'div' && !el.querySelector('[role="listbox"], [role="option"]')) want.add(el);
+    for (const el of document.querySelectorAll('[data-n19-sp-hint]')) if (!want.has(el)) el.removeAttribute('data-n19-sp-hint');
+    for (const el of want) if (!el.hasAttribute('data-n19-sp-hint')) el.setAttribute('data-n19-sp-hint', '');
+  };
   const fix = () => {
+    hints();
     for (const b of document.querySelectorAll('[data-testid="action-bar-row"] [data-testid="play-button"]')) {
       const inner = b.firstElementChild;
       if (!inner) continue;

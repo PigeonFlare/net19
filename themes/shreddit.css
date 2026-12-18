@@ -72,8 +72,8 @@ reddit-header-large a#create-post:hover { background: var(--n19-hover) !importan
 #right-sidebar-contents { width: 100% !important; min-width: 0 !important; max-width: 100% !important; }
 #right-sidebar-contents > :not(script) { max-width: 100% !important; box-sizing: border-box !important; overflow-wrap: anywhere; }
 main#main-content shreddit-feed, main#main-content shreddit-feed > article, main#main-content :is(shreddit-post, shreddit-ad-post) { max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important; }
-#subgrid-container:has(shreddit-post[view-context="CommentsPage"]) { max-width: 1600px !important; }
-#subgrid-container .main-container:has(> main shreddit-post[view-context="CommentsPage"]) main#main-content { flex: 1 1 0 !important; width: auto !important; min-width: 0 !important; max-width: none !important; }
+#subgrid-container:is([data-n19-rd-pdp], shreddit-post[view-context="CommentsPage"]:where([data-n19-never])) { max-width: 1600px !important; }
+#subgrid-container .main-container:is([data-n19-rd-pdpmain], main shreddit-post[view-context="CommentsPage"]:where([data-n19-never])) main#main-content { flex: 1 1 0 !important; width: auto !important; min-width: 0 !important; max-width: none !important; }
 
 main#main-content > div.my-xs, main#main-content > div.flex:has(> shreddit-sort-dropdown), main#main-content > div:has(> shreddit-async-loader[bundlename="shreddit_sort_dropdown"]) {
   background: var(--n19-card) !important; border: 1px solid var(--n19-border) !important; border-radius: 4px !important; margin: 0 0 16px !important; padding: 10px 12px !important; }
@@ -232,7 +232,7 @@ reddit-header-large #expand-user-drawer-button:hover { background: transparent !
 reddit-header-large #expand-user-drawer-button [data-n19-caret] { display: flex; color: var(--n19-action); }
 reddit-header-large #expand-user-drawer-button rpl-icon { color: var(--n19-action) !important; }
 
-#subgrid-container:has(.main-container > main > div > shreddit-async-loader[bundlename="shreddit_sort_dropdown"]) { padding-top: 0 !important; }
+#subgrid-container:is([data-n19-rd-sort], .main-container > main > div > shreddit-async-loader[bundlename="shreddit_sort_dropdown"]:where([data-n19-never])) { padding-top: 0 !important; }
 #subgrid-container .main-container:has(> main > div > shreddit-async-loader[bundlename="shreddit_sort_dropdown"]) { position: relative !important; padding-top: 60px !important; }
 #subgrid-container main#main-content > div:has(> shreddit-async-loader[bundlename="shreddit_sort_dropdown"]) {
   position: absolute !important; top: 0 !important; left: 0 !important; right: 0 !important; height: 40px !important; margin: 0 !important; padding: 0 !important;
@@ -271,7 +271,7 @@ shreddit-app { padding-top: 49px !important; }
 reddit-header-large nav > div.h-\[40px\] { padding: 0 !important; height: 48px !important; align-items: center !important; }
 reddit-header-large nav > div.h-\[40px\] > div { position: static !important; height: 36px !important; align-items: flex-start !important; overflow: visible !important; }
 reddit-header-large nav > div.h-\[40px\] > div > div { width: 100% !important; max-width: 690px !important; margin: 0 auto !important; }
-#subgrid-container:has(.main-container > main > div > shreddit-async-loader[bundlename="shreddit_sort_dropdown"]) { gap: 0 !important; }
+#subgrid-container:is([data-n19-rd-sort], .main-container > main > div > shreddit-async-loader[bundlename="shreddit_sort_dropdown"]:where([data-n19-never])) { gap: 0 !important; }
 
 #subgrid-container:has(> .search-results-navigation-masthead-desktop) { padding-top: 0 !important; }
 .masthead.search-results-navigation-masthead-desktop { position: relative !important; top: 0 !important; z-index: 3 !important; border: 0 !important; margin: 0 !important; }
@@ -337,8 +337,8 @@ shreddit-comment .comment-action-row-hl { display: none !important; }
 #subgrid-container main#main-content > div:has(> shreddit-async-loader[bundlename="shreddit_sort_dropdown"])::before,
 .masthead.search-results-navigation-masthead-desktop::before, search-results-page-tabs div[slot="filters"]::before {
   content: ''; position: absolute; top: 0; bottom: var(--n19-band-extra, 0px); left: -100vmax; right: -100vmax; background: var(--n19-card); z-index: -1; pointer-events: none; }
-.main-container:has(.search-results-filter-spacer-desktop) > #right-sidebar-container { }
-.main-container:has(.search-results-filter-spacer-desktop) [data-testid="search-results-sticky-sidebar"] { top: 68px !important; max-height: calc(100vh - 68px) !important; }
+.main-container:is([data-n19-rd-filters], .search-results-filter-spacer-desktop:where([data-n19-never])) > #right-sidebar-container { }
+.main-container:is([data-n19-rd-filters], .search-results-filter-spacer-desktop:where([data-n19-never])) [data-testid="search-results-sticky-sidebar"] { top: 68px !important; max-height: calc(100vh - 68px) !important; }
 aside.subreddit-right-rail-community-info faceplate-tracker[noun="menu_click"] > a[class~="button-secondary"] { background: transparent !important; border: 1px solid var(--n19-blue) !important; border-radius: 4px !important;
   color: var(--n19-blue) !important; font: 700 12px/16px var(--n19-font) !important; letter-spacing: .5px !important; text-transform: uppercase !important; }
 aside.subreddit-right-rail-community-info faceplate-tracker[noun="menu_click"] > a[class~="button-secondary"]:hover { background: var(--n19-hover) !important; }
@@ -432,7 +432,7 @@ html[data-net19-mode="dark"] :is([data-n19-about-subscribe], [data-n19-about-cre
 main#main-content > :is(shreddit-feed-error-banner, faceplate-loader) { display: block !important; }
 #right-sidebar-container { padding: 0 !important; box-sizing: border-box !important; }
 shreddit-feed > shreddit-ad-post:not([data-n19-classic]) { margin: 0 0 10px !important; }
-main#main-content:has(shreddit-feed) { gap: 0 !important; row-gap: 0 !important; }
+main#main-content:is([data-n19-rd-feed], shreddit-feed:where([data-n19-never])) { gap: 0 !important; row-gap: 0 !important; }
 #right-sidebar-container, #right-sidebar-contents { scrollbar-gutter: auto !important; }
 main#main-content div:has(> shreddit-feed) > div.my-xs:not(:has(*)) { margin: 0 !important; }
 #right-sidebar-contents :is([data-n19-idcard], [data-n19-premium], [data-n19-about], aside.right-rail-popular-communities, aside.subreddit-right-rail-community-info > div > div.px-md), #right-sidebar-container .legal-links { border: 0 !important; }
@@ -443,8 +443,8 @@ shreddit-post[view-context="CommentsPage"][subreddit-prefixed-name^="r/"] #pdp-c
 [data-n19-card] { display: block !important; overflow: hidden !important; margin: 0 0 16px !important; padding: 0 12px 8px !important; background: var(--n19-card) !important; border: 0 !important; border-radius: 4px !important; box-sizing: border-box !important; max-width: 100% !important; }
 [data-n19-card] [data-n19-card-title] { margin: 0 -12px 4px !important; padding: 12px 12px 0 !important; color: var(--n19-text) !important; font: 700 10px/16px var(--n19-font) !important; letter-spacing: .5px !important; text-transform: uppercase !important; }
 [data-n19-card] :is(img, video) { max-width: 100%; }
-#subgrid-container:has(#search-results-page-tabgroup) { max-width: 1600px !important; }
-#subgrid-container:has(#search-results-page-tabgroup) .main-container main#main-content { flex: 1 1 0 !important; width: auto !important; min-width: 0 !important; max-width: none !important; }
+#subgrid-container:is([data-n19-rd-search], #search-results-page-tabgroup:where([data-n19-never])) { max-width: 1600px !important; }
+#subgrid-container:is([data-n19-rd-search], #search-results-page-tabgroup:where([data-n19-never])) .main-container main#main-content { flex: 1 1 0 !important; width: auto !important; min-width: 0 !important; max-width: none !important; }
 .masthead.search-results-navigation-masthead-desktop::before, search-results-page-tabs div[slot="filters"]::before { content: none !important; }
 .masthead.search-results-navigation-masthead-desktop { background: transparent !important; }
 .masthead.search-results-navigation-masthead-desktop > :is([data-n19-search-head], div) { position: relative; }
@@ -462,7 +462,7 @@ search-results-page-tabs div[slot="filters"] > div > * { margin: 0 !important; }
 search-results-page-tabs div[slot="filters"] [data-n19-bar-label="search"] { margin: 0 4px 0 0 !important; }
 search-results-page-tabs div[slot="filters"] search-sort-dropdown-menu { margin: 0 16px 0 0 !important; }
 main#main-content > div.search-results-filter-spacer-desktop { height: 16px !important; min-height: 16px !important; }
-.main-container:has(.search-results-filter-spacer-desktop) > #right-sidebar-container { margin-top: -44px !important; }
+.main-container:is([data-n19-rd-filters], .search-results-filter-spacer-desktop:where([data-n19-never])) > #right-sidebar-container { margin-top: -44px !important; }
 .masthead > div[data-n19-search-head][data-n19-search-head] { position: relative !important; padding: 20px 0 16px !important; }
 search-sort-dropdown-menu [slot="trigger-content"] { color: var(--n19-text) !important; font: 700 12px/16px var(--n19-font) !important; letter-spacing: .5px !important; text-transform: uppercase !important; }
 [data-n19-members] { color: var(--n19-meta) !important; font: 400 12px/16px var(--n19-font) !important; }
@@ -473,8 +473,8 @@ search-sort-dropdown-menu [slot="trigger-content"] { color: var(--n19-text) !imp
 [data-testid="search-results-sidebar"] :is([data-testid="search-community"], [data-testid="search-author"], [data-testid^="search-"]) :is(div, p, span) { min-width: 0 !important; }
 [data-testid="search-results-sidebar"] :is(p, span, div):not(:has(*)) { overflow: hidden !important; text-overflow: ellipsis !important; }
 main#main-content div:has(> [data-testid="profile-main"]) { display: none !important; }
-#subgrid-container:has(#profile-feed-tabgroup) { padding-top: 0 !important; }
-#subgrid-container .main-container:has(#profile-feed-tabgroup) { position: relative !important; padding-top: 100px !important; }
+#subgrid-container:is([data-n19-rd-profile], #profile-feed-tabgroup:where([data-n19-never])) { padding-top: 0 !important; }
+#subgrid-container .main-container:is([data-n19-rd-profilemain], #profile-feed-tabgroup:where([data-n19-never])) { position: relative !important; padding-top: 100px !important; }
 main#main-content div:has(> #profile-feed-tabgroup) { position: absolute !important; top: 0 !important; left: 0 !important; right: 0 !important; height: 40px !important; margin: 0 !important; padding: 0 !important;
   display: flex !important; align-items: stretch !important; background: transparent !important; border: 0 !important; border-radius: 0 !important; z-index: 2 !important; }
 main#main-content div:has(> #profile-feed-tabgroup)::before, main#main-content div:has(> #profile-feed-tabgroup) ~ div > div.my-xs:has(shreddit-layout-event-setter)::before {

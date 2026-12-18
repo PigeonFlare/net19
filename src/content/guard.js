@@ -96,7 +96,7 @@ import { rgba } from './color.js';
         for (let i = 0; i < d.length; i += 4) spread = Math.max(spread, Math.abs(lum([d[i], d[i + 1], d[i + 2]]) - m));
         if (spread > .12) return;
         tiles.set(url, mean);
-        dirty = true; soon(50);
+        everything = dirty = true; soon(50);
       } catch {}
     };
     img.src = url;
@@ -195,10 +195,10 @@ import { rgba } from './color.js';
   let blendDark = null, fades = new Map();
   const fadeOf = e => { if (!e || e === root || e.nodeType !== 1) return 1; let f = fades.get(e); if (f === undefined) { f = +getComputedStyle(e).opacity * fadeOf(up(e)); fades.set(e, f); } return f; };
   let textCache = null;
-  const textElements = () => {
-    if (textCache) return textCache;
-    const found = textCache = new Set();
-    const scopes = [document.body];
+  const textElements = () => textCache ||= textWithin([document.body]);
+  const textWithin = starts => {
+    const found = new Set();
+    const scopes = [...starts];
     for (let i = 0; i < scopes.length && found.size < 3000; i++) {
       const walker = document.createTreeWalker(scopes[i], NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
       for (let n = walker.nextNode(); n && found.size < 3000; n = walker.nextNode()) {
@@ -247,7 +247,17 @@ import { rgba } from './color.js';
     }
     inked.clear();
   };
-  const check = () => {
+  const INPUTS = 'input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=submit]):not([type=button]):not([type=image]):not([type=reset]), textarea';
+  const matching = (selector, added) => {
+    if (!added) return document.querySelectorAll(selector);
+    const found = new Set();
+    for (const node of added) {
+      if (node.matches(selector)) found.add(node);
+      for (const el of node.querySelectorAll(selector)) found.add(el);
+    }
+    return found;
+  };
+  const check = (added = null) => {
     if (!document.body) return;
     const now = [root.className, document.body.className, root.getAttribute('data-net19-mode'), root.getAttribute('data-net19-recolor'), root.hasAttribute('data-net19-settling'), document.styleSheets.length, document.adoptedStyleSheets.length].join('|');
     if (now !== context) { context = now; forget(); }
@@ -257,13 +267,13 @@ import { rgba } from './color.js';
     const changes = [];
     const dark = root.getAttribute('data-net19-mode') === 'dark';
     if (dark !== blendDark) { blendDark = dark; blendSeen = new WeakSet(); for (const e of document.querySelectorAll('[data-net19-blend]')) e.removeAttribute('data-net19-blend'); }
-    if (dark) for (const media of document.querySelectorAll('img, picture, video, canvas')) {
+    if (dark) for (const media of matching('img, picture, video, canvas', added)) {
       if (blendSeen.has(media)) continue;
       blendSeen.add(media);
       for (let e = media, i = 0; e && e !== root && i < 4; e = e.parentElement, i++) if (getComputedStyle(e).mixBlendMode === 'multiply') { e.setAttribute('data-net19-blend', ''); break; }
     }
     const blends = new Set();
-    for (const el of textElements()) {
+    for (const el of added ? textWithin(added) : textElements()) {
       const box = el.getBoundingClientRect();
       const offscreen = box.width < 2 || box.height < 2 || box.bottom < 0 || box.top > view.h || box.right < 0 || box.left > view.w;
       if (offscreen && !el.hasAttribute('data-net19-ink')) continue;
@@ -305,7 +315,7 @@ import { rgba } from './color.js';
       const lifted = lift(text, pt, inText, floor + .3, text[3] * fade, side);
       if (current !== lifted) changes.push([el, lifted]);
     }
-    for (const f of document.querySelectorAll('input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=submit]):not([type=button]):not([type=image]):not([type=reset]), textarea')) {
+    for (const f of matching(INPUTS, added)) {
       const box = f.getBoundingClientRect();
       if (box.width < 20 || box.height < 10 || box.bottom < 0 || box.top > view.h) continue;
       const style = getComputedStyle(f);
@@ -335,7 +345,7 @@ import { rgba } from './color.js';
         el.style.setProperty('color', paint, 'important'); el.style.setProperty('-webkit-text-fill-color', paint, 'important');
       }
     }
-    for (const svg of document.querySelectorAll('svg')) {
+    for (const svg of matching('svg', added)) {
       if (svg.closest('[data-net19-hidden], a[href] img, picture') || svg.parentElement?.closest('svg')) continue;
       const box = svg.getBoundingClientRect();
       if (box.width < 10 || box.height < 10 || box.width > 64 || box.height > 64 || box.bottom < 0 || box.top > view.h || box.right < 0 || box.left > view.w) continue;
@@ -381,7 +391,9 @@ import { rgba } from './color.js';
     }
   };
 
-  let dirty = true, timer = 0, lastRun = 0, cost = 0;
+  const FULL_PASS_MS = 3000;
+  const MAX_ADDED = 300;
+  let dirty = true, everything = true, fresh = new Set(), timer = 0, lastRun = 0, lastFull = -Infinity, cost = 0;
   const soon = (delay = 250) => {
     if (timer) return;
     timer = setTimeout(() => {
@@ -391,35 +403,43 @@ import { rgba } from './color.js';
       const wait = Math.max(600, cost * 6) - (performance.now() - lastRun);
       if (wait > 0) { soon(wait); return; }
       dirty = false; lastRun = performance.now();
-      (globalThis.requestIdleCallback || (f => f()))(() => { const began = performance.now(); protect(); check(); cost = performance.now() - began; lastRun = performance.now(); }, { timeout: 300 });
+      const full = everything || fresh.size > MAX_ADDED || performance.now() - lastFull >= FULL_PASS_MS;
+      const added = full ? null : [...fresh];
+      everything = false; fresh = new Set();
+      (globalThis.requestIdleCallback || (f => f()))(() => {
+        const began = performance.now();
+        if (full) { protect(); check(); lastFull = performance.now(); } else check(added.filter(node => node.isConnected));
+        cost = performance.now() - began; lastRun = performance.now();
+      }, { timeout: 300 });
     }, delay);
   };
+  const touched = (delay = 250) => { everything = dirty = true; soon(delay); };
   const start = () => {
     (document.head || root).append(inkSheet);
     hideLater(document.body);
     protect();
     new MutationObserver(records => {
-      let added = false;
+      let added = false, changed = false;
       for (const r of records) {
         if ((r.type === 'attributes' && r.target === root) || r.target === document.head || r.target.parentNode === document.head) continue;
         if (r.attributeName === 'aria-label' || r.attributeName === 'role') { if (later(r.target.getAttribute('aria-label'))) hideLater(r.target); continue; }
         if (r.type === 'childList') {
           textCache = null;
-          for (const n of r.addedNodes) { if (n.nodeType === 1) { hideLater(n); added = true; } }
+          for (const n of r.addedNodes) { if (n.nodeType === 1) { hideLater(n); fresh.add(n); added = true; } }
         }
-        else if (r.target === root || r.attributeName !== 'data-net19-ink') added = true;
+        else if (r.target === root || r.attributeName !== 'data-net19-ink') changed = true;
         if (r.type === 'attributes' && r.attributeName === 'placeholder' && ASKING.test(r.target.getAttribute('placeholder') || '')) hideLater(r.target.parentElement || r.target);
       }
-      if (added) { dirty = true; soon(); }
+      if (changed) touched(); else if (added) { dirty = true; soon(); }
     }).observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style', 'hidden', 'open', 'aria-expanded', 'placeholder', 'aria-label', 'role'] });
     new MutationObserver(records => {
       if (records.some(r => r.attributeName !== 'class' && r.attributeName !== 'data-net19-settling')) forget();
-      dirty = true; soon(50);
+      touched(50);
     }).observe(root, { attributes: true, attributeFilter: ['data-net19-mode', 'data-net19-recolor', 'data-net19-settling', 'class'] });
-    for (const type of ['pointerover', 'focusin', 'click', 'keyup']) addEventListener(type, () => { dirty = true; soon(); }, { capture: true, passive: true });
-    for (const type of ['transitionend', 'animationend']) addEventListener(type, () => { dirty = true; soon(200); }, { capture: true, passive: true });
-    addEventListener('scroll', () => { dirty = true; soon(300); }, { capture: true, passive: true });
-    addEventListener('load', () => { dirty = true; soon(100); }, { once: true });
+    for (const type of ['pointerover', 'focusin', 'click', 'keyup']) addEventListener(type, () => touched(), { capture: true, passive: true });
+    for (const type of ['transitionend', 'animationend']) addEventListener(type, () => touched(200), { capture: true, passive: true });
+    addEventListener('scroll', () => touched(300), { capture: true, passive: true });
+    addEventListener('load', () => touched(100), { once: true });
     soon(100);
   };
   if (document.body) start();

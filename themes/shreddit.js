@@ -650,7 +650,25 @@ globalThis.net19Theme = {
     const shown = href.replace(/^https?:\/\/(?:www\.)?/, '');
     title.append(make('a', { 'data-n19-domain': '', href, target: '_blank', rel: 'noopener nofollow ugc' }, shown.length > 20 ? shown.slice(0, 20) + '...' : shown));
   };
+  const HAS = [
+    ['data-n19-rd-pdp', '#subgrid-container:has(shreddit-post[view-context="CommentsPage"])'],
+    ['data-n19-rd-pdpmain', '.main-container:has(> main shreddit-post[view-context="CommentsPage"])'],
+    ['data-n19-rd-sort', '#subgrid-container:has(.main-container > main > div > shreddit-async-loader[bundlename="shreddit_sort_dropdown"])'],
+    ['data-n19-rd-filters', '.main-container:has(.search-results-filter-spacer-desktop)'],
+    ['data-n19-rd-feed', 'main#main-content:has(shreddit-feed)'],
+    ['data-n19-rd-search', '#subgrid-container:has(#search-results-page-tabgroup)'],
+    ['data-n19-rd-profile', '#subgrid-container:has(#profile-feed-tabgroup)'],
+    ['data-n19-rd-profilemain', '.main-container:has(#profile-feed-tabgroup)'],
+  ];
+  const marks = () => {
+    for (const [attr, selector] of HAS) {
+      const want = new Set(document.querySelectorAll(selector));
+      for (const el of document.querySelectorAll(`[${attr}]`)) if (!want.has(el)) el.removeAttribute(attr);
+      for (const el of want) if (!el.hasAttribute(attr)) el.setAttribute(attr, '');
+    }
+  };
   const scan = () => {
+    marks();
     const settings = /^\/settings(?:\/|$)/.test(location.pathname);
     if (settings !== document.documentElement.hasAttribute('data-n19-settings')) document.documentElement.toggleAttribute('data-n19-settings', settings);
     for (const post of document.querySelectorAll('shreddit-post, shreddit-ad-post')) {

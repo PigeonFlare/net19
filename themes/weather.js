@@ -3,3 +3,7 @@ globalThis.net19Theme = {
   detect: () => document.documentElement.classList.contains('dark') ? 'dark' : 'light',
   watch: ['class'],
 };
+net19.watch(() => {
+  const root = document.documentElement, on = !!document.querySelector('main#main-content-wrapper > header');
+  if (root.hasAttribute('data-n19-wx-hero') !== on) root.toggleAttribute('data-n19-wx-hero', on);
+});
