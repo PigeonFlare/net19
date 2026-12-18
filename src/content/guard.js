@@ -200,12 +200,10 @@ import { rgba } from './color.js';
     const found = textCache = new Set();
     const scopes = [document.body];
     for (let i = 0; i < scopes.length && found.size < 3000; i++) {
-      const walker = document.createTreeWalker(scopes[i], NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, {
-        acceptNode: n => n.nodeType === 1 ? (n.shadowRoot ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP) : n.nodeValue.trim().length > 1 ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP,
-      });
+      const walker = document.createTreeWalker(scopes[i], NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
       for (let n = walker.nextNode(); n && found.size < 3000; n = walker.nextNode()) {
-        if (n.nodeType === 1) { if (scopes.length < 400) scopes.push(n.shadowRoot); }
-        else { const parent = n.parentElement || (n.parentNode && n.parentNode.host); if (parent) found.add(parent); }
+        if (n.nodeType === 1) { if (n.shadowRoot && scopes.length < 400) scopes.push(n.shadowRoot); }
+        else if (n.nodeValue.trim().length > 1) { const parent = n.parentElement || (n.parentNode && n.parentNode.host); if (parent) found.add(parent); }
       }
     }
     return found;
@@ -266,10 +264,12 @@ import { rgba } from './color.js';
     }
     const blends = new Set();
     for (const el of textElements()) {
+      const box = el.getBoundingClientRect();
+      const offscreen = box.width < 2 || box.height < 2 || box.bottom < 0 || box.top > view.h || box.right < 0 || box.left > view.w;
+      if (offscreen && !el.hasAttribute('data-net19-ink')) continue;
       if (el.closest('script, style, noscript, [data-net19-hidden]')) continue;
       if (el.closest(':disabled, [aria-disabled="true"]')) { if (el.hasAttribute('data-net19-ink')) changes.push([el, null]); continue; }
-      const box = el.getBoundingClientRect();
-      if (box.width < 2 || box.height < 2 || box.bottom < 0 || box.top > view.h || box.right < 0 || box.left > view.w) continue;
+      if (offscreen) continue;
       for (let e = el, i = 0; e && e !== root && i < 12; e = up(e), i++) {
         const { blend } = layer(e);
         if ((dark && blend === 'multiply') || (!dark && blend === 'screen')) { if (!e.hasAttribute('data-net19-blend')) blends.add(e); }

@@ -26,8 +26,8 @@ html[data-n19-yt="www"], html[data-n19-yt="www"] ytd-app, html[data-n19-yt="www"
 html[data-n19-yt="www"] {
   & ytd-app { background: var(--n19-page) !important; }
   & :is(ytd-app, tp-yt-iron-dropdown, ytd-popup-container, tp-yt-paper-dialog) :is(input, button, textarea, a, span, div, h1, h2, h3, yt-formatted-string) { font-family: Roboto, Arial, sans-serif !important; }
-  & ytd-watch-flexy, & ytd-app:has(ytd-watch-flexy:not([hidden])) #page-manager { background: var(--n19-watch) !important; }
-  & ytd-app:has(ytd-watch-flexy:not([hidden])) { background: var(--n19-watch) !important; }
+  & ytd-watch-flexy, &[data-n19-yt-watch] body ytd-app #page-manager { background: var(--n19-watch) !important; }
+  &[data-n19-yt-watch] body ytd-app { background: var(--n19-watch) !important; }
 
   & #masthead-container #background, & ytd-masthead #background, & ytd-masthead { background: var(--n19-bar) !important; }
   & #masthead-container { border-bottom: 0 !important; box-shadow: none !important; }

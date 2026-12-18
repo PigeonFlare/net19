@@ -104,6 +104,35 @@ export function compileTheme(css) {
   return out.join('\n') + '\n';
 }
 
+export function rootHasSelectors(css) {
+  const found = [];
+  const compounds = (selector) => { const out = [[]]; selector.children.forEach((n) => n.type === 'Combinator' ? out.push([]) : out.at(-1).push(n)); return out; };
+  const isRoot = (compound, parentIsRoot) => {
+    let anchored = false;
+    for (const n of compound) {
+      if (n.type === 'TypeSelector' && /^(?:html|body)$/i.test(n.name)) anchored = true;
+      else if (n.type === 'PseudoClassSelector' && n.name === 'root') anchored = true;
+      else if (n.type === 'NestingSelector') anchored = parentIsRoot;
+      else if (!(n.type === 'PseudoClassSelector' && n.name === 'has') && n.type !== 'AttributeSelector' && n.type !== 'ClassSelector') return false;
+    }
+    return anchored;
+  };
+  const descends = (has) => has.children?.first?.children.some((arg) => arg.children.first?.type !== 'Combinator' || arg.children.first.name === ' ');
+  const visit = (block, parentIsRoot) => block.children.forEach((node) => {
+    if (node.type === 'Atrule' && node.block) return visit(node.block, parentIsRoot);
+    if (node.type !== 'Rule' || node.prelude.type !== 'SelectorList') return;
+    let ruleIsRoot = false;
+    node.prelude.children.forEach((selector) => {
+      const parts = compounds(selector);
+      if (parts.length === 1 && isRoot(parts[0], parentIsRoot)) ruleIsRoot = true;
+      for (const compound of parts) if (isRoot(compound, parentIsRoot) && compound.some(n => n.type === 'PseudoClassSelector' && n.name === 'has' && descends(n))) found.push(csstree.generate(selector));
+    });
+    visit(node.block, ruleIsRoot);
+  });
+  visit(csstree.parse(css, { parseValue: false, parseCustomProperty: false }), false);
+  return found;
+}
+
 const BUNDLED_FONT = /url\("fonts\/([a-z0-9-]+\.woff2)"\)/g;
 export async function inlineFonts(css, root) {
   const names = [...new Set([...css.matchAll(BUNDLED_FONT)].map(match => match[1]))];

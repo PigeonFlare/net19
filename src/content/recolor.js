@@ -527,7 +527,9 @@ export function createRecolor(theme) {
 
   const baseRules = () => {
     const canvas = target === 'dark' ? 'rgb(24, 24, 24)' : 'rgb(255, 255, 255)';
-    const bare = reading(() => [root, document.body].every(n => !n || (rgba(getComputedStyle(n).backgroundColor) || [0, 0, 0, 0])[3] === 0));
+    const canvasNodes = [root, document.body];
+    const transparent = () => canvasNodes.every(n => !n || (rgba(getComputedStyle(n).backgroundColor) || [0, 0, 0, 0])[3] === 0);
+    const bare = canvasNodes.some(n => n?.hasAttribute(ATTR)) ? reading(transparent) : transparent();
     const flat = theme.flat ? `,${theme.flat}` : '';
     return `html[data-net19-recolor]{color-scheme:${target}!important${bare ? `;background-color:${canvas}!important` : ''}}` +
       `html[data-net19-recolor] :is([${GLYPH}]${flat}){filter:invert(1) hue-rotate(180deg)!important}` +

@@ -413,7 +413,11 @@ globalThis.net19Theme = (() => {
       else if (/^\s*Explore\s*$/.test(title.textContent || '') && !title.querySelector('*') && title.matches('#guide-section-title')) title.textContent = 'Best of YouTube';
     }
   };
-  const run = () => { stats(); likes(); channel(); search(); guide(); metadata(); newBadge(); filterLabel(); bestOf(); };
+  const watching = () => {
+    const root = document.documentElement, on = !!document.querySelector('ytd-app ytd-watch-flexy:not([hidden])');
+    if (root.hasAttribute('data-n19-yt-watch') !== on) root.toggleAttribute('data-n19-yt-watch', on);
+  };
+  const run = () => { watching(); stats(); likes(); channel(); search(); guide(); metadata(); newBadge(); filterLabel(); bestOf(); };
   net19.watch(run, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['aria-label', 'aria-selected', 'aria-pressed', 'hidden'] });
 })();
 globalThis.net19Theme.words = {"Capítulos": "Chapters", "Ver todo": "View all", "Transcripción": "Transcript", "Sigue la transcripción para no perderte nada.": "Follow along using the transcript.", "Mostrar transcripción": "Show transcript", "Chapitres": "Chapters", "Tout afficher": "View all", "Transcription": "Transcript", "Suivez la vidéo à l'aide de la transcription.": "Follow along using the transcript.", "Afficher la transcription": "Show transcript", "Capitoli": "Chapters", "チャプター": "Chapters", "章节": "Chapters", "챕터": "Chapters", "Главы": "Chapters", "चैप्टर": "Chapters", "الفصول": "Chapters", "Transcrição": "Transcript", "Trascrizione": "Transcript", "文字起こし": "Transcript", "转写文稿": "Transcript", "스크립트": "Transcript", "Текст видео": "Transcript", "ट्रांसक्रिप्ट": "Transcript", "النص": "Transcript"};
