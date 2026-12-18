@@ -1,7 +1,7 @@
-@font-face { font-family: "n19 Spectral"; font-style: normal; font-weight: 400; font-display: swap; src: url("https://fonts.gstatic.com/s/spectral/v15/rnCr-xNNww_2s0amA9M5knjsS_ul.woff2") format("woff2"); }
-@font-face { font-family: "n19 Spectral"; font-style: italic; font-weight: 400; font-display: swap; src: url("https://fonts.gstatic.com/s/spectral/v15/rnCt-xNNww_2s0amA9M8onrmTNmnUHo.woff2") format("woff2"); }
-@font-face { font-family: "n19 Spectral"; font-style: normal; font-weight: 600; font-display: swap; src: url("https://fonts.gstatic.com/s/spectral/v15/rnCs-xNNww_2s0amA9vmtm3BafaPWnII.woff2") format("woff2"); }
-@font-face { font-family: "n19 Spectral"; font-style: italic; font-weight: 600; font-display: swap; src: url("https://fonts.gstatic.com/s/spectral/v15/rnCu-xNNww_2s0amA9M8qqXCWfSFXVAKArc.woff2") format("woff2"); }
+@font-face { font-family: "n19 Spectral"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/spectral-400.woff2") format("woff2"); }
+@font-face { font-family: "n19 Spectral"; font-style: italic; font-weight: 400; font-display: swap; src: url("fonts/spectral-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "n19 Spectral"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/spectral-600.woff2") format("woff2"); }
+@font-face { font-family: "n19 Spectral"; font-style: italic; font-weight: 600; font-display: swap; src: url("fonts/spectral-600-italic.woff2") format("woff2"); }
 
 html { --n19-bg: #fff; --n19-text: #1a1a1a; --n19-text-2: #757575; --n19-rule: #e6e6e6; --n19-footer: #f8f8f8; --n19-footer-text: #8a8a8a; --n19-pill: #fff; --n19-pill-border: #d6d6d6; --n19-pill-text: #6b6b6b;
   --n19-accent: var(--color_theme_accent, #ff6719); --n19-on-accent: var(--print_on_pop, #fff); --n19-liked: #e42626;

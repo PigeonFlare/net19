@@ -16,6 +16,7 @@ net19 is a set of handmade themes and a service worker that registers them. It d
 | `src/content/palette.js`, `src/content/recolor.js`, `src/content/guard.js`, `src/content/fit.js` | the engine that runs after every theme (light/dark, post-2019 features, readability, redesign fallback) |
 | `evidence/<id>.json` | each theme's 2019 sources and every feature it shows or hides, checked by `tests/` and `npm run audit:inventory` |
 | `scripts/` | build and package; `styles.mjs` compiles `themes/*.css` into `dist/themes/` |
+| `fonts/` | open-licence 2019 web fonts, compiled into the themes that use them as `data:` URLs so they load from nowhere; not shipped as files |
 | `scripts/audit/` | live-site checks in a real browser (`page-checks.js` runs inside pages; `fit.mjs` is the weekly redesign check; see [Validation](VALIDATION.md)) |
 | `tests/` | unit tests and browser tests on local fixtures |
 

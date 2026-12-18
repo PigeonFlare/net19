@@ -1,6 +1,6 @@
 {
   "name": "net19",
-  "version": "0.25.0",
+  "version": "0.25.1",
   "private": true,
   "description": "Bring back the classic 2019 design of Google, YouTube and 170+ other popular websites. Light and dark mode, free and private.",
   "type": "module",
@@ -28,7 +28,7 @@
     "@types/chrome": "^0.1.12",
     "@types/node": "^24.0.0",
     "css-tree": "^3.2.1",
-    "esbuild": "^0.25.0",
+    "esbuild": "^0.25.1",
     "fflate": "^0.8.3",
     "sharp": "^0.35.4",
     "tsx": "^4.20.0",

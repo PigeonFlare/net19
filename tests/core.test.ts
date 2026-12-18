@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { settingsFrom } from '../src/settings';
-import { compileTheme } from '../scripts/styles.mjs';
+import { compileTheme, inlineFonts } from '../scripts/styles.mjs';
+import { pathToFileURL } from 'node:url';
 import { THEMES, THEMED_DOMAINS, siteKey, themeExcludes, themeCover, themeFiles, themeFor, themeMatches, themePaused } from '../src/themes';
 
 const rule = (id: string) => THEMES.find(theme => theme.id === id)!;
@@ -96,9 +97,10 @@ test('theme geometry and hidden features are gated so a theme can step back to i
   ].join('\n'));
 });
 
-test('compiled stylesheets in dist/themes are up to date with themes/', () => {
+test('compiled stylesheets in dist/themes are up to date with themes/', async () => {
+  const root = pathToFileURL(`${process.cwd()}/`);
   for (const file of readdirSync('themes').filter(name => name.endsWith('.css'))) {
-    assert.equal(readFileSync(`dist/themes/${file}`, 'utf8'), compileTheme(readFileSync(`themes/${file}`, 'utf8')), `dist/themes/${file} is stale: run npm run build`);
+    assert.equal(readFileSync(`dist/themes/${file}`, 'utf8'), compileTheme(await inlineFonts(readFileSync(`themes/${file}`, 'utf8'), root)), `dist/themes/${file} is stale: run npm run build`);
   }
   assert.deepEqual(readdirSync('dist/themes').sort(), readdirSync('themes').filter(name => name.endsWith('.css')).sort());
 });
@@ -142,5 +144,14 @@ test('store name and summary stay within limits and name at most three sites', (
   for (const key of ['name', 'description']) {
     const named = sites.filter(site => manifest[key].includes(site));
     assert.ok(named.length <= 3, `${key} names ${named.join(', ')}`);
+  }
+});
+
+test('open-licence fonts are bundled, so no theme asks a font service that could be avoided', () => {
+  for (const file of readdirSync('themes').filter(name => name.endsWith('.css'))) {
+    const css = readFileSync(`themes/${file}`, 'utf8');
+    assert.ok(!/fonts\.(?:gstatic|googleapis)\.com/.test(css), `${file} loads from Google Fonts`);
+    for (const [, name] of css.matchAll(/url\("fonts\/([^"]+)"\)/g)) assert.ok(existsSync(`fonts/${name}`), `${file}: fonts/${name} is missing`);
+    assert.ok(!/url\("fonts\//.test(readFileSync(`dist/themes/${file}`, 'utf8')), `dist/themes/${file} was built without its fonts inlined`);
   }
 });

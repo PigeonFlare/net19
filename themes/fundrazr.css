@@ -1,6 +1,6 @@
-@font-face { font-family: "n19 Open Sans"; font-style: normal; font-weight: 300 800; font-display: swap; src: url("https://fonts.gstatic.com/s/opensans/v44/memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgsjZ0B4gaVIUwaEQXjM.woff2") format("woff2"); }
-@font-face { font-family: "n19 Roboto"; font-style: normal; font-weight: 400; font-display: swap; src: url("https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWubEbVmUiAr0klQm_20.woff2") format("woff2"); }
-@font-face { font-family: "n19 Roboto"; font-style: normal; font-weight: 500 900; font-display: swap; src: url("https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWuYjalmUiAr0klQm_20.woff2") format("woff2"); }
+@font-face { font-family: "n19 Open Sans"; font-style: normal; font-weight: 300 800; font-display: swap; src: url("fonts/open-sans-300-800.woff2") format("woff2"); }
+@font-face { font-family: "n19 Roboto"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/roboto-400.woff2") format("woff2"); }
+@font-face { font-family: "n19 Roboto"; font-style: normal; font-weight: 500 900; font-display: swap; src: url("fonts/roboto-500-900.woff2") format("woff2"); }
 
 html { --n19-navy: #0c465e; --n19-orange: #ff702b; --n19-orange-hover: #f05f1a; --n19-link: #006699; --n19-text: #333333; --n19-title: #111111; --n19-muted: #777777; --n19-panel: #f7f7f7; --n19-edge: #dddddd; --n19-page: #ffffff; --n19-band: #006699; --n19-band-text: #ffffff; --n19-soft: #eef1f4; --n19-cta: #e5591b; }
 html[data-net19-mode="dark"] { --n19-navy: #7fb6cf; --n19-orange: #ff702b; --n19-orange-hover: #ff8547; --n19-link: #5fb2dd; --n19-text: #d6d6d6; --n19-title: #f2f2f2; --n19-muted: #9a9a9a; --n19-panel: #262626; --n19-edge: #3a3a3a; --n19-page: #1b1b1b; --n19-band: #0c3446; --n19-band-text: #ffffff; --n19-soft: #222629; --n19-cta: #e5591b; }

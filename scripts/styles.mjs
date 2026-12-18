@@ -104,13 +104,20 @@ export function compileTheme(css) {
   return out.join('\n') + '\n';
 }
 
+const BUNDLED_FONT = /url\("fonts\/([a-z0-9-]+\.woff2)"\)/g;
+export async function inlineFonts(css, root) {
+  const names = [...new Set([...css.matchAll(BUNDLED_FONT)].map(match => match[1]))];
+  const data = new Map(await Promise.all(names.map(async name => [name, (await readFile(new URL(`fonts/${name}`, root))).toString('base64')])));
+  return css.replace(BUNDLED_FONT, (_, name) => `url("data:font/woff2;base64,${data.get(name)}")`);
+}
+
 export async function buildStyles(root) {
   const source = new URL('themes/', root), target = new URL('dist/themes/', root);
   await rm(target, { recursive: true, force: true });
   await mkdir(target, { recursive: true });
   for (const file of (await readdir(source)).filter(name => name.endsWith('.css')).sort()) {
     try {
-      await writeFile(new URL(file, target), compileTheme(await readFile(new URL(file, source), 'utf8')));
+      await writeFile(new URL(file, target), compileTheme(await inlineFonts(await readFile(new URL(file, source), 'utf8'), root)));
     } catch (error) {
       throw new Error(`themes/${file}: ${error.message}`);
     }
