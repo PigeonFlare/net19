@@ -1,0 +1,6 @@
+(globalThis.net19Has ??= []).push(
+["02kxkl4",":is(html[data-n19-g=\"play\"]) [data-is-touch-wrapper]:has(+[data-is-touch-wrapper])",":is(html[data-n19-g=\"play\"]) [data-is-touch-wrapper]","next",["data-is-touch-wrapper","data-n19-g"],["data-n19-g"]],
+["06nudin",":is(html[data-n19-g=\"play\"]) [data-is-touch-wrapper]:has(>button[disabled])",":is(html[data-n19-g=\"play\"]) [data-is-touch-wrapper]","subtree",["data-is-touch-wrapper","data-n19-g","disabled"],["data-n19-g"]],
+["0cr57a5",":is(html[data-n19-g=\"play\"]) [role=\"list\"]:has(>[role=\"listitem\"]>a[href*=\"?device=\"])",":is(html[data-n19-g=\"play\"]) [role=\"list\"]","subtree",["data-n19-g","href","role"],["data-n19-g"]],
+["0i1igvn",":is(html[data-n19-g=\"play\"]) [role=\"list\"]:has(>[role=\"listitem\"]>[role=\"button\"][data-single-select]:is([aria-label=\"Phone\"],[aria-label=\"Tablet\"],[aria-label=\"Desktop\"],[aria-label=\"Chromebook\"],[aria-label=\"Watch\"],[aria-label=\"TV\"],[aria-label=\"Car\"]))",":is(html[data-n19-g=\"play\"]) [role=\"list\"]","subtree",["aria-label","data-n19-g","data-single-select","role"],["data-n19-g"]],
+["0rk0p4v",":is(html[data-n19-g=\"play\"]) section:has(a[href*=\"/store/apps/datasafety\"])",":is(html[data-n19-g=\"play\"]) section","subtree",["data-n19-g","href"],["data-n19-g"]]);

@@ -18,14 +18,14 @@ body.rbx-body #container-main h2{font-size:21px!important;font-weight:400!import
 #header.rbx-header #navbar-search-input::placeholder{color:var(--n19-field-hint)!important;opacity:1!important}
 #header.rbx-header .navbar-search{background:transparent!important}
 #header.rbx-header .navbar-search :is(svg,[class*="icon"]):not(input){color:#7b7c7d!important}
-#header.rbx-header .navbar-icon-item :is(.nav-robux-amount,[class*="text"],span:not([class*="icon"]):not(:has(*))){color:var(--n19-bar-text)!important}
-#header.rbx-header .navbar-icon-item :is(svg,img,[class*="icon-"]:not(:has(*))){filter:var(--n19-icon-filter)!important}
+#header.rbx-header .navbar-icon-item :is(.nav-robux-amount,[class*="text"],span:not([class*="icon"]):not(:where([data-n19-h~="1n2m6bo"]))){color:var(--n19-bar-text)!important}
+#header.rbx-header .navbar-icon-item :is(svg,img,[class*="icon-"]:not(:where([data-n19-h~="0ufprkd"]))){filter:var(--n19-icon-filter)!important}
 #header.rbx-header .navbar-icon-item :is(.notification-red,.notification-blue,.notification,[class*="badge"]){filter:none!important}
 #header.rbx-header :is(.age-bracket-label,.age-bracket-label *){color:var(--n19-bar-text)!important}
 #left-navigation-container .left-nav{background:var(--n19-nav)!important;box-shadow:var(--n19-nav-shadow)!important;border:0!important}
 html[data-n19-rbx="nav"]:where(:root:not([data-n19-safe])) #left-navigation-container .left-nav,html[data-n19-rbx="nav"]:where(:root:not([data-n19-safe])) #left-navigation-container .left-nav>div,html[data-n19-rbx="nav"]:where(:root:not([data-n19-safe])) #left-navigation-container .left-nav>div>div:first-child{width:175px!important;min-width:0!important}
 html[data-n19-rbx="nav"]:where(:root:not([data-n19-safe])) #left-navigation-container .left-nav>div>div:first-child>div{padding:5px 0 0 10px!important}
-:where(:root:not([data-n19-bare])) #left-navigation-container .left-nav>div>div:not(:first-child):not(:has(*)),#left-navigation-container:where(:root:not([data-n19-bare])) .left-nav>div>div:not(:first-child):not(:has(*)){display:none!important}
+:where(:root:not([data-n19-bare])) #left-navigation-container .left-nav>div>div:not(:first-child):not(:where([data-n19-h~="0kt4vsy"])),#left-navigation-container:where(:root:not([data-n19-bare])) .left-nav>div>div:not(:first-child):not(:where([data-n19-h~="0kt4vsy"])){display:none!important}
 html[data-n19-rbx="nav"]:where(:root:not([data-n19-safe])) #wrap.left-nav-new-width>:is(#container-main,footer){margin-left:175px!important}
 html[data-n19-rbx="nav"]:where(:root:not([data-n19-safe])) #wrap.left-nav-new-width>#container-main{width:auto!important;max-width:none!important}
 :where(:root:not([data-n19-safe])) #left-navigation-container .left-nav nav ul,#left-navigation-container:where(:root:not([data-n19-safe])) .left-nav nav ul{gap:0!important}

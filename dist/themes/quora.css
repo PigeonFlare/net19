@@ -37,5 +37,5 @@ button[class*="puppeteer_test_button"],a[class*="puppeteer_test_button"],[role="
 .dom_annotate_question_header .qu-borderRadius--pill,.dom_annotate_question_header [class*="qu-borderRadius--pill"]{border-radius:2px!important}
 a.q-box[href*="/about/tos"],a.q-box[href*="/about/privacy"]{color:var(--n19-link)!important}
 :where(:root:not([data-n19-bare])) a[href*="poe.com"],:where(:root:not([data-n19-bare])) [data-n19-ai],[data-n19-ai]:where(:root:not([data-n19-bare])){display:none!important}
-:where(:root:not([data-n19-bare])) :is(div,span):has(>svg[class*="BrandBundleBadge"]),:is(div,span):has(>svg[class*="BrandBundleBadge"]):where(:root:not([data-n19-bare])){display:none!important}
+:where(:root:not([data-n19-bare])) :is(div,span):is([data-n19-h~="1xum5ny"],.n19-never:not(n19-never):not(*)),:is(div,span):is([data-n19-h~="1xum5ny"],.n19-never:not(n19-never):not(*)):where(:root:not([data-n19-bare])){display:none!important}
 :where(:root:not([data-n19-bare])) [data-net19-hidden],[data-net19-hidden]:where(:root:not([data-n19-bare])){display:none!important}

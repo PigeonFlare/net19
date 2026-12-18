@@ -1,0 +1,18 @@
+(globalThis.net19Has ??= []).push(
+["02u3nwx","footer li:has(>a[href*=\"/discover.html\"])","footer li","subtree",["href"],[]],
+["09h180g","footer li:has(>a[href*=\"/cars/sitemap.html\"])","footer li","subtree",["href"],[]],
+["0ppoxlo","div:has(>div>[role=\"dialog\"][aria-label*=\"sign in to Booking.com\"])","div","subtree",["aria-label","role"],[]],
+["0r9garu","li[role=\"option\"]:has(>div>[data-testid=\"autocomplete-result\"]>[data-testid=\"autocomplete-icon-ai-suggestion\"])","li[role=\"option\"]","subtree",["data-testid","role"],[]],
+["0tdhdz0","footer li:has(>a[href*=\"/holidays/sitemap.html\"])","footer li","subtree",["href"],[]],
+["0toetdh","footer li:has(>a[href*=\"/co_brand_card.html\"])","footer li","subtree",["href"],[]],
+["0xg1u85","header nav li:has(>a#cruises)","header nav li","subtree",["id"],[]],
+["0xgo75v","footer li:has(>a[href*=\"/flights/sitemap.html\"])","footer li","subtree",["href"],[]],
+["0xj82by","footer li:has(>a[href*=\"/extended-stays/\"])","footer li","subtree",["href"],[]],
+["11vp8vb","html body:has([role=\"dialog\"][aria-label*=\"sign in to Booking.com\"])","html body","subtree",["aria-label","role"],[]],
+["17nr83z","footer li:has(>a[href*=\"/guides/index.html\"])","footer li","subtree",["href"],[]],
+["18drbmb","footer li:has(>a[href*=\"/traveller-awards/\"])","footer li","subtree",["href"],[]],
+["1fnq4qe","footer li:has(>a[href*=\"/trust_and_safety.html\"])","footer li","subtree",["href"],[]],
+["1nkqa1g","footer li:has(>a[href*=\"/genius.html\"])","footer li","subtree",["href"],[]],
+["1rvg297","#HeroBannerDesktop div:has(>header)","#HeroBannerDesktop div","subtree",["id"],["id"]],
+["1uyam52","footer li:has(>a[href*=\"/deals/index.html\"])","footer li","subtree",["href"],[]],
+["1yyfes0","header nav li:has(>a#attractions)","header nav li","subtree",["id"],[]]);

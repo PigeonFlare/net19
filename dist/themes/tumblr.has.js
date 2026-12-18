@@ -1,0 +1,16 @@
+(globalThis.net19Has ??= []).push(
+["01oiobj",".h_Erh .fra_w>div:has([aria-label=\"Create a post\"])",".h_Erh .fra_w>div","subtree",["aria-label","class"],["class"]],
+["063ghwa","nav li:has(>button[aria-label=\"Change palette\"])","nav li","subtree",["aria-label"],[]],
+["094etp9","nav li:has(>span>button[aria-label=\"Change palette\"])","nav li","subtree",["aria-label"],[]],
+["0bx45we","aside .ohi9S:has([data-testid^=\"house-\"])","aside .ohi9S","subtree",["class","data-testid"],[]],
+["0h3kakm","nav li:has(>a[href=\"/patio\"])","nav li","subtree",["href"],[]],
+["0jxmzpb",".h_Erh .fra_w nav>ul>li:has([aria-current=\"page\"])",".h_Erh .fra_w nav>ul>li","subtree",["aria-current","class"],["class"]],
+["0kfh5m1",".c9lq9:has(>.h_Erh .fra_w)",".c9lq9","subtree",["class"],[]],
+["0phgy66","aside div:has(>div>div>[data-testid^=\"house-\"])","aside div","subtree",["data-testid"],[]],
+["0q5y02u",".h_Erh .fra_w>div:has(>footer)",".h_Erh .fra_w>div","subtree",["class"],["class"]],
+["0u4ta6c","article div:has(>div>a[data-testid=\"tag-link\"])","article div","subtree",["data-testid"],[]],
+["0uyyzbl","nav li:has(>a[href^=\"/communities\"])","nav li","subtree",["href"],[]],
+["11s1z4t",".c9lq9 .N5wJr:has(form[role=\"search\"])",".c9lq9 .N5wJr","subtree",["class","role"],["class"]],
+["1fty7pu",".c9lq9>.h_Erh:has(.fra_w)",".c9lq9>.h_Erh","subtree",["class"],["class"]],
+["1oblcr2",".h_Erh .fra_w nav>ul>li>a:has(use[href*=\"logo-tumblr\"])",".h_Erh .fra_w nav>ul>li>a","subtree",["class","href"],["class"]],
+["1x6bjol","nav li:has(>a[href^=\"/tumblrmart\"])","nav li","subtree",["href"],[]]);

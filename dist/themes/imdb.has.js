@@ -1,0 +1,15 @@
+(globalThis.net19Has ??= []).push(
+["05qehya","section.ipc-page-section:has(.ipc-slate a[href*=\"/interest/\"])","section.ipc-page-section","subtree",["class","href"],[]],
+["08pjdi6","footer.imdb-footer li:has(>a[href*=\"tiktok.com\"])","footer.imdb-footer li","subtree",["class","href"],["class"]],
+["0a3f9bb","section[data-testid=\"atf-wrapper-bg\"]:has([data-testid^=\"birth-and-death\"])","section[data-testid=\"atf-wrapper-bg\"]","subtree",["data-testid"],[]],
+["0ipzu8l",".ipc-coachmark:has(a[href*=\"/registration/\"])",".ipc-coachmark","subtree",["class","href"],[]],
+["0jmssxe","[data-testid=\"hero-parent\"] div:has(>div [data-testid=\"tm-box-wl-button\"])","[data-testid=\"hero-parent\"] div","subtree",["data-testid"],["data-testid"]],
+["0obhwfr","main.ipc-page-wrapper .ipc-page-content-container--center>*:has([data-testid^=\"birth-and-death\"])","main.ipc-page-wrapper .ipc-page-content-container--center>*","subtree",["class","data-testid"],["class"]],
+["0ohbl28","section.ipc-page-section:has([data-testid=\"bar-chart\"])","section.ipc-page-section","subtree",["class","data-testid"],[]],
+["0poksot","footer.imdb-footer li:has(>a[href*=\"developer.imdb.com\"])","footer.imdb-footer li","subtree",["class","href"],["class"]],
+["0yacm26","main.ipc-page-wrapper:has([data-testid^=\"find-results-section\"])","main.ipc-page-wrapper","subtree",["class","data-testid"],[]],
+["1129b9p","footer.imdb-footer div:has(>a[href*=\"/registration/signin\"])","footer.imdb-footer div","subtree",["class","href"],["class"]],
+["12betj3","[data-testid=\"hero-parent\"] div:has([data-testid=\"hero-media__slate\"])","[data-testid=\"hero-parent\"] div","subtree",["data-testid"],["data-testid"]],
+["1jiiu77","[data-testid=\"hero-parent\"] div:has(>div [data-testid=\"plot\"])","[data-testid=\"hero-parent\"] div","subtree",["data-testid"],["data-testid"]],
+["1le2gi0","#imdbHeader div:has(>label[for=\"nav-language-selector\"])","#imdbHeader div","subtree",["for","id"],["id"]],
+["1u5zx2a",".ipc-page-grid:has(>[data-testid=\"exploreStreaming_title\"])",".ipc-page-grid","subtree",["class","data-testid"],[]]);

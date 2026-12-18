@@ -5,7 +5,7 @@ html[data-net19-mode="dark"]{--n19-bar:#1b1b1b;--n19-bar-line:#333;--n19-text:#f
 body,body :is(h1,h2,h3,h4,p,a,button,input,span,li,div):not(.video-js *,[class*="icon"i]){font-family:var(--n19-font)!important}
 header.m-AolHeader .m-AolHeader__top-wrap{background:var(--n19-bar)!important;border-bottom:1px solid var(--n19-bar-line)!important;box-shadow:none!important}
 header.m-AolHeader .m-AolHeader__top-wrap .logo-link svg{color:var(--n19-text)!important;fill:currentColor!important}
-header.m-AolHeader .m-AolHeader__top-wrap button:has(>svg):first-child svg,header.m-AolHeader .m-AolHeader__top-wrap button[aria-label] svg{color:var(--n19-text)!important}
+header.m-AolHeader .m-AolHeader__top-wrap button:is(:where([data-n19-h~="0pkfbi1"]),:not(n19-never):not(*)):first-child svg,header.m-AolHeader .m-AolHeader__top-wrap button[aria-label] svg{color:var(--n19-text)!important}
 header.m-AolHeader #header-form{background:transparent!important}
 :where(:root:not([data-n19-safe])) header.m-AolHeader #header-form-search-input{height:34px!important}
 header.m-AolHeader #header-form-search-input{border-radius:0!important;border:1px solid var(--n19-field-line)!important;border-right:0!important;background:var(--n19-field)!important;color:var(--n19-field-text)!important;font:400 16px var(--n19-font)!important;box-shadow:none!important}
@@ -20,8 +20,8 @@ header.m-AolHeader :is(.m-mail__button,.m-profile__signin) svg{color:var(--n19-t
 header.m-AolHeader :is(.m-mail__button,.m-profile__signin):hover{color:var(--n19-link)!important}
 main :is(h2,h3){letter-spacing:0!important}
 main a:is([class*="LinkLine"],[class*="linkline"]){color:var(--n19-link)!important}
-:where(:root:not([data-n19-bare])) header.m-AolHeader #header-form-search-button:has([data-n19-aol="search"]) svg{display:none!important}
+:where(:root:not([data-n19-bare])) header.m-AolHeader #header-form-search-button[data-n19-h~="0ag1461"] svg{display:none!important}
 [data-n19-aol="search"]{font:400 15px var(--n19-font)!important;letter-spacing:1px!important;color:inherit!important}
 :where(:root:not([data-n19-bare])) header.m-AolHeader .m-profile__signin :is(svg,img){display:none!important}
 main .dl__slide__title,main .dl__slide__title a{font-size:clamp(18px, 2vw, 26px)!important;line-height:1.2!important;font-weight:400!important}
-html[data-net19-mode="dark"]:has([data-net19-rc]){background-color:rgb(24, 24, 24)!important;color-scheme:dark!important}
+html[data-net19-mode="dark"][data-n19-h~="0zicxeq"]{background-color:rgb(24, 24, 24)!important;color-scheme:dark!important}

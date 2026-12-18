@@ -1,0 +1,15 @@
+(globalThis.net19Has ??= []).push(
+["00mggo0","html li[data-is-draggable]:has(>a[href*=\"gemini.google.com\"])","html li[data-is-draggable]","subtree",["data-is-draggable","href"],[]],
+["097p9fp","html li[data-is-draggable]:has(>a[href*=\"labs.google\"])","html li[data-is-draggable]","subtree",["data-is-draggable","href"],[]],
+["0c7sgbi","html li[data-is-draggable]:has(>a[href*=\"docs.google.com/videos\"])","html li[data-is-draggable]","subtree",["data-is-draggable","href"],[]],
+["0jk7vkf","html div:has(li)","html div","subtree",[],[]],
+["0khh1ed","li[data-is-draggable]:has(>a[data-pid]:is([aria-label^=\"Meet,\"i],[aria-label^=\"Chat,\"i],[aria-label^=\"Gemini,\"i],[aria-label^=\"NotebookLM,\"i],[aria-label^=\"Google Wallet,\"i],[aria-label^=\"Saved,\"i]))","li[data-is-draggable]","subtree",["aria-label","data-is-draggable","data-pid"],[]],
+["0qxdp2l","html [role=\"complementary\"]>div:has(li[data-is-draggable])","html [role=\"complementary\"]>div","subtree",["data-is-draggable","role"],["role"]],
+["0ubdps9","html li[data-is-draggable]:has(>a[href*=\"notebooklm.google.com\"])","html li[data-is-draggable]","subtree",["data-is-draggable","href"],[]],
+["1304bm3","html li[data-is-draggable]:has(>a[href*=\"aistudio.google.com\"])","html li[data-is-draggable]","subtree",["data-is-draggable","href"],[]],
+["1a5h2kz","div:has(>div>ul>li[data-is-draggable])","div","subtree",["data-is-draggable"],[]],
+["1e1dz9n","html li[data-is-draggable]>a[data-pid]>div:has(>span[style*=\"background\"])","html li[data-is-draggable]>a[data-pid]>div","subtree",["data-is-draggable","data-pid","style"],["data-is-draggable","data-pid"]],
+["1e9ro7c","html:has(li[data-is-draggable]>a[data-pid])","html","subtree",["data-is-draggable","data-pid"],[]],
+["1ixv9h7","html li[data-is-draggable]:has(>a[href*=\"myadcenter.google.com\"])","html li[data-is-draggable]","subtree",["data-is-draggable","href"],[]],
+["1rbvs60","html div:has(>div>ul>li[data-is-draggable])","html div","subtree",["data-is-draggable"],[]],
+["1yhgpxq","html div:has(>h1)","html div","subtree",[],[]]);

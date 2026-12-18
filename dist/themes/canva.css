@@ -1,7 +1,7 @@
 html{--n19-page:#fff;--n19-teal:#00c4cc;--n19-teal-hover:#00b1b9;--n19-text:#0e1318;--n19-nav:#4a4a4a;--n19-border:#c9ccd1;--n19-on-teal:#fff}
 html[data-net19-mode="dark"]{--n19-page:#16181c;--n19-teal:#00c4cc;--n19-teal-hover:#00b1b9;--n19-text:#f0f0f0;--n19-nav:#c8c8c8;--n19-border:#555;--n19-on-teal:#fff}
 html:not([data-net19-app]) body,html:not([data-net19-app]) body :not(svg,svg *,i,code,pre,[class*="icon"i]){font-family:"Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif!important}
-html:not([data-net19-app]) #root .eTTa1w,html:not([data-net19-app]) #root main>div:first-child>div[class]:first-child:not(:has(*)){background:var(--n19-page)!important}
+html:not([data-net19-app]) #root .eTTa1w,html:not([data-net19-app]) #root main>div:first-child>div[class]:first-child:not(:where([data-n19-h~="0n6enww"])){background:var(--n19-page)!important}
 html:not([data-net19-app]) #root header{background:var(--n19-page)!important;border-bottom:0!important}
 html:not([data-net19-app]) #root header :is(a,button,span,p){color:var(--n19-nav)!important;-webkit-text-fill-color:var(--n19-nav)!important}
 html:not([data-net19-app]) #root header a[href="https://www.canva.com/"] img{background:var(--n19-teal)!important;border-radius:999px!important}

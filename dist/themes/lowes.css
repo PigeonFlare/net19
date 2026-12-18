@@ -31,7 +31,7 @@ header nav .nav-diy-icons svg{color:var(--n19-navy)!important}
 #mh-nav-link-wrapper svg{color:#fff!important;fill:currentColor}
 #mh-nav-link-wrapper :is(a,button):hover{background:var(--n19-navy)!important}
 #mh-nav-link-wrapper :is(img,svg){filter:brightness(0) invert(1)}
-:where(:root:not([data-n19-bare])) .rec-carousels-wrapper:has([data-testid^="lws_hp_recommendations_aboveimage"]),.rec-carousels-wrapper:has([data-testid^="lws_hp_recommendations_aboveimage"]):where(:root:not([data-n19-bare])){display:none!important}
+:where(:root:not([data-n19-bare])) .rec-carousels-wrapper[data-n19-h~="1uriwyw"],.rec-carousels-wrapper[data-n19-h~="1uriwyw"]:where(:root:not([data-n19-bare])){display:none!important}
 #app :is(img,picture,a,button,section,[class*="banner"i],[class*="card"i],[class*="tile"i]){border-radius:0!important}
 #app .backyard.button{border-radius:2px!important}
-:where(:root:not([data-n19-bare])) [data-component-name="EntryPointMyLow"],[data-component-name="EntryPointMyLow"]:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) a[href="/ai"],:where(:root:not([data-n19-bare])) li:has(>a[href="/ai"]:only-child),:where(:root:not([data-n19-bare])) .badge:has(.social-proof-message-wrapper),.badge:has(.social-proof-message-wrapper):where(:root:not([data-n19-bare])){display:none!important}
+:where(:root:not([data-n19-bare])) [data-component-name="EntryPointMyLow"],[data-component-name="EntryPointMyLow"]:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) a[href="/ai"],:where(:root:not([data-n19-bare])) li:is([data-n19-h~="0f3fr6t"],.n19-never.n19-never:not(n19-never):not(*)),:where(:root:not([data-n19-bare])) .badge[data-n19-h~="1389z30"],.badge[data-n19-h~="1389z30"]:where(:root:not([data-n19-bare])){display:none!important}

@@ -3,7 +3,7 @@ html[data-net19-mode="dark"]{--n19-bar:#2b5195;--n19-bar-hover:#3a64ad;--n19-men
 kbb-global-nav>nav{--base-color-primary-800:var(--n19-bar)!important;--base-type-font-heading:var(--n19-font)!important;background:var(--n19-bar)!important}
 :where(:root:not([data-n19-safe])) kbb-global-nav>nav{height:49px!important}
 kbb-global-nav>nav{box-shadow:0 2px 2px 2px rgba(0,0,0,.15)!important}
-:where(:root:not([data-n19-safe])) div:has(>kbb-global-nav){height:auto!important;min-height:0!important}
+:where(:root:not([data-n19-safe])) div:is(:where([data-n19-h~="1817a6i"]),:not(n19-never):not(*)){height:auto!important;min-height:0!important}
 :where(:root:not([data-n19-safe])) kbb-global-nav>nav>div,:where(:root:not([data-n19-safe])) kbb-global-nav>nav>div>div,:where(:root:not([data-n19-safe])) kbb-global-nav>nav div[class*="h-[64px]"]{height:49px!important}
 :where(:root:not([data-n19-safe])) kbb-global-nav>nav svg:first-of-type{max-height:44px!important}
 kbb-global-nav nav a,kbb-global-nav nav label,kbb-global-nav nav button{font-family:var(--n19-font)!important;letter-spacing:0!important}
@@ -19,7 +19,7 @@ kbb-global-nav nav a[data-tag-id^="PrimaryNavList"]{line-height:49px!important}
 :where(:root:not([data-n19-safe])) kbb-global-nav nav a[data-tag-id^="PrimaryNavList"]+ul{top:49px!important}
 kbb-global-nav nav a[data-tag-id^="PrimaryNavList"]+ul{background:var(--n19-menu)!important}
 :where(:root:not([data-n19-safe])) kbb-global-nav nav div:not(:first-child)>div>a[data-tag-id^="PrimaryNavList"]+ul{left:auto!important;right:0!important}
-kbb-global-nav nav div:has(>div>a[data-tag-id^="PrimaryNavList"]):hover{background:var(--n19-bar-hover)!important}
+kbb-global-nav nav div:is([data-n19-h~="0nc477x"],.n19-never:not(n19-never):not(n19-never):not(*)):hover{background:var(--n19-bar-hover)!important}
 #content,#content :is(h1,h2,h3,h4,h5,p,span,a,div,button,li,label,input){font-family:var(--n19-font)!important}
 #content :is(h2,h3){font-weight:700!important;letter-spacing:-.5px!important}
 #content h2[class*="css-"]:not(#superheroSection *){font-size:28px!important;line-height:33px!important;letter-spacing:-.7px!important;color:var(--n19-text)!important}

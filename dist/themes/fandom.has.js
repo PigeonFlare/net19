@@ -1,0 +1,2 @@
+(globalThis.net19Has ??= []).push(
+["1etlqou",".global-footer li:has(>:is([data-tracking-label=\"explore.fanatical\"],[data-tracking-label=\"explore.gamespot\"],[data-tracking-label=\"explore.metacritic\"],[data-tracking-label=\"explore.tvguide\"],[data-tracking-label=\"explore.screenjunkies\"],[data-tracking-label=\"follow-us.linkedin\"],[data-tracking-label=\"company-overview.what-is-fandom\"],[data-tracking-label=\"site-overview.essentials\"]))",".global-footer li","subtree",["class","data-tracking-label"],["class"]]);

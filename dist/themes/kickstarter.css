@@ -12,11 +12,11 @@ html body :is(.medium,.kds-font-medium){font-weight:400!important}
 :where(:root:not([data-n19-safe])) #global-header .global-nav-ksr-logo,#global-header:where(:root:not([data-n19-safe])) .global-nav-ksr-logo{max-width:176px!important;width:176px!important;margin:0 auto!important}
 #global-header .global-nav-ksr-logo{line-height:0!important}
 :where(:root:not([data-n19-safe])) #global-header .global-nav-ksr-logo svg,#global-header:where(:root:not([data-n19-safe])) .global-nav-ksr-logo svg{width:176px!important;height:auto!important}
-:where(:root:not([data-n19-safe])) #global-header .global-nav>div:has(#global-nav-search-input),#global-header:where(:root:not([data-n19-safe])) .global-nav>div:has(#global-nav-search-input){max-width:none!important;padding-left:0!important}
-#global-header .global-nav>div:has(#global-nav-search-input){background:transparent!important;box-shadow:none!important;border:0!important}
-:where(:root:not([data-n19-safe])) #global-header .global-nav>div:has(#global-nav-search-input) svg,#global-header:where(:root:not([data-n19-safe])) .global-nav>div:has(#global-nav-search-input) svg{width:18px!important;height:18px!important}
-#global-header .global-nav>div:has(#global-nav-search-input) svg{fill:var(--n19-text)!important}
-:where(:root:not([data-n19-safe])) #global-header .global-nav>div:has(#global-nav-search-input)>div,#global-header:where(:root:not([data-n19-safe])) .global-nav>div:has(#global-nav-search-input)>div{max-width:300px!important}
+:where(:root:not([data-n19-safe])) #global-header .global-nav>div:is([data-n19-h~="0lm6vye"],#n19-never:not(*)),#global-header:where(:root:not([data-n19-safe])) .global-nav>div:is([data-n19-h~="0lm6vye"],#n19-never:not(*)){max-width:none!important;padding-left:0!important}
+#global-header .global-nav>div:is([data-n19-h~="0lm6vye"],#n19-never:not(*)){background:transparent!important;box-shadow:none!important;border:0!important}
+:where(:root:not([data-n19-safe])) #global-header .global-nav>div:is([data-n19-h~="0lm6vye"],#n19-never:not(*)) svg,#global-header:where(:root:not([data-n19-safe])) .global-nav>div:is([data-n19-h~="0lm6vye"],#n19-never:not(*)) svg{width:18px!important;height:18px!important}
+#global-header .global-nav>div:is([data-n19-h~="0lm6vye"],#n19-never:not(*)) svg{fill:var(--n19-text)!important}
+:where(:root:not([data-n19-safe])) #global-header .global-nav>div:is([data-n19-h~="0lm6vye"],#n19-never:not(*))>div,#global-header:where(:root:not([data-n19-safe])) .global-nav>div:is([data-n19-h~="0lm6vye"],#n19-never:not(*))>div{max-width:300px!important}
 :where(:root:not([data-n19-safe])) #global-nav-search-input,#global-nav-search-input:where(:root:not([data-n19-safe])){height:40px!important;padding-top:8px!important;padding-bottom:8px!important}
 #global-nav-search-input{border-radius:0!important;box-shadow:none!important;border:0!important;background:transparent!important;color:var(--n19-text)!important;font-size:16px!important}
 #global-nav-search-input::placeholder{color:var(--n19-sub)!important}
@@ -35,7 +35,7 @@ nav.category-menu .category-link__link:hover,nav.category-menu .category-link__l
 nav.category-menu .global-nav-pipe{opacity:.5!important}
 .subcategory-menu__item,.subcategories-column-row{font-weight:400!important}
 :where(:root:not([data-n19-bare])) .short-text--ksr-culture-fund,.short-text--ksr-culture-fund:where(:root:not([data-n19-bare])){display:none!important}
-:where(:root:not([data-n19-bare])) div.border-bottom.border-grey-400:has(>.short-text--ksr-culture-fund){display:none!important}
+:where(:root:not([data-n19-bare])) div.border-bottom.border-grey-400[data-n19-h~="16rn0re"]{display:none!important}
 :where(:root:not([data-n19-bare])) .mission-module::before,.mission-module:where(:root:not([data-n19-bare]))::before,:where(:root:not([data-n19-bare])) .mission-module::after,.mission-module:where(:root:not([data-n19-bare]))::after{display:none!important}
 .mission-module h1{font-weight:400!important;color:var(--n19-text)!important}
 #index-container h2.kds-type-heading-lg,.featured-project h2,.recommended-projects h2{font-size:12px!important;line-height:16px!important;text-transform:uppercase!important;letter-spacing:.06em!important;color:var(--n19-sub)!important;font-weight:600!important}
@@ -72,6 +72,6 @@ footer[class*="kds-group/footer"] a:not(.kds-button):hover{color:var(--n19-green
 footer[class*="kds-group/footer"] h2{color:var(--n19-text)!important;text-transform:uppercase!important;font-size:12px!important;letter-spacing:.06em!important;font-weight:600!important}
 footer[class*="kds-group/footer"] :is(.kds-button,.kds-select__button){background-color:var(--n19-page)!important;color:var(--n19-text)!important;border:1px solid var(--n19-rule)!important}
 footer[class*="kds-group/footer"] :is(.kds-button,.kds-select__button) svg,footer[class*="kds-group/footer"]>div>div svg.kds-icon{fill:currentColor!important;color:var(--n19-text)!important}
-:where(:root:not([data-n19-bare])) footer[class*="kds-group/footer"] a:has(>svg.kds-block){display:none!important}
-:where(:root:not([data-n19-bare])) footer[class*="kds-group/footer"] li:has(>a[href*="bsky.app"]){display:none!important}
-:where(:root:not([data-n19-bare])) footer nav:has(a[href*="apps.apple.com"],a[href*="itunes.apple.com"],a[href*="play.google.com"]){display:none!important}
+:where(:root:not([data-n19-bare])) footer[class*="kds-group/footer"] a:is([data-n19-h~="04a8zda"],.n19-never:not(n19-never):not(*)){display:none!important}
+:where(:root:not([data-n19-bare])) footer[class*="kds-group/footer"] li:is([data-n19-h~="1l7q8ph"],.n19-never:not(n19-never):not(*)){display:none!important}
+:where(:root:not([data-n19-bare])) footer nav:is([data-n19-h~="0jb8753"],.n19-never:not(n19-never):not(*)){display:none!important}

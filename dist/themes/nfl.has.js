@@ -1,0 +1,10 @@
+(globalThis.net19Has ??= []).push(
+["0cn4e02","footer[data-testid=\"footer-section\"] section:has(li:not([data-net19-hidden]))","footer[data-testid=\"footer-section\"] section","subtree",["data-net19-hidden","data-testid"],["data-testid"]],
+["0lpd3d2","footer[data-testid=\"footer-section\"] section:has(>nav[aria-labelledby])","footer[data-testid=\"footer-section\"] section","subtree",["aria-labelledby","data-testid"],["data-testid"]],
+["0x4c8dx","nav[aria-label=\"Site\"] li:has(>a[href*=\"the-athletic\"])","nav[aria-label=\"Site\"] li","subtree",["aria-label","href"],["aria-label"]],
+["0zdqxt2","nav[aria-label=\"Site\"] li:has(>a[href*=\"fantasy.espn.com\"])","nav[aria-label=\"Site\"] li","subtree",["aria-label","href"],["aria-label"]],
+["15bzvxm","nav[aria-label=\"Site\"] li:has(>a[href*=\"theathletic.com\"])","nav[aria-label=\"Site\"] li","subtree",["aria-label","href"],["aria-label"]],
+["17yk4xn","nav[aria-label=\"Site\"] li:has(>a[href*=\"espn.com/fantasy\"])","nav[aria-label=\"Site\"] li","subtree",["aria-label","href"],["aria-label"]],
+["1cx23r8","footer[data-testid=\"footer-section\"] li:has(>a[href*=\"snapchat.com\"])","footer[data-testid=\"footer-section\"] li","subtree",["data-testid","href"],["data-testid"]],
+["1jcf7te","footer[data-testid=\"footer-section\"] li:has(>a[href*=\"tiktok.com\"])","footer[data-testid=\"footer-section\"] li","subtree",["data-testid","href"],["data-testid"]],
+["1lca4uj","footer[data-testid=\"footer-section\"] nav:has(a[href*=\"apps.apple.com\"],a[href*=\"play.google.com\"])","footer[data-testid=\"footer-section\"] nav","subtree",["data-testid","href"],["data-testid"]]);

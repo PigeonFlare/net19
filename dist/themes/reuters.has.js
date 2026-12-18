@@ -1,0 +1,10 @@
+(globalThis.net19Has ??= []).push(
+["07zkt2t","header[data-testid=\"SiteHeader\"] [class*=\"nav-bar-module__nav-item\"]:has(>[class*=\"nav-button\"]>a[href=\"/sustainability/\"])","header[data-testid=\"SiteHeader\"] [class*=\"nav-bar-module__nav-item\"]","subtree",["class","data-testid","href"],["data-testid"]],
+["08idc60","footer li:has(>a[href*=\"whatsapp.com\"])","footer li","subtree",["href"],[]],
+["09ia6wv","footer li:has(>a[href*=\"brand-attribution\"])","footer li","subtree",["href"],[]],
+["0evctlp","footer section:has([class*=\"product-cards-module\"])","footer section","subtree",["class"],[]],
+["0ma7xg7","footer li:has(>a[href*=\"diversity\"i])","footer li","subtree",["href"],[]],
+["16t5s62","footer li:has(>a[href=\"/sustainability/\"])","footer li","subtree",["href"],[]],
+["1aun7n8","[data-testid=\"ToolbarItemContainer\"]:has(>button[aria-label=\"Change text size\"])","[data-testid=\"ToolbarItemContainer\"]","subtree",["aria-label","data-testid"],[]],
+["1jdjcra","footer li:has(>a[href*=\"/info-pages/reuters-and-ai\"])","footer li","subtree",["href"],[]],
+["1y6p92e","footer li:has(>a[href*=\"leadership\"])","footer li","subtree",["href"],[]]);

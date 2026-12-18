@@ -27,13 +27,13 @@ main .card__basic{border:1px solid var(--n19-tile-line)!important;background-col
 main h2,main h3{font-family:var(--n19-font)!important;font-weight:400!important;color:var(--n19-text)}
 main a:not([class*="btn"]):not(.card):not(.wag-card):not(.quicklinkcardv1){color:var(--n19-link)}
 main [class*="btn"],main button{border-radius:3px!important}
-:where(:root:not([data-n19-bare])) #at_close_alert,#at_close_alert:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) div#grid-hide:has(a[id^="health-pills-tile"]),:where(:root:not([data-n19-bare])) #menu-financial-services,#menu-financial-services:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) #menu-immunizations,#menu-immunizations:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) #menu-language-switcher,#menu-language-switcher:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) [id^="vaccinations-tile"],[id^="vaccinations-tile"]:where(:root:not([data-n19-bare])){display:none!important}
+:where(:root:not([data-n19-bare])) #at_close_alert,#at_close_alert:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) div#grid-hide:is([data-n19-h~="15xkpen"],.n19-never:not(n19-never):not(*)),:where(:root:not([data-n19-bare])) #menu-financial-services,#menu-financial-services:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) #menu-immunizations,#menu-immunizations:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) #menu-language-switcher,#menu-language-switcher:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) [id^="vaccinations-tile"],[id^="vaccinations-tile"]:where(:root:not([data-n19-bare])){display:none!important}
 .nav__top-container form input,.nav__top-container form input::placeholder{font-family:var(--n19-font)!important}
 :where(:root:not([data-n19-safe])) .nav__main-container,.nav__main-container:where(:root:not([data-n19-safe])){justify-content:center!important}
 :where(:root:not([data-n19-bare])) #menu-holiday-quick-link,#menu-holiday-quick-link:where(:root:not([data-n19-bare])){display:none!important}
 .nav__main .nav__main-container>li>:is(a,button) :is(span,strong),.nav__main .nav__main-container>li>:is(a,button){font-size:17px!important;font-weight:400!important}
 :where(:root:not([data-n19-safe])) .nav__main .nav__main-container>li>:is(a,button),.nav__main:where(:root:not([data-n19-safe])) .nav__main-container>li>:is(a,button){padding:0 16px!important}
-:where(:root:not([data-n19-safe])) main .link__caret .icon:has(>svg){overflow:visible!important}
+:where(:root:not([data-n19-safe])) main .link__caret .icon:is(:where([data-n19-h~="1tg9u3k"]),:not(n19-never):not(*)){overflow:visible!important}
 :where(:root:not([data-n19-safe])) main .wag-glider-header{padding-bottom:4px!important}
 :where(:root:not([data-n19-safe])) main a.quicklinkcard-link.wag-card{justify-content:flex-start!important}
 :where(:root:not([data-n19-safe])) main a.quicklinkcard-link.wag-card>.wag-contain{flex:0 0 auto!important}

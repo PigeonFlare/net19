@@ -31,7 +31,7 @@ header.gnt_n nav.gnt_n_mn a.gnt_n_mn_l::before,header.gnt_n nav.gnt_n_mn a.gnt_n
 header.gnt_n .gnt_n_dd{border-top:1px solid var(--n19-rule)!important;border-radius:0!important}
 header.gnt_n .gnt_n_dd_ls_a{font-family:"Unify Sans", "Helvetica Neue", Helvetica, Arial, sans-serif!important}
 header.gnt_n .gnt_n_dd_ls_a:hover{background:var(--n19-hover)!important}
-:where(:root:not([data-n19-bare])) aside.gnt_nb:has(>iframe.gnt_nb_if){display:none!important}
+:where(:root:not([data-n19-bare])) aside.gnt_nb:is([data-n19-h~="0qbivxp"],.n19-never:not(n19-never):not(*)){display:none!important}
 .gnt_sbt__ms::before{text-transform:uppercase!important;letter-spacing:.1em!important;font-size:10px!important;font-weight:700!important}
 .gnt_m_he,.gnt_m_tl_c,.gnt_m_sb_hl{letter-spacing:-.01em!important}
 .gnt_m_th,.gnt_m_tt::after{border-color:var(--n19-rule)!important}

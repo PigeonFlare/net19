@@ -372,3 +372,32 @@ test('the popup shows no site switch on a site without a theme', async () => {
   await expect(popup.locator('#site-row')).toBeHidden();
   expect((await popup.locator('body').innerText()).split('\n').map(line => line.trim()).filter(Boolean)).toEqual(['net19', 'Support further development']);
 });
+
+test('a compiled :has() condition follows the page before it paints, and a wiped marker comes back', async () => {
+  const page = await open('https://www.youtube.com/');
+  await expect(page.locator('html')).toHaveAttribute('data-n19-yt', 'www');
+  const shown = () => page.evaluate(async () => {
+    await null;
+    await new Promise(requestAnimationFrame);
+    return getComputedStyle(document.querySelector('#entry')!).display;
+  });
+  await page.evaluate(() => { const entry = document.createElement('ytd-guide-entry-renderer'); entry.id = 'entry'; entry.innerHTML = '<a id="link" href="/feed/library">Library</a>'; document.body.append(entry); });
+  await expect.poll(() => page.evaluate(() => getComputedStyle(document.querySelector('#entry')!).display)).not.toBe('none');
+  const changed = await page.evaluate(async () => {
+    const link = document.createElement('a'); link.id = 'downloads'; link.href = '/feed/downloads';
+    document.querySelector('#entry')!.append(link);
+    await null;
+    await new Promise(requestAnimationFrame);
+    return [getComputedStyle(document.querySelector('#entry')!).display, document.querySelector('#entry')!.getAttribute('data-n19-h')];
+  });
+  expect(changed[0]).toBe('none');
+  expect(changed[1]).toMatch(/^[0-9a-z]{7}$/);
+  await page.evaluate(() => document.querySelector('#entry')!.removeAttribute('data-n19-h'));
+  await expect(page.locator('#entry')).toHaveAttribute('data-n19-h', changed[1]!);
+  expect(await page.evaluate(() => getComputedStyle(document.querySelector('#entry')!).display)).toBe('none');
+  await page.evaluate(() => document.querySelector('#downloads')!.remove());
+  expect(await shown()).not.toBe('none');
+  await expect(page.locator('#entry')).not.toHaveAttribute('data-n19-h', /.*/);
+  await page.evaluate(() => document.querySelector('#link')!.setAttribute('href', '/feed/downloads'));
+  expect(await shown()).toBe('none');
+});

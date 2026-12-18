@@ -23,8 +23,8 @@ button.sui-rounded-full.sui-border-solid,a.sui-rounded-full.sui-border-solid{bor
 :where(:root:not([data-n19-safe])) #header-root #typeahead-container,#header-root:where(:root:not([data-n19-safe])) #typeahead-container,:where(:root:not([data-n19-safe])) #header-root #typeahead-container>div,#header-root:where(:root:not([data-n19-safe])) #typeahead-container>div{width:100%!important}
 #header-nav-container p,#header-content p{font-size:13px!important;color:var(--n19-text)!important}
 :where(:root:not([data-n19-safe])) #header-nav-container svg,#header-nav-container:where(:root:not([data-n19-safe])) svg{width:20px!important;height:20px!important}
-#root a.sui-whitespace-nowrap:has(>div>span.sui-text-ellipsis){border:0!important;background:transparent!important;box-shadow:none!important}
-#root a.sui-whitespace-nowrap:has(>div>span.sui-text-ellipsis)>div{border:0!important;background:transparent!important}
+#root a.sui-whitespace-nowrap:is([data-n19-h~="0r1g0i7"],.n19-never:not(n19-never):not(n19-never):not(*)){border:0!important;background:transparent!important;box-shadow:none!important}
+#root a.sui-whitespace-nowrap:is([data-n19-h~="0r1g0i7"],.n19-never:not(n19-never):not(n19-never):not(*))>div{border:0!important;background:transparent!important}
 #root a.sui-whitespace-nowrap span.sui-text-ellipsis{color:var(--n19-text)!important;font-size:14px!important}
 #root a.sui-whitespace-nowrap:hover span.sui-text-ellipsis{color:var(--n19-orange)!important;text-decoration:underline!important}
 :where(:root:not([data-n19-bare])) #sign-in-bubble,#sign-in-bubble:where(:root:not([data-n19-bare])){display:none!important}

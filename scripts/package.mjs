@@ -2,8 +2,8 @@ import { zipSync } from 'fflate';
 import { readdir, readFile, mkdir, writeFile, rm } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 const root = new URL('../', import.meta.url);
-const EXTENSION = /^(?:icons\/\d+\.png|dist\/(?:background|popup|content|main|runtime|safe|safe-narrow)\.js|dist\/themes\/[a-z0-9]+\.css|popup\.html|ui\.css|themes\/[a-z0-9]+\.js|manifest\.json)$/;
-const SOURCES = /^(?:themes\/[a-z0-9]+\.css|icons\/logo\.png)$/;
+const EXTENSION = /^(?:icons\/\d+\.png|dist\/(?:background|popup|content|main|runtime|safe|safe-narrow)\.js|dist\/themes\/[a-z0-9]+\.(?:css|has\.js)|popup\.html|ui\.css|themes\/[a-z0-9]+\.js|manifest\.json)$/;
+const SOURCES = /^(?:themes\/[a-z0-9]+\.css|icons\/logo\.png|dist\/has-themes\.json)$/;
 const files = {};
 async function collect(directory, prefix = '') {
   for (const entry of (await readdir(directory, { withFileTypes: true })).sort((a, b) => a.name.localeCompare(b.name))) {

@@ -1,0 +1,15 @@
+(globalThis.net19Has ??= []).push(
+["08r73ff","html[data-n19-g=\"accounts\"] .TcuCfd main>div:has(#identifierNext,#passwordNext,[id$=\"Next\"])","html[data-n19-g=\"accounts\"] .TcuCfd main>div","subtree",["class","data-n19-g","id"],["class","data-n19-g"]],
+["0dccc27","html body [aria-hidden=\"true\"]:is(p,li,td,th,dd,dt,label,input,textarea,select,button,a,span,div,time,small,strong,b,em,cite,figcaption,summary,blockquote,section,article,form,nav,footer,main,aside,ul,ol,md-filled-button,md-outlined-button,md-text-button):has(*)","html body [aria-hidden=\"true\"]:is(p,li,td,th,dd,dt,label,input,textarea,select,button,a,span,div,time,small,strong,b,em,cite,figcaption,summary,blockquote,section,article,form,nav,footer,main,aside,ul,ol,md-filled-button,md-outlined-button,md-text-button)","subtree",["aria-hidden"],[]],
+["0f0egii","html[data-n19-g=\"accounts\"] .TcuCfd main>div:has([id$=\"Next\"])","html[data-n19-g=\"accounts\"] .TcuCfd main>div","subtree",["class","data-n19-g","id"],["class","data-n19-g"]],
+["0fnydg5","html[data-n19-g=\"accounts\"] .TcuCfd main>div>*:has(img)","html[data-n19-g=\"accounts\"] .TcuCfd main>div>*","subtree",["class","data-n19-g"],["class","data-n19-g"]],
+["0m64hb6","html header#gb :is(a,div,span)[class*=\"gb_\"]:has(*)","html header#gb :is(a,div,span)[class*=\"gb_\"]","subtree",["class","id"],["id"]],
+["0vzg6ab","html[data-n19-g=\"one\"] li:has(>a[class^=\"link_\"][href*=\"/google-ai\"])","html[data-n19-g=\"one\"] li","subtree",["class","data-n19-g","href"],["data-n19-g"]],
+["18hhhr3","html[data-n19-g=\"workspace\"] :is(li,div):has(>:nth-child(2))","html[data-n19-g=\"workspace\"] :is(li,div)","subtree",["data-n19-g"],["data-n19-g"]],
+["1but6z8","html[data-n19-g=\"accounts\"] [jscontroller]:has(>#yDmH0d>c-wiz>main)","html[data-n19-g=\"accounts\"] [jscontroller]","subtree",["data-n19-g","id","jscontroller"],["data-n19-g"]],
+["1h33ov5","html[data-n19-g=\"policies\"] :is(nav,[role=\"navigation\"]):has([role=\"tab\"])","html[data-n19-g=\"policies\"] :is(nav,[role=\"navigation\"])","subtree",["data-n19-g","role"],["data-n19-g"]],
+["1huzptg","html[data-n19-g=\"play\"] [data-n19-shape=\"card\"]:has(>img:only-child)","html[data-n19-g=\"play\"] [data-n19-shape=\"card\"]","subtree",["data-n19-g","data-n19-shape"],["data-n19-g"]],
+["1l9yxz1","html[data-n19-g=\"one\"] li:has(>a[class^=\"mobileMenuLink_\"][href*=\"/google-ai\"])","html[data-n19-g=\"one\"] li","subtree",["class","data-n19-g","href"],["data-n19-g"]],
+["1rs56zu","html[data-n19-g=\"one\"] g1-banner:has(a[href*=\"/ai-\"])","html[data-n19-g=\"one\"] g1-banner","subtree",["data-n19-g","href"],["data-n19-g"]],
+["1v5i6pj","html[data-n19-g=\"workspace\"] :is(li,div):has(>a[class*=\"NavGroupButton\"][href*=\"/solutions/ai\"])","html[data-n19-g=\"workspace\"] :is(li,div)","subtree",["class","data-n19-g","href"],["data-n19-g"]],
+["1xqxb9p","html header#gb form[role=\"search\"]>div:has(input)","html header#gb form[role=\"search\"]>div","subtree",["id","role"],["id","role"]]);

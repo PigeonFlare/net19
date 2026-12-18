@@ -16,7 +16,7 @@ a[data-testid="sc-account-login-link"]{font-size:13px!important;border-radius:0!
 ul[data-qa="header-nav-links-ul"] a,ul[data-qa="product-nav-links-ul"] a{border-radius:0!important}
 ul[data-qa="header-nav-links-ul"] a :is(p,span),ul[data-qa="product-nav-links-ul"] a :is(p,span){font-size:13px!important;font-weight:700!important;letter-spacing:.01em!important}
 ul[data-qa="header-nav-links-ul"] a:hover :is(p,span){color:var(--n19-link)!important}
-:where(:root:not([data-n19-bare])) ul[data-qa="product-nav-links-ul"] li:has(a[href*="wpintelligence"]),:where(:root:not([data-n19-bare])) ul[data-qa="product-nav-links-ul"] li:has(a[href*="/ripple"]){display:none!important}
+:where(:root:not([data-n19-bare])) ul[data-qa="product-nav-links-ul"] li:is([data-n19-h~="1n2naom"],.n19-never:not(n19-never):not(*)),:where(:root:not([data-n19-bare])) ul[data-qa="product-nav-links-ul"] li:is([data-n19-h~="0aoa49q"],.n19-never:not(n19-never):not(*)){display:none!important}
 .hpgrid .headline h2,.hpgrid .headline h3{font-family:Postoni, "PostoniWide", "Bodoni 72", "Bodoni MT", Didot, Georgia, serif!important;font-weight:700!important;letter-spacing:-.01em!important;color:var(--n19-head)!important}
 .hpgrid .headline a:hover{color:var(--n19-link)!important;text-decoration:none!important}
 .hpgrid .font-size-blurb{font-family:Franklin, "Franklin ITC", "Helvetica Neue", Helvetica, Arial, sans-serif!important;color:var(--n19-soft)!important}
@@ -59,10 +59,10 @@ main form [data-testid="input-text-container"]{border-radius:0!important;border-
 main section>div>a[href] p[class]:first-child{letter-spacing:-.01em}
 footer[aria-label="Site footer"]{border-top:1px solid var(--n19-hair)!important}
 footer[aria-label="Site footer"] h2[data-qa="footer-section-title"]{text-transform:uppercase!important;font-size:12px!important;letter-spacing:.06em!important}
-:where(:root:not([data-n19-bare])) footer[aria-label="Site footer"] li:has(>a[href*="wpintelligence"]),:where(:root:not([data-n19-bare])) footer[aria-label="Site footer"] li:has(>a[href*="onelink.me"]){display:none!important}
-:where(:root:not([data-n19-bare])) button[aria-label="News alerts"],:where(:root:not([data-n19-bare])) button[aria-label="Save this article"],:where(:root:not([data-n19-bare])) li:has(>a:is([href*="/recipes/"],[href*="vulnerability-disclosure"],[href*="workforce-demographics"],[href*="/enterprise/"])),:where(:root:not([data-n19-bare])) form[role="search"]:has(input:is([placeholder*="recipe"i],[aria-label*="recipe"i],[name*="recipe"i])),:where(:root:not([data-n19-bare])) :is(section,div)[data-qa*="recipe"i],:is(section,div)[data-qa*="recipe"i]:where(:root:not([data-n19-bare])){display:none!important}
+:where(:root:not([data-n19-bare])) footer[aria-label="Site footer"] li:is([data-n19-h~="164qtjj"],.n19-never:not(n19-never):not(*)),:where(:root:not([data-n19-bare])) footer[aria-label="Site footer"] li:is([data-n19-h~="1lns232"],.n19-never:not(n19-never):not(*)){display:none!important}
+:where(:root:not([data-n19-bare])) button[aria-label="News alerts"],:where(:root:not([data-n19-bare])) button[aria-label="Save this article"],:where(:root:not([data-n19-bare])) li:is([data-n19-h~="03xwefe"],.n19-never:not(n19-never):not(*)),:where(:root:not([data-n19-bare])) form[role="search"]:is([data-n19-h~="12wzryc"],.n19-never:not(n19-never):not(*)),:where(:root:not([data-n19-bare])) :is(section,div)[data-qa*="recipe"i],:is(section,div)[data-qa*="recipe"i]:where(:root:not([data-n19-bare])){display:none!important}
 #sf-primary-nav nav[aria-label="Primary"]{background:#111!important;border-bottom:0!important}
 #sf-primary-nav nav[aria-label="Primary"] :is(button,a):not([href*="subscribe"i]){color:#fff!important}
 #sf-primary-nav nav[aria-label="Primary"] :is(button,a):not([href*="subscribe"i]) svg{fill:#fff!important;color:#fff!important}
 #sf-primary-nav nav[aria-label="Primary"] button[aria-label="Search and browse sections"]{border:1px solid #444!important;border-radius:2px!important;background:#222!important}
-:where(:root:not([data-n19-bare])) li:has(>a[href$="washingtonpost.com/games/"]){display:none!important}
+:where(:root:not([data-n19-bare])) li:is([data-n19-h~="1l13fna"],.n19-never:not(n19-never):not(*)){display:none!important}

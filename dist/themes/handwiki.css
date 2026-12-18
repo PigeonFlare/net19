@@ -34,4 +34,4 @@ body.skin-timeless #mw-footer-container a{color:var(--n19-link)!important}
 body.skin-timeless #mw-footer-container :is(li,div,span,p){color:var(--n19-text)}
 :where(:root:not([data-n19-bare])) body.skin-timeless :is(#darkswitch,#hwbookmark,div[id^="rating_"]){display:none!important}
 :where(:root:not([data-n19-bare])) body .swal2-container.swal2-bottom-end{display:none!important}
-:where(:root:not([data-n19-bare])) body.skin-timeless .mw-portlet:has(li):not(:has(li:not([data-net19-hidden]))){display:none!important}
+:where(:root:not([data-n19-bare])) body.skin-timeless .mw-portlet:is(:where([data-n19-h~="0rz3vgd"]),:not(n19-never):not(*)):not(:is([data-n19-h~="1gru8nb"],.n19-never:not(n19-never):not(*))){display:none!important}

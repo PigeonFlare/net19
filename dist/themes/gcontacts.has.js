@@ -1,0 +1,5 @@
+(globalThis.net19Has ??= []).push(
+["013y6zz",":is(html[data-n19-g=\"contacts\"]) [role=\"navigation\"] div:has(+div a[href$=\"/suggestions\"])",":is(html[data-n19-g=\"contacts\"]) [role=\"navigation\"] div","next",["data-n19-g","href","role"],["data-n19-g","role"]],
+["15b1ndx",":is(html[data-n19-g=\"contacts\"]) [role=\"navigation\"] div:has(a,button,[role=\"button\"],input)",":is(html[data-n19-g=\"contacts\"]) [role=\"navigation\"] div","subtree",["data-n19-g","role"],["data-n19-g","role"]],
+["19gmv6i",":is(html[data-n19-g=\"contacts\"]) main.aLDbGb>.D1Vbte:has(.eVDL2-WsjYwc.a8pf4d)",":is(html[data-n19-g=\"contacts\"]) main.aLDbGb>.D1Vbte","subtree",["class","data-n19-g"],["class","data-n19-g"]],
+["1gpbonn",":is(html[data-n19-g=\"contacts\"]) [role=\"navigation\"].ANsHhf .aHij0b-WsjYwc.R2HVJf:has([aria-current=\"page\"])",":is(html[data-n19-g=\"contacts\"]) [role=\"navigation\"].ANsHhf .aHij0b-WsjYwc.R2HVJf","subtree",["aria-current","class","data-n19-g","role"],["class","data-n19-g","role"]]);

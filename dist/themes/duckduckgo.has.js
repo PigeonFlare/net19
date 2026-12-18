@@ -1,0 +1,16 @@
+(globalThis.net19Has ??= []).push(
+["0flcl91","body.body--serp article[data-testid=\"result\"] :is(span,div):has(>a[data-testid=\"result-extras-site-search-link\"])","body.body--serp article[data-testid=\"result\"] :is(span,div)","subtree",["class","data-testid"],["class","data-testid"]],
+["0hi6rc7","body.body--serp article[data-testid=\"result\"]>div:has(>button[type=\"button\"])","body.body--serp article[data-testid=\"result\"]>div","subtree",["class","data-testid","type"],["class","data-testid"]],
+["0hmmtrm","body.body--serp article[data-testid=\"result\"]>div:has([data-testid=\"result-extras-url-link\"])","body.body--serp article[data-testid=\"result\"]>div","subtree",["class","data-testid"],["class","data-testid"]],
+["0k90359","body.body--serp article[data-testid=\"result\"] div:has(>div>span>a[data-testid=\"result-extras-site-search-link\"])","body.body--serp article[data-testid=\"result\"] div","subtree",["class","data-testid"],["class","data-testid"]],
+["0psqiqc","body.body--serp article[data-testid=\"result\"]>div:has([data-testid^=\"result-extras\"])","body.body--serp article[data-testid=\"result\"]>div","subtree",["class","data-testid"],["class","data-testid"]],
+["0sg0o22","body.body--serp [data-testid=\"search-form-input-wrapper\"]:has([data-testid=\"search-autocomplete-menu\"] [role=\"option\"])","body.body--serp [data-testid=\"search-form-input-wrapper\"]","subtree",["class","data-testid","role"],["class"]],
+["0u41l6p","body.body--serp article[data-testid=\"result\"] div:has(>a[data-testid=\"result-extras-url-link\"])","body.body--serp article[data-testid=\"result\"] div","subtree",["class","data-testid"],["class","data-testid"]],
+["10f25s9","body.body--serp article[data-testid=\"result\"]>div:has(ul li a h3)","body.body--serp article[data-testid=\"result\"]>div","subtree",["class","data-testid"],["class","data-testid"]],
+["13c32oo","main[data-testid=\"home-desktop\"] section:has(>h1)","main[data-testid=\"home-desktop\"] section","subtree",["data-testid"],["data-testid"]],
+["17bcera","main[data-testid=\"home-desktop\"] header>section:has(form#searchbox_homepage)","main[data-testid=\"home-desktop\"] header>section","subtree",["data-testid","id"],["data-testid"]],
+["1admpob","body.body--serp article[data-testid=\"result\"]>div:has(>h2)","body.body--serp article[data-testid=\"result\"]>div","subtree",["class","data-testid"],["class","data-testid"]],
+["1io5yre","body.body--serp article[data-testid=\"result\"] div:has(>ul>li>a h3)","body.body--serp article[data-testid=\"result\"] div","subtree",["class","data-testid"],["class","data-testid"]],
+["1oyfa10","body.body--serp article[data-testid=\"result\"]>div:has(h2)","body.body--serp article[data-testid=\"result\"]>div","subtree",["class","data-testid"],["class","data-testid"]],
+["1t81y6w","body.body--serp [data-testid=\"search-form-input-wrapper\"]:has(+* [data-testid=\"search-autocomplete-menu\"] [role=\"option\"])","body.body--serp [data-testid=\"search-form-input-wrapper\"]","next",["class","data-testid","role"],["class"]],
+["1wzx6j1","main[data-testid=\"home-desktop\"] section:has(form)","main[data-testid=\"home-desktop\"] section","subtree",["data-testid"],["data-testid"]]);

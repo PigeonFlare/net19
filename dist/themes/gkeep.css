@@ -1,2 +1,2 @@
 header#gb img[src*="logo_keep"]{content:url("https://www.gstatic.com/images/branding/product/2x/keep_48dp.png")!important}
-:where(:root:not([data-n19-bare])) div.IVT3Ae-WsjYwc-UMrnmb:has(.IVT3Ae-WsjYwc-UMrnmb-r4nke){display:none!important}
+:where(:root:not([data-n19-bare])) div.IVT3Ae-WsjYwc-UMrnmb[data-n19-h~="0nh1gag"]{display:none!important}

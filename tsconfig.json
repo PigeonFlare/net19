@@ -10,6 +10,7 @@
     "noUnusedParameters": true,
     "skipLibCheck": true,
     "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
     "types": ["chrome", "node"]
   },
   "include": ["src", "tests", "scripts/*.ts", "playwright.config.ts"]

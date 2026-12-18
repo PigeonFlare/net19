@@ -8,7 +8,7 @@ form[role="search"] .RNNXgb:hover,form[role="search"] .emcav .RNNXgb{box-shadow:
 form[role="search"] .SDkEP,form[role="search"] .fM33ce,form[role="search"] .dRYYxd{background:transparent!important}
 form[role="search"] .aajZCb,.UUbT9,.erkvQe{background:var(--n19-bg)!important;box-shadow:var(--n19-shadow)!important;border-radius:0 0 24px 24px!important}
 textarea[name="q"],input[name="q"]{color:var(--n19-text)!important;background:transparent!important;font-size:16px!important}
-:where(:root:not([data-n19-bare])) form[role="search"] button.UbbAWe,:where(:root:not([data-n19-bare])) form[role="search"] div.etxtjc:not(:has([aria-label="Search by voice"i])),:where(:root:not([data-n19-bare])) form[role="search"] button.plR5qb,:where(:root:not([data-n19-bare])) form[role="search"] [aria-label="AI Mode"i],:where(:root:not([data-n19-bare])) form[role="search"] [role="button"][aria-label="Search by image"i]{display:none!important}
+:where(:root:not([data-n19-bare])) form[role="search"] button.UbbAWe,:where(:root:not([data-n19-bare])) form[role="search"] div.etxtjc:not([data-n19-h~="04rnfp6"]),:where(:root:not([data-n19-bare])) form[role="search"] button.plR5qb,:where(:root:not([data-n19-bare])) form[role="search"] [aria-label="AI Mode"i],:where(:root:not([data-n19-bare])) form[role="search"] [role="button"][aria-label="Search by image"i]{display:none!important}
 :where(:root:not([data-n19-safe])) form[role="search"] :not([style*="none"])>[aria-label="Search by voice"i]{display:flex!important}
 form[role="search"] :not([style*="none"])>[aria-label="Search by voice"i]{visibility:visible!important;opacity:1!important}
 form[role="search"] .RNNXgb :is(textarea[name="q"],input[name="q"]),form[role="search"] .RNNXgb .a4bIc{text-decoration:none!important;outline:none!important;border:0!important;box-shadow:none!important}
@@ -28,15 +28,15 @@ form[role="search"] .RNNXgb textarea[name="q"]{line-height:22px!important}
 :where(:root:not([data-n19-safe])) #sI1XGe,#sI1XGe:where(:root:not([data-n19-safe])){height:179px!important;max-height:179px!important}
 form[role="search"] [aria-label="Search by voice"]{background:url("https://www.google.com/images/branding/googlemic/2x/googlemic_color_24dp.png") center / 24px 24px no-repeat!important}
 :where(:root:not([data-n19-bare])) form[role="search"] [aria-label="Search by voice"]>svg{visibility:hidden!important}
-div:has(>svg[viewBox="0 0 272 92"]){background:url("https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_272x92dp.png") center bottom / 272px 92px no-repeat!important}
-:where(:root:not([data-n19-bare])) div:has(>svg[viewBox="0 0 272 92"])>svg{visibility:hidden!important}
+div:is([data-n19-h~="1x7hzbg"],.n19-never:not(n19-never):not(*)){background:url("https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_272x92dp.png") center bottom / 272px 92px no-repeat!important}
+:where(:root:not([data-n19-bare])) div:is([data-n19-h~="1x7hzbg"],.n19-never:not(n19-never):not(*))>svg{visibility:hidden!important}
 input[name="btnK"],input[name="btnI"]{background:var(--n19-button)!important;border:1px solid var(--n19-button)!important;border-radius:4px!important;color:var(--n19-button-text)!important;font-size:14px!important;font-family:arial, sans-serif!important;box-shadow:none!important}
 :where(:root:not([data-n19-safe])) input[name="btnK"],:where(:root:not([data-n19-safe])) input[name="btnI"]{height:36px!important}
 input[name="btnK"],input[name="btnI"]{line-height:27px!important}
 :where(:root:not([data-n19-safe])) input[name="btnK"],:where(:root:not([data-n19-safe])) input[name="btnI"]{padding:0 16px!important;margin:11px 4px!important}
 input[name="btnK"]:hover,input[name="btnI"]:hover{border-color:var(--n19-button-hover-border)!important;color:var(--n19-text)!important;box-shadow:0 1px 1px rgba(0,0,0,.1)!important}
 :where(:root:not([data-n19-bare])) a#logo svg,:where(:root:not([data-n19-bare])) #logo img,#logo:where(:root:not([data-n19-bare])) img,:where(:root:not([data-n19-bare])) a[href*="webhp"] svg[viewBox="0 0 272 92"]{visibility:hidden!important}
-a#logo,a[href*="webhp"]:has(svg[viewBox="0 0 272 92"]){background:url("https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_92x30dp.png") left center / 92px 30px no-repeat!important}
+a#logo,a[href*="webhp"]:is([data-n19-h~="049n6bf"],.n19-never:not(n19-never):not(*)){background:url("https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_92x30dp.png") left center / 92px 30px no-repeat!important}
 div[role="navigation"] a,#hdtb a,[role="list"] a[role="link"]{color:var(--n19-text-3)!important}
 div[role="navigation"] [aria-current="page"],div[role="navigation"] [selected],#hdtb .hdtb-msel{color:var(--n19-accent)!important;border-color:var(--n19-accent)!important}
 :where(:root:not([data-n19-bare])) a[href*="udm=50"],:where(:root:not([data-n19-bare])) a[href*="udm=39"],:where(:root:not([data-n19-bare])) a[href*="udm=18"],:where(:root:not([data-n19-bare])) a[href*="udm=14"],:where(:root:not([data-n19-bare])) a[href*="udm=forums"],:where(:root:not([data-n19-bare])) a[href*="udm=web&"],:where(:root:not([data-n19-bare])) a[href$="udm=web"]{display:none!important}
@@ -100,7 +100,7 @@ div[role="navigation"] .R1QWuf{font-size:13px!important}
 #rcnt [role="heading"][aria-level="2"]:is(.mgAbYb,.RES9jf),#rcnt .mgAbYb[role="heading"]{font-size:20px!important;font-weight:400!important;color:var(--n19-heading)!important}
 #rcnt .mgAbYb[role="heading"][aria-level="3"]{font-size:20px!important}
 #rcnt [data-attrid="title"][role="heading"]{font-size:30px!important;line-height:36px!important;font-weight:400!important;color:var(--n19-heading)!important}
-:where(:root:not([data-n19-bare])) [aria-label="About this result"i][role="button"],[aria-label="About this result"i][role="button"]:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) #rcnt .YR2tRd:has([aria-label="About this result"i]),#rcnt:where(:root:not([data-n19-bare])) .YR2tRd:has([aria-label="About this result"i]){display:none!important}
+:where(:root:not([data-n19-bare])) [aria-label="About this result"i][role="button"],[aria-label="About this result"i][role="button"]:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) #rcnt .YR2tRd[data-n19-h~="0tdhasu"],#rcnt:where(:root:not([data-n19-bare])) .YR2tRd[data-n19-h~="0tdhasu"]{display:none!important}
 :where(:root:not([data-n19-safe])) #search a.zReHs .ESMNde,#search:where(:root:not([data-n19-safe])) a.zReHs .ESMNde,:where(:root:not([data-n19-safe])) #rso a.zReHs .ESMNde,#rso:where(:root:not([data-n19-safe])) a.zReHs .ESMNde{max-width:none!important}
 :where(:root:not([data-n19-safe])) #search a.zReHs :is(.q0vns,.CA5RN),#search:where(:root:not([data-n19-safe])) a.zReHs :is(.q0vns,.CA5RN),:where(:root:not([data-n19-safe])) #rso a.zReHs :is(.q0vns,.CA5RN),#rso:where(:root:not([data-n19-safe])) a.zReHs :is(.q0vns,.CA5RN){overflow:visible!important}
 :where(:root:not([data-n19-safe])) #search a.zReHs cite,#search:where(:root:not([data-n19-safe])) a.zReHs cite,:where(:root:not([data-n19-safe])) #rso a.zReHs cite,#rso:where(:root:not([data-n19-safe])) a.zReHs cite{overflow:visible!important}
@@ -112,7 +112,7 @@ div[role="navigation"] .R1QWuf{font-size:13px!important}
 [data-n19-shape="pill"]{background-color:transparent!important;border-color:transparent!important;border-radius:0!important;box-shadow:none!important}
 [data-n19-shape="pill"],[data-n19-shape="pill"] :is(span,div){color:var(--n19-link)!important}
 [data-n19-shape="pill"] svg{fill:var(--n19-link)!important;color:var(--n19-link)!important}
-:where(:root:not([data-n19-bare])) hr:has(+[data-n19-shape="pill"]),:where(:root:not([data-n19-bare])) [data-n19-shape="pill"]+hr,[data-n19-shape="pill"]:where(:root:not([data-n19-bare]))+hr{visibility:hidden!important}
+:where(:root:not([data-n19-bare])) hr[data-n19-h~="1c8dfwl"],:where(:root:not([data-n19-bare])) [data-n19-shape="pill"]+hr,[data-n19-shape="pill"]:where(:root:not([data-n19-bare]))+hr{visibility:hidden!important}
 :where(:root:not([data-n19-safe])) .vtSz8d [jsname="wRSfy"],.vtSz8d:where(:root:not([data-n19-safe])) [jsname="wRSfy"]{display:flex!important;gap:8px!important;overflow-x:auto!important;overflow-y:hidden!important}
 .vtSz8d [jsname="wRSfy"]{scrollbar-width:thin}
 :where(:root:not([data-n19-safe])) .vtSz8d [jsname="wRSfy"]>.sHEJob,.vtSz8d:where(:root:not([data-n19-safe])) [jsname="wRSfy"]>.sHEJob{flex:0 0 205px!important;width:205px!important}
@@ -161,7 +161,7 @@ div[role="navigation"] .R1QWuf{font-size:13px!important}
 :where(:root:not([data-n19-safe])) .pWvJNd article,.pWvJNd:where(:root:not([data-n19-safe])) article{padding:16px!important}
 .pWvJNd article [data-n19-shape="card"]{border-color:transparent!important}
 :where(:root:not([data-n19-bare])) #appbar div[role="navigation"]:is(.IGMoeb,[aria-label="Refinement"i]),#appbar:where(:root:not([data-n19-bare])) div[role="navigation"]:is(.IGMoeb,[aria-label="Refinement"i]){display:none!important}
-:where(:root:not([data-n19-bare])) #rcnt :is(.cUnQKe,[jscontroller="Da4hkd"]):has(.related-question-pair),#rcnt:where(:root:not([data-n19-bare])) :is(.cUnQKe,[jscontroller="Da4hkd"]):has(.related-question-pair),:where(:root:not([data-n19-bare])) #botstuff :is(.cUnQKe,[jscontroller="Da4hkd"]):has(.related-question-pair),#botstuff:where(:root:not([data-n19-bare])) :is(.cUnQKe,[jscontroller="Da4hkd"]):has(.related-question-pair){display:none!important}
+:where(:root:not([data-n19-bare])) #rcnt :is(.cUnQKe,[jscontroller="Da4hkd"])[data-n19-h~="0ipy1jh"],#rcnt:where(:root:not([data-n19-bare])) :is(.cUnQKe,[jscontroller="Da4hkd"])[data-n19-h~="0ipy1jh"],:where(:root:not([data-n19-bare])) #botstuff :is(.cUnQKe,[jscontroller="Da4hkd"])[data-n19-h~="0t75nk5"],#botstuff:where(:root:not([data-n19-bare])) :is(.cUnQKe,[jscontroller="Da4hkd"])[data-n19-h~="0t75nk5"]{display:none!important}
 :where(:root:not([data-n19-bare])) form[role="search"]~* [role="button"][aria-label="Share"i][data-dt],:where(:root:not([data-n19-bare])) form[role="search"]+div>[role="button"][aria-label="Share"i]{display:none!important}
 #rso :is(a.DHZ0Bd,.D33W6b a[href],a.Gwptse),#rso :is(a.DHZ0Bd,.D33W6b a[href],a.Gwptse) :is(span,div){color:var(--n19-link)!important;-webkit-text-fill-color:var(--n19-link)!important}
 #rso :is(a.DHZ0Bd,.D33W6b a[href],a.Gwptse):visited,#rso :is(a.DHZ0Bd,.D33W6b a[href],a.Gwptse):visited :is(span,div){color:var(--n19-visited)!important;-webkit-text-fill-color:var(--n19-visited)!important}

@@ -12,8 +12,8 @@ html[data-net19-mode="dark"] header img[src*="logos/ziprecruiter"]{content:url("
 [class*="bg-button-primary"]:hover{background:var(--n19-green-hover)!important}
 [class*="bg-button-secondary"]{background:var(--n19-button-2)!important;border-radius:20px!important;border-color:var(--n19-field-border)!important}
 [class*="bg-button-secondary"],[class*="bg-button-secondary"] :is(p,span){color:var(--n19-green-text)!important}
-.rounded-8:has(>input),input.rounded-8{border-radius:2px!important}
-.rounded-8:has(>input){border-color:var(--n19-field-border)!important}
+.rounded-8:is(:where([data-n19-h~="1v84qps"]),:not(n19-never):not(*)),input.rounded-8{border-radius:2px!important}
+.rounded-8:is(:where([data-n19-h~="1v84qps"]),:not(n19-never):not(*)){border-color:var(--n19-field-border)!important}
 section.bg-\[\#F2F4F4\]{background:var(--n19-strip)!important}
 .xl\:bg-black,.xl\:bg-black>.bg-black,.xl\:text-inverse-primary{background:var(--n19-header)!important}
 .xl\:text-inverse-primary,.xl\:text-inverse-primary :is(p,h1,h2,span):not([class*="bg-button"] *){color:var(--n19-header-text)!important}
@@ -30,8 +30,8 @@ section[data-sentry-component="BeSeenFirstSearchBar"]{background:var(--n19-heade
 :where(:root:not([data-n19-safe])) section[data-sentry-component="BeSeenFirstSearchBar"] input:not([type="hidden"]){height:34px!important;padding-top:0!important;padding-bottom:0!important}
 section[data-sentry-component="BeSeenFirstSearchBar"] input:not([type="hidden"]){font-size:13px!important;line-height:34px!important}
 section[data-sentry-component="BeSeenFirstSearchBar"] input::placeholder{color:var(--n19-placeholder)!important;opacity:1!important}
-:where(:root:not([data-n19-safe])) section[data-sentry-component="BeSeenFirstSearchBar"] div.rounded-8:has(>input){height:36px!important}
-section[data-sentry-component="BeSeenFirstSearchBar"] div.rounded-8:has(>input){border:1px solid var(--n19-field-border)!important;border-radius:2px!important;background:var(--n19-header)!important}
+:where(:root:not([data-n19-safe])) section[data-sentry-component="BeSeenFirstSearchBar"] div.rounded-8:is(:where([data-n19-h~="1xgcbzv"]),:not(n19-never):not(*)){height:36px!important}
+section[data-sentry-component="BeSeenFirstSearchBar"] div.rounded-8:is(:where([data-n19-h~="1xgcbzv"]),:not(n19-never):not(*)){border:1px solid var(--n19-field-border)!important;border-radius:2px!important;background:var(--n19-header)!important}
 :where(:root:not([data-n19-safe])) section[data-sentry-component="BeSeenFirstSearchBar"] form{align-items:center!important}
 :where(:root:not([data-n19-safe])) section[data-sentry-component="BeSeenFirstSearchBar"] form>button{height:36px!important}
 section[data-sentry-component="BeSeenFirstSearchBar"] form>button{font-size:13px!important}

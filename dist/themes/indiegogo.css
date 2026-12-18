@@ -29,9 +29,9 @@ body,.gfu-layout{color:var(--n19-text)!important}
 ._tc--accent{color:var(--n19-pink)!important}
 .gfu-launch-project-box{background:var(--n19-alt)!important}
 .gfu-project-card__title{font-size:16px!important;line-height:22px!important;color:var(--n19-text)!important}
-:where(:root:not([data-n19-bare])) .gfu-footer div:has(>.fa-lightbulb):has(>.gfu-bt--caption),.gfu-footer:where(:root:not([data-n19-bare])) div:has(>.fa-lightbulb):has(>.gfu-bt--caption){display:none!important}
+:where(:root:not([data-n19-bare])) .gfu-footer div[data-n19-h~="0mozo4n"][data-n19-h~="1ggil9z"],.gfu-footer:where(:root:not([data-n19-bare])) div[data-n19-h~="0mozo4n"][data-n19-h~="1ggil9z"]{display:none!important}
 .gfu-footer-section{background-image:none!important}
-:where(:root:not([data-n19-bare])) [role="region"]:has(>section[aria-label="Become a creator statistics"]),[role="region"]:has(>section[aria-label="Become a creator statistics"]):where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) section[aria-labelledby="home-global-tags-title"]{display:none!important}
-:where(:root:not([data-n19-bare])) .gfu-header__actions .gfu-navbar-item:has(>button[aria-label="Language"],>button[aria-label="Activity"]),.gfu-header__actions:where(:root:not([data-n19-bare])) .gfu-navbar-item:has(>button[aria-label="Language"],>button[aria-label="Activity"]){display:none!important}
-:where(:root:not([data-n19-bare])) section[aria-labelledby="home-categories-title"] [role="listitem"]:has(a[href*="projectCatalogCategories=TTRPG"]){display:none!important}
+:where(:root:not([data-n19-bare])) [role="region"]:is([data-n19-h~="1xi3pyb"],.n19-never:not(n19-never):not(*)),[role="region"]:is([data-n19-h~="1xi3pyb"],.n19-never:not(n19-never):not(*)):where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) section[aria-labelledby="home-global-tags-title"]{display:none!important}
+:where(:root:not([data-n19-bare])) .gfu-header__actions .gfu-navbar-item:is([data-n19-h~="1bdwzqh"],.n19-never:not(n19-never):not(*)),.gfu-header__actions:where(:root:not([data-n19-bare])) .gfu-navbar-item:is([data-n19-h~="1bdwzqh"],.n19-never:not(n19-never):not(*)){display:none!important}
+:where(:root:not([data-n19-bare])) section[aria-labelledby="home-categories-title"] [role="listitem"]:is([data-n19-h~="1ei2tbj"],.n19-never:not(n19-never):not(*)){display:none!important}
 html[data-net19-mode="dark"] .gfu-scrollable-overlay::after{background-image:linear-gradient(rgba(26, 26, 26, 0) 1.74%, var(--n19-page) 50%)!important}

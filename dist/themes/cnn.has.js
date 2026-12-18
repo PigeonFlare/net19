@@ -1,0 +1,17 @@
+(globalThis.net19Has ??= []).push(
+["01b5rn3","nav#pageHeader .subnav__section:has(>a[href$=\"/science\"],>a[href$=\"/climate\"],>a[href*=\"/audio\"],>a[href$=\"/games\"])","nav#pageHeader .subnav__section","subtree",["class","href","id"],["id"]],
+["01haguv","nav#pageHeader .header__nav-item:has(>a:is([href$=\"/us\"],[href$=\"/world\"],[href$=\"/politics\"],[href$=\"/business\"],[href*=\"/opinion\"],[href$=\"/health\"],[href$=\"/entertainment\"],[href$=\"/style\"],[href$=\"/travel\"],[href$=\"/sport\"],[href$=\"/sports\"],[href$=\"/video\"],[href$=\"/videos\"]))","nav#pageHeader .header__nav-item","subtree",["class","href","id"],["id"]],
+["02diq8v",".footer__nav-item:has(>a[href$=\"/games\"])",".footer__nav-item","subtree",["class","href"],[]],
+["02gko5w","[class*=\"social-share\"] li:has(a[href*=\"threads\"])","[class*=\"social-share\"] li","subtree",["class","href"],["class"]],
+["0502ak6","footer#pageFooter .social-links__item:has(a[href*=\"linkedin\"])","footer#pageFooter .social-links__item","subtree",["class","href","id"],["id"]],
+["054zkaf",".social-share_labelled-list__share:has([class*=\"threads\"i])",".social-share_labelled-list__share","subtree",["class"],[]],
+["0aamiyu",".container.container_lead-package:has(a[href*=\"subwall\"])",".container.container_lead-package","subtree",["class","href"],[]],
+["0xw8rmd","footer#pageFooter .social-links__item:has(a[href*=\"threads\"])","footer#pageFooter .social-links__item","subtree",["class","href","id"],["id"]],
+["0zq4nb9","nav#pageHeader .subnav__subsection:has(>a[href*=\"/subscription\"])","nav#pageHeader .subnav__subsection","subtree",["class","href","id"],["id"]],
+["0zw1ga2","footer#pageFooter .social-links__item:has(a[href*=\"tiktok\"])","footer#pageFooter .social-links__item","subtree",["class","href","id"],["id"]],
+["11kvpw5","footer#pageFooter .subnav__section:has(>a[href$=\"/science\"],>a[href$=\"/climate\"],>a[href*=\"/audio\"])","footer#pageFooter .subnav__section","subtree",["class","href","id"],["id"]],
+["17bg97d",".subnav__section:has(>a[href$=\"/games\"])",".subnav__section","subtree",["class","href"],[]],
+["19io3lp","footer#pageFooter .subnav__subsection:has(>a[href*=\"/subscription\"])","footer#pageFooter .subnav__subsection","subtree",["class","href","id"],["id"]],
+["19w96dc",".product-zone:has(a.container__title-url[href*=\"/games\"])",".product-zone","subtree",["class","href"],[]],
+["1k8aqdj","nav#pageHeader :is(li,.header__nav-item):has(>a[href$=\"/games\"])","nav#pageHeader :is(li,.header__nav-item)","subtree",["class","href","id"],["id"]],
+["1o2ikge","[class*=\"ad-slot\"]:has(iframe)","[class*=\"ad-slot\"]","subtree",["class"],[]]);

@@ -1,0 +1,15 @@
+(globalThis.net19Has ??= []).push(
+["09lcnoy",":is(html[data-n19-g=\"maps\"]) li:has(>button[jsaction*=\"navigationrail.askMaps\"])",":is(html[data-n19-g=\"maps\"]) li","subtree",["data-n19-g","jsaction"],["data-n19-g"]],
+["0aqeka7",":is(html[data-n19-g=\"maps\"]) ul.lTfMvb[role=\"menu\"] li:has(>button[jsaction*=\"askGemini\"])",":is(html[data-n19-g=\"maps\"]) ul.lTfMvb[role=\"menu\"] li","subtree",["class","data-n19-g","jsaction","role"],["class","data-n19-g","role"]],
+["0bgcipa",":is(html[data-n19-g=\"maps\"]) [role=\"main\"] div:has(>a>div>img[src*=\"client=DESTINATION_EXPLORE\"])",":is(html[data-n19-g=\"maps\"]) [role=\"main\"] div","subtree",["data-n19-g","role","src"],["data-n19-g","role"]],
+["0na7xol",":is(html[data-n19-g=\"maps\"]) [role=\"main\"] div:has(a,h1,[role=\"tab\"])",":is(html[data-n19-g=\"maps\"]) [role=\"main\"] div","subtree",["data-n19-g","role"],["data-n19-g","role"]],
+["0xk3qxj",":is(html[data-n19-g=\"maps\"]) ul.lTfMvb[role=\"menu\"] li:has(>button.T2ozWe.gFIUjc)",":is(html[data-n19-g=\"maps\"]) ul.lTfMvb[role=\"menu\"] li","subtree",["class","data-n19-g","role"],["class","data-n19-g","role"]],
+["10d5owh",":is(html[data-n19-g=\"maps\"]) [role=\"main\"] div:has(>button[aria-label=\"Your Maps history\"])",":is(html[data-n19-g=\"maps\"]) [role=\"main\"] div","subtree",["aria-label","data-n19-g","role"],["data-n19-g","role"]],
+["117ubxp",":is(html[data-n19-g=\"maps\"]) [role=\"main\"] div:has(>div>div>div>button[aria-label=\"About these results\"])",":is(html[data-n19-g=\"maps\"]) [role=\"main\"] div","subtree",["aria-label","data-n19-g","role"],["data-n19-g","role"]],
+["1bbf40p",":is(html[data-n19-g=\"maps\"]) [role=\"main\"] [role=\"tablist\"]:has(>button[role=\"tab\"][aria-label^=\"Overview of\"])",":is(html[data-n19-g=\"maps\"]) [role=\"main\"] [role=\"tablist\"]","subtree",["aria-label","data-n19-g","role"],["data-n19-g","role"]],
+["1kbgu7q",":is(html[data-n19-g=\"maps\"]) ul.lTfMvb[role=\"menu\"] li:has([jsaction*=\"toggleSideBar\"])",":is(html[data-n19-g=\"maps\"]) ul.lTfMvb[role=\"menu\"] li","subtree",["class","data-n19-g","jsaction","role"],["class","data-n19-g","role"]],
+["1lfu38s",":is(html[data-n19-g=\"maps\"]) div:has(>button[aria-label=\"Show imagery\"])",":is(html[data-n19-g=\"maps\"]) div","subtree",["aria-label","data-n19-g"],["data-n19-g"]],
+["1lh1ixe",":is(html[data-n19-g=\"maps\"]) [role=\"main\"] div:has(>button[aria-label$=\"more options\"])",":is(html[data-n19-g=\"maps\"]) [role=\"main\"] div","subtree",["aria-label","data-n19-g","role"],["data-n19-g","role"]],
+["1mkpjgt",":is(html[data-n19-g=\"maps\"]) div:has(>div>div>button[aria-label=\"Show imagery\"])",":is(html[data-n19-g=\"maps\"]) div","subtree",["aria-label","data-n19-g"],["data-n19-g"]],
+["1oxcvrs",":is(html[data-n19-g=\"maps\"]) div:has(>div>div>div>button[aria-label=\"Show imagery\"])",":is(html[data-n19-g=\"maps\"]) div","subtree",["aria-label","data-n19-g"],["data-n19-g"]],
+["1xjpij6",":is(html[data-n19-g=\"maps\"]) div:has(>div>button[aria-label=\"Show imagery\"])",":is(html[data-n19-g=\"maps\"]) div","subtree",["aria-label","data-n19-g"],["data-n19-g"]]);

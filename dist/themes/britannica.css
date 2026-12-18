@@ -8,7 +8,7 @@ body,.font-serif,.topic-paragraph,.reading-channel,.topic-header,h1,h2,h3,h4,inp
 :where(:root:not([data-n19-safe])) .global-nav-categories-bar a.nav-bar-category,.global-nav-categories-bar:where(:root:not([data-n19-safe])) a.nav-bar-category{margin-left:9px!important;margin-right:9px!important}
 .global-nav-categories-bar a.nav-bar-category{letter-spacing:.2px!important}
 .global-nav-top-bar a.btn-blue,.global-nav-top-bar .btn-blue,#header a[href*="subscribe"i]{background:var(--n19-orange)!important;border-color:var(--n19-orange)!important;color:#fff!important;border-radius:0!important;text-transform:uppercase!important;font-weight:400!important}
-.global-nav-center-search-container input,.global-nav-search-bar-small input,#header input.font-16,input.search-query,input.search-query+*,form:has(>input.search-query){border-radius:0!important}
+.global-nav-center-search-container input,.global-nav-search-bar-small input,#header input.font-16,input.search-query,input.search-query+*,form:is([data-n19-h~="1rcrljg"],.n19-never:not(n19-never):not(*)){border-radius:0!important}
 .topic-header h1,h1.topic-title,.reading-channel h1{font-weight:300!important;font-size:40px!important;color:var(--n19-text)!important}
 .topic-paragraph{font-size:17px!important;line-height:1.85!important;color:var(--n19-text)!important}
 .topic-paragraph a{color:var(--n19-link)!important}

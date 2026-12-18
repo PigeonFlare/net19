@@ -27,6 +27,7 @@ Run these for every theme you change, in both `SCHEME=light` and `SCHEME=dark`:
 | `npm run audit:nav -- <id>` | Follows header, menu, launcher and footer links; reports unstyled destinations |
 | `npm run audit:rhythm -- <id>` | Pixel-based spacing and readability check (faint text, mismatched color patches, items padded unevenly); writes a crop gallery to review |
 | `npm run audit:churn -- <id>` | Times a small change in the middle of the page (a child added, an attribute, an inline style, a class) with and without net19 and lists sites where net19 adds more than 2 ms of style recalculation per change |
+| `npm run audit:has -- <id>` | Loads each page with net19, and once settled and again after scrolling one screen, checks that every selector whose `:has()` the build compiled into a marker matches exactly the elements the original selector does; lists any difference with its selector |
 | `npm run audit:words` | Pairs each theme's labels across languages for `theme.words` |
 
 `scripts/audit/page-checks.js` runs inside the page and reports `covered`, `offcenter`, `textoffcenter`, `overlap`, `lowcontrast` (contrast measured as actually shown), `dim`, `collide`, `cropped`, `effects`, `clipline`, `rowwrap`, `rowalign`, `spill`, `iconovertext` and `gap`; [Contributing](CONTRIBUTING.md) says what each one means. Also use it on signed-in pages.

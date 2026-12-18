@@ -8,7 +8,7 @@ net19 is a set of handmade themes and a service worker that registers them. It d
 | --- | --- |
 | `manifest.json`, `popup.html`, `ui.css`, `icons/` | the extension's static files |
 | `themes/<id>.css`, `themes/<id>.js` | one handmade theme per site |
-| `dist/` | everything `npm run build` generates, committed so the folder loads as is and never hand-edited: the scripts built from `src/` and `dist/themes/<id>.css`, compiled from `themes/<id>.css` with layout rules gated (see below) |
+| `dist/` | everything `npm run build` generates, committed so the folder loads as is and never hand-edited: the scripts built from `src/` and `dist/themes/<id>.css`, compiled from `themes/<id>.css` with layout rules gated and structural `:has()` turned into markers, with their conditions in `dist/themes/<id>.has.js` (see below) |
 | `src/themes.ts` | the list of themed sites, their domains and URL rules |
 | `src/background.ts`, `src/navigation.ts`, `src/settings.ts` | the service worker: registers themes, redirects to legacy frontends, stores the two switches |
 | `src/popup.ts` | the popup's two switches |
@@ -92,6 +92,8 @@ Sites change their markup without notice, so every theme is built to fail soft.
 - Everything else always applies: colors, fonts, borders, shadows, pictures and `--n19-*` tokens.
 
 The gates add no specificity (`:where`), keep every declaration in source order, and flatten nesting with `:is()`, so a page renders exactly as the source CSS would. With `data-n19-safe` set, the site keeps its current layout in 2019 colors and fonts, in both light and dark, with post-2019 features still removed. With `data-n19-bare` set as well, nothing is hidden either: the whole current page, in 2019 colors and fonts.
+
+**Conditions set by script.** A `:has()` makes every DOM change under its anchor restyle part of the page, which a player, chat or feed changes many times a second. So the build also compiles each structural `:has()` (one whose argument tests only elements, attributes and position, not `:hover`, `:focus`, `:checked` and other states) into a marker: `.card:has(.thumb)` becomes `.card[data-n19-h~="0k2c9vd"]`, with the same specificity, and the condition goes to `dist/themes/<id>.has.js`, registered before `dist/content.js`. `src/content/has.js` sets and clears the markers: once when `<html>` exists, then after each DOM change, in the same `requestAnimationFrame` as `net19.watch`, so a change is reflected before the next paint. It re-checks only the changed elements, their ancestors and the subtrees added, writes only where a marker differs, puts back markers a framework wipes, and waits eight times as long as its last pass took before the next, so it never takes more than about a ninth of a core. A `:has()` on a compound with no type, class, id or attribute, one that tests a state, and one whose argument looks outside the anchor's subtree (`:is(.a .b)` inside it) stay native. `npm run audit:has` checks on the live sites that every compiled selector matches exactly the elements the original one does.
 
 **Checking the fit.** `fit.js` runs once a page has settled (2.5 s after load, and after each in-app navigation). Within one task, it measures the page with and without the gated layers, then restores it, so nothing is painted in between. Scroll positions are restored too. It counts visible links, buttons, fields, headings, and images and video at least 32 px wide, overall and on screen. The theme no longer fits when any of these hold:
 

@@ -1,0 +1,15 @@
+(globalThis.net19Has ??= []).push(
+["00lkq6v","html #auth-pages [class*=\"_pageSignQR_\"]>div[style]:has(>button)","html #auth-pages [class*=\"_pageSignQR_\"]>div[style]","subtree",["class","id","style"],["class","id"]],
+["01iiuyo","html body [class*=\"_Layer_\"]:has(>[class*=\"_Slot_\"])","html body [class*=\"_Layer_\"]","subtree",["class"],[]],
+["05pknyd","html #LeftColumn .ListItem.Chat .chat-badge-transition>div:has(>.icon-pin)","html #LeftColumn .ListItem.Chat .chat-badge-transition>div","subtree",["class","id"],["class","id"]],
+["07efapp","html body>div:has(>[class*=\"_Layer_\"])","html body>div","subtree",["class"],[]],
+["0hhlnra","html .Auth .auth-form label.Checkbox:has(#sign-in-keep-session)","html .Auth .auth-form label.Checkbox","subtree",["class","id"],["class"]],
+["0nvrqu0","html #LeftColumn .ListItem.Chat .chat-badge-transition>div:has(>span)","html #LeftColumn .ListItem.Chat .chat-badge-transition>div","subtree",["class","id"],["class","id"]],
+["0slnfwl","html #LeftColumn .ListItem.Chat .chat-badge-transition>div:has(>.icon-heart-outline)","html #LeftColumn .ListItem.Chat .chat-badge-transition>div","subtree",["class","id"],["class","id"]],
+["0suoh1l","html #auth-pages [class*=\"_pageSignQR_\"]:has(>button)","html #auth-pages [class*=\"_pageSignQR_\"]","subtree",["class","id"],["id"]],
+["0t0qvz9","html #LeftColumn .ChatFolders-content>div:has(.TabList)","html #LeftColumn .ChatFolders-content>div","subtree",["class","id"],["class","id"]],
+["0td3f2c","html #LeftColumn .ListItem.Chat.muted .chat-badge-transition>div:has(>span)","html #LeftColumn .ListItem.Chat.muted .chat-badge-transition>div","subtree",["class","id"],["class","id"]],
+["0z1kogn","html #Main>div:has(>canvas:only-child)","html #Main>div","subtree",["id"],["id"]],
+["150p1id","html #LeftColumn .ListItem.Chat .chat-badge-transition>div:has(>.icon-heart)","html #LeftColumn .ListItem.Chat .chat-badge-transition>div","subtree",["class","id"],["class","id"]],
+["1auxvnd","html #MiddleColumn .sender-group-container>div:has(>.Avatar)","html #MiddleColumn .sender-group-container>div","subtree",["class","id"],["class","id"]],
+["1g1xnom","html #LeftColumn .ListItem.Chat.selected .chat-badge-transition>div:has(>span)","html #LeftColumn .ListItem.Chat.selected .chat-badge-transition>div","subtree",["class","id"],["class","id"]]);

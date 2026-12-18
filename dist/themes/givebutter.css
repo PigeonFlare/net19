@@ -44,7 +44,7 @@ html:not([data-wf-site]):where(:root:not([data-n19-bare])) header.bg-brand-butte
 html:not([data-wf-site]) header.bg-brand-butter-primary>a>img{content:var(--n19-gb-logo)!important}
 html:not([data-wf-site]):where(:root:not([data-n19-safe])) header.bg-brand-butter-primary>a>img{width:200px!important;height:41px!important;margin:0!important}
 html:not([data-wf-site]) main#main-content form button.button:not([class*="gbtheme"]){background:var(--n19-gb-blue)!important;border-color:var(--n19-gb-blue)!important;color:#fff!important;border-radius:3px!important}
-html:not([data-wf-site]):where(:root:not([data-n19-bare])) main#main-content div.bg-blue-50.rounded-full:has(a[href*="reward"i],a[href*="wallet"i]){display:none!important}
+html:not([data-wf-site]):where(:root:not([data-n19-bare])) main#main-content div.bg-blue-50.rounded-full:is([data-n19-h~="1bvp2oc"],.n19-never:not(n19-never):not(*)){display:none!important}
 html:not([data-wf-site]) main#main-content a.text-blue-500{color:var(--n19-gb-blue)!important}
 html:not([data-wf-site]) main#main-content :is(input[type="email"],input[type="password"],input[type="text"]){border-radius:3px!important}
 html:not([data-wf-site]) .campaign-page :is(h1,h2){color:var(--n19-gb-text)!important}
@@ -54,7 +54,7 @@ html:not([data-wf-site]) .campaign-page .main-goal-bar .rounded-full{border-radi
 html:not([data-wf-site]) .bg-brand-butter-primary:not(header){background:var(--n19-gb-soft)!important}
 html[data-wf-site]:where(:root:not([data-n19-bare])) .navbar_v2 .navbar_dropdown>div>.hide-tablet{display:none!important}
 @media (min-width:992px){html[data-wf-site]:where(:root:not([data-n19-bare])) .navbar_v2 .navbar_dropdown:not(.is-active){display:none!important}}
-html[data-wf-site]:where(:root:not([data-n19-safe])) .navbar_v2 .navbar_dropdown>div:has(>.hide-tablet){grid-template-columns:1fr!important;width:auto!important}
+html[data-wf-site]:where(:root:not([data-n19-safe])) .navbar_v2 .navbar_dropdown>div[data-n19-h~="05mp4o6"]{grid-template-columns:1fr!important;width:auto!important}
 html[data-wf-site] .navbar_v2 :is(.navbar_platform_top,.navbar_switch_top){background:var(--n19-gb-soft)!important;border-radius:3px!important}
 html[data-wf-site] .navbar_v2 .navbar_platform_top-heading{color:var(--n19-gb-text)!important;font-weight:600!important;font-size:18px!important}
 html[data-wf-site] .navbar_v2 .navbar_platform_top-button{background:var(--n19-gb-blue)!important;color:#fff!important;border-radius:3px!important}

@@ -54,7 +54,7 @@ html:root{--color-text-link:var(--n19-link)!important;--color-text-primary:var(-
 .picker-city__button{border-radius:0 2px 2px 0!important}
 :where(:root:not([data-n19-bare])) .feedback-bar__wrap,.feedback-bar__wrap:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) footer .footer-card,:where(:root:not([data-n19-bare])) footer nav.footer__links-block--services,:where(:root:not([data-n19-bare])) footer nav.footer__links-block--sites,:where(:root:not([data-n19-bare])) footer .footer__links h4,:where(:root:not([data-n19-bare])) footer .footer__social h4{display:none!important}
 :where(:root:not([data-n19-bare])) footer .footer__social-icons a:is([href*="linkedin.com"],[href*="instagram.com"],[href*="youtube.com"]){display:none!important}
-:where(:root:not([data-n19-bare])) footer nav.footer__links-block--company li:has(>a:is([href="/company/jobs"],[href*="feedback.html"],[href="/information/contact.html"],[href="/newsletter/"])){display:none!important}
+:where(:root:not([data-n19-bare])) footer nav.footer__links-block--company li:is([data-n19-h~="0yimrqt"],.n19-never:not(n19-never):not(*)){display:none!important}
 :where(:root:not([data-n19-safe])) footer .footer__links{display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:flex-end!important;gap:6px 0!important}
 :where(:root:not([data-n19-safe])) footer .footer__links nav,:where(:root:not([data-n19-safe])) footer .footer__links>section{margin:0!important;padding:0!important;width:auto!important;min-width:0!important}
 :where(:root:not([data-n19-safe])) footer .footer__links ul{display:flex!important;flex-wrap:wrap!important;margin:0!important;padding:0!important}

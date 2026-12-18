@@ -39,9 +39,9 @@ footer[data-n19-wa-part="foot"] img._aeok{content:var(--n19-wa-logo)!important}
 :where(:root:not([data-n19-safe])) footer[data-n19-wa-part="foot"] img._aeok{width:138px!important;height:39px!important}
 footer[data-n19-wa-part="foot"] img._aeok{object-fit:contain!important}
 :where(:root:not([data-n19-safe])) footer[data-n19-wa-part="foot"] a[href*="x.com/"]{display:inline-flex!important}
-:where(:root:not([data-n19-bare])) #content-wrapper section article:has(>form input),#content-wrapper:where(:root:not([data-n19-bare])) section article:has(>form input){display:none!important}
+:where(:root:not([data-n19-bare])) #content-wrapper section article:is(:where([data-n19-h~="0nrk2of"]),:not(n19-never):not(n19-never):not(*)),#content-wrapper:where(:root:not([data-n19-bare])) section article:is(:where([data-n19-h~="0nrk2of"]),:not(n19-never):not(n19-never):not(*)){display:none!important}
 :where(:root:not([data-n19-bare])) :is(header,footer) a:is([href$="/meta-ai"],[href$="/channels"],[href$="/whatsapp-plus"],[href*="/meta-ai?"],[href*="/channels?"]),:is(header,footer):where(:root:not([data-n19-bare])) a:is([href$="/meta-ai"],[href$="/channels"],[href$="/whatsapp-plus"],[href*="/meta-ai?"],[href*="/channels?"]){display:none!important}
-:where(:root:not([data-n19-bare])) footer li:has(>a:is([href$="/meta-ai"],[href$="/channels"],[href$="/whatsapp-plus"])){display:none!important}
+:where(:root:not([data-n19-bare])) footer li:is([data-n19-h~="0d3gqyl"],.n19-never:not(n19-never):not(*)){display:none!important}
 html[data-n19-wa="blog"] #content-wrapper :is(h1,h2,h3) a,html[data-n19-wa="blog"] #content-wrapper a :is(h1,h2,h3){color:var(--n19-teal-text)!important}
 html[data-n19-wa="faq"] body :is(div,span,a,p,h1,h2,h3,h4,li,input){font-family:var(--n19-font)!important}
 html[data-n19-wa="faq"] [role="banner"],html[data-n19-wa="faq"] div.x1ve1bff.x9l4bfa{background-color:var(--n19-teal)!important}
@@ -54,4 +54,4 @@ html[data-n19-wa="faq"] h2,html[data-n19-wa="faq"] h2 span{color:var(--n19-head)
 :where(:root:not([data-n19-bare])) footer :is(a[href*="threads.net"],a[href*="threads.com"],a[href*="youtube.com"],a[href*="instagram.com"],a[href*="/security/advisories"],a[href$="/sitemap"]){display:none!important}
 h1[data-n19-wa-hero]{font-size:44px!important;line-height:1.2!important}
 :where(:root:not([data-n19-safe])) h1[data-n19-wa-hero]{max-width:520px!important}
-:where(:root:not([data-n19-bare])) section[data-testid="waui_section"]:has(a[href$="/meta-ai"]):has(a[href$="/channels"]),:where(:root:not([data-n19-bare])) a[href*="web.whatsapp.com/reg/"]{display:none!important}
+:where(:root:not([data-n19-bare])) section[data-testid="waui_section"]:is([data-n19-h~="00meof4"],.n19-never:not(n19-never):not(*)):is([data-n19-h~="13xnzh3"],.n19-never:not(n19-never):not(*)),:where(:root:not([data-n19-bare])) a[href*="web.whatsapp.com/reg/"]{display:none!important}

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { settingsFrom } from '../src/settings';
-import { compileTheme, inlineFonts, rootHasSelectors } from '../scripts/styles.mjs';
+import { compileHas, compileTheme, hasScript, inlineFonts, neverMatching, newHasRecord, rootHasSelectors, specificity } from '../scripts/styles.mjs';
 import { pathToFileURL } from 'node:url';
 import { THEMES, THEMED_DOMAINS, siteKey, themeExcludes, themeCover, themeFiles, themeFor, themeMatches, themePaused } from '../src/themes';
 
@@ -68,13 +68,85 @@ test('theme stylesheets follow the styling-rule contract', () => {
   }
 });
 
-const ROOT_HAS_ALLOWED = new Set(['aol.css', 'booking.css', 'costco.css', 'discord.css', 'donorbox.css', 'glauncher.css', 'gmeet.css', 'instagram.css', 'linkedin.css', 'nih.css', 'shutterstock.css', 'tiktok.css', 'twitter.css', 'ubereats.css', 'wechat.css', 'yahoo.css']);
-test('no theme puts a descendant :has() on html or body, which recalculates the whole page on every change', () => {
+const ROOT_HAS_ALLOWED = new Set<string>([]);
+test('no compiled theme keeps a native descendant :has() on html or body, which recalculates the whole page on every change', () => {
   assert.deepEqual(rootHasSelectors('html:has(.a) b{x:1} html:has(> body.x){x:1} body[data-x]:has(video){x:1} html { &:has(.y) { x:1 } } div:has(.a){x:1} @media (min-width:1px){body:has(.z){x:1}}'),
     ['html:has(.a) b', 'body[data-x]:has(video)', '&:has(.y)', 'body:has(.z)']);
-  const violating = readdirSync('themes').filter(name => name.endsWith('.css')).filter(file => rootHasSelectors(readFileSync(`themes/${file}`, 'utf8')).length);
-  for (const file of violating) assert.ok(ROOT_HAS_ALLOWED.has(file), `${file}: ${rootHasSelectors(readFileSync(`themes/${file}`, 'utf8'))[0]}`);
+  const violating = readdirSync('dist/themes').filter(name => name.endsWith('.css')).filter(file => rootHasSelectors(readFileSync(`dist/themes/${file}`, 'utf8')).length);
+  for (const file of violating) assert.ok(ROOT_HAS_ALLOWED.has(file), `${file}: ${rootHasSelectors(readFileSync(`dist/themes/${file}`, 'utf8'))[0]}`);
   for (const file of ROOT_HAS_ALLOWED) assert.ok(violating.includes(file), `${file} no longer needs its place in ROOT_HAS_ALLOWED`);
+});
+
+test('specificity follows Selectors 4, including :is, :not, :has, :where and :nth-child(of)', () => {
+  const cases: Array<[string, number[]]> = [['#a .b', [1, 1, 0]], ['*', [0, 0, 0]], ['a::before', [0, 0, 2]], ['a:before', [0, 0, 2]], [':is(#a, .b) c', [1, 0, 1]],
+    [':where(#a) p', [0, 0, 1]], [':nth-child(2 of #a.b)', [1, 2, 0]], [':nth-child(2n)', [0, 1, 0]], [':has(> img)', [0, 0, 1]], [':not(.a .b, #c)', [1, 0, 0]],
+    ['[x="1"]:hover', [0, 2, 0]], ['ns|*', [0, 0, 0]], ['a, #b', [1, 0, 0]]];
+  for (const [selector, expected] of cases) assert.deepEqual(specificity(selector), expected, selector);
+  for (const wanted of [[0, 0, 1], [0, 2, 0], [1, 0, 0], [2, 3, 4]]) {
+    const never = neverMatching(wanted);
+    assert.match(never, /:not\(\*\)$/);
+    assert.deepEqual(specificity(never), wanted, never);
+  }
+});
+
+test('structural :has() compiles to a script-set marker with the same specificity; stateful and bare ones stay native', () => {
+  const record = newHasRecord();
+  const token = (query: string) => [...record.conditions].find(([, c]) => c.query === query)?.[0];
+  assert.equal(compileHas('.a:has(.b)', record), `.a[data-n19-h~="${token('.a:has(.b)')}"]`);
+  assert.equal(compileHas('.a:has(> .b) .c', record), `.a[data-n19-h~="${token('.a:has(>.b)')}"] .c`);
+  assert.equal(compileHas('.x div:has(#z)', record), `.x div:is([data-n19-h~="${token('.x div:has(#z)')}"],#n19-never:not(*))`);
+  assert.equal(compileHas('p:has(> img) span', record), `p:is(:where([data-n19-h~="${token('p:has(>img)')}"]),:not(n19-never):not(*)) span`);
+  assert.equal(compileHas('p:has(*)', record), `p:where([data-n19-h~="${token('p:has(*)')}"])`);
+  assert.equal(compileHas('li:not(:has(> a.b))', record), `li:not(:is([data-n19-h~="${token('li:has(>a.b)')}"],.n19-never:not(n19-never):not(*)))`);
+  assert.equal(compileHas('li:is(.q:has(.r), .s)', record), `li:is(.q[data-n19-h~="${token('li.q:has(.r)')}"],.s)`);
+  assert.equal(compileHas('li:is(div:has(.r))', record), `li:is(div[data-n19-h~="${token('div:has(.r)')}"])`);
+  assert.equal(compileHas(':where(nav:has(#id .k)) a', record), `:where(nav[data-n19-h~="${token('nav:has(#id .k)')}"]) a`);
+  assert.equal(compileHas(':is(div,section):has(> h2)', record), `:is(div,section):is(:where([data-n19-h~="${token(':is(div,section):has(>h2)')}"]),:not(n19-never):not(*))`);
+  assert.equal(compileHas('.m:has(:not(:first-child):empty ~ .n)', record), `.m:is([data-n19-h~="${token('.m:has(:not(:first-child):empty~.n)')}"],.n19-never.n19-never.n19-never:not(*))`);
+  assert.equal(compileHas('.t:has(+ .u)', record), `.t[data-n19-h~="${token('.t:has(+.u)')}"]`);
+  assert.equal(record.conditions.get(token('.t:has(+.u)')!)!.scope, 'next');
+  compileHas('.t:has(~ .u)', record);
+  compileHas('.t:has(+ .u + .v)', record);
+  assert.deepEqual([token('.t:has(~.u)'), token('.t:has(+.u+.v)')].map(t => record.conditions.get(t!)!.scope), ['siblings', 'siblings']);
+  assert.equal(compileHas('.k .x > :hover .y:has(p)', record), `.k .x>:hover .y:is(:where([data-n19-h~="${token('.k .x>* .y:has(p)')}"]),:not(n19-never):not(*))`);
+  assert.deepEqual(record.conditions.get(token('.k .x>* .y:has(p)')!)!.context, ['class']);
+  assert.equal(compileHas('nav ~ :hover .y:has(p)', record), `nav~:hover .y:is(:where([data-n19-h~="${token('.y:has(p)')}"]),:not(n19-never):not(*))`);
+  assert.deepEqual(record.conditions.get(token('nav:has(#id .k)')!)!.attributes, ['class', 'id']);
+  for (const native of ['.s:has(:hover)', '.s:has(input:focus)', 'a:has(.b::before)', ':has(.b)', '*:has(.b)', ':first-child:has(.b)'])
+    assert.equal(compileHas(native, record), native.replace(/\s+/g, ''), native);
+  assert.equal(compileHas(':nth-child(odd of :has(.b))', record), ':nth-child(odd of:has(.b))');
+  assert.equal(compileHas('p:has(> :is(.x .y))', record), 'p:has(>:is(.x .y))');
+  assert.equal(compileHas('main .a > :first-child:has(img) > *', record), `main .a>:first-child:is(:where([data-n19-h~="${token('main .a>*:has(img)')}"]),:not(n19-never):not(*))>*`);
+  assert.equal(compileHas('.a > :not(:has(.b))', record), `.a>:not([data-n19-h~="${token('.a>*:has(.b)')}"])`);
+  assert.equal(compileHas('.a :has(.b)', record), '.a :has(.b)');
+  assert.equal(compileHas('p:has(:not(:root .z))', record), 'p:has(:not(:root .z))');
+  const outer = compileHas('.o:has(.p:has(.q))', record);
+  assert.equal(outer, `.o:is([data-n19-h~="${token('.o:has(.p:has(.q))')}"],.n19-never.n19-never:not(*))`);
+  assert.equal(token('.p:has(.q)'), undefined);
+  const before = record.conditions.size;
+  compileHas('.a:has(.b) i', record);
+  assert.equal(record.conditions.size, before);
+  assert.equal(new Set([...record.conditions.keys()].map(t => t.length)).size, 1);
+});
+
+test('compiled :has() markers keep gating and nesting, and list their conditions for the runtime', () => {
+  const record = newHasRecord();
+  const css = compileTheme('.a:has(> .b) { color: red; display: none; width: 1px } .c { & .d:has(img) { top: 0 } &:has(.e) { color: blue } } .f:has(:focus) { color: red }', record);
+  const [a, d, e] = ['.a:has(>.b)', ':is(.c) .d:has(img)', ':is(.c):has(.e)'].map(query => [...record.conditions].find(([, c]) => c.query === query)![0]);
+  const ma = `.a[data-n19-h~="${a}"]`, md = `.d:is(:where([data-n19-h~="${d}"]),:not(n19-never):not(*))`;
+  assert.equal(css, [
+    `${ma}{color:red}`,
+    `:where(:root:not([data-n19-bare])) ${ma},${ma}:where(:root:not([data-n19-bare])){display:none}`,
+    `:where(:root:not([data-n19-safe])) ${ma},${ma}:where(:root:not([data-n19-safe])){width:1px}`,
+    `:where(:root:not([data-n19-safe])) :is(.c) ${md},:is(.c):where(:root:not([data-n19-safe])) ${md}{top:0}`,
+    `:is(.c)[data-n19-h~="${e}"]{color:blue}`,
+    '.f:has(:focus){color:red}',
+    '',
+  ].join('\n'));
+  assert.deepEqual(record.native, ['.f:has(:focus)']);
+  assert.equal(record.rewritten.get('.a:has(>.b)'), ma);
+  assert.equal(hasScript(record), `(globalThis.net19Has ??= []).push(\n${[[a, '.a:has(>.b)', '.a', 'subtree', ['class'], []], [d, ':is(.c) .d:has(img)', ':is(.c) .d', 'subtree', ['class'], ['class']], [e, ':is(.c):has(.e)', ':is(.c)', 'subtree', ['class'], []]].sort((x, y) => x[0] < y[0] ? -1 : 1).map(e => JSON.stringify(e)).join(',\n')});\n`);
+  assert.equal(hasScript(newHasRecord()), '');
 });
 
 test('theme geometry and hidden features are gated so a theme can step back to its colors and fonts, then to the whole page', () => {
@@ -106,12 +178,21 @@ test('theme geometry and hidden features are gated so a theme can step back to i
   ].join('\n'));
 });
 
-test('compiled stylesheets in dist/themes are up to date with themes/', async () => {
+test('compiled stylesheets and :has() conditions in dist/themes are up to date with themes/', async () => {
   const root = pathToFileURL(`${process.cwd()}/`);
-  for (const file of readdirSync('themes').filter(name => name.endsWith('.css'))) {
-    assert.equal(readFileSync(`dist/themes/${file}`, 'utf8'), compileTheme(await inlineFonts(readFileSync(`themes/${file}`, 'utf8'), root)), `dist/themes/${file} is stale: run npm run build`);
+  const expected: string[] = [], withConditions: string[] = [];
+  for (const file of readdirSync('themes').filter(name => name.endsWith('.css')).sort()) {
+    const id = file.replace(/\.css$/, ''), record = newHasRecord();
+    assert.equal(readFileSync(`dist/themes/${file}`, 'utf8'), compileTheme(await inlineFonts(readFileSync(`themes/${file}`, 'utf8'), root), record), `dist/themes/${file} is stale: run npm run build`);
+    expected.push(file);
+    if (!record.conditions.size) continue;
+    assert.equal(readFileSync(`dist/themes/${id}.has.js`, 'utf8'), hasScript(record), `dist/themes/${id}.has.js is stale: run npm run build`);
+    expected.push(`${id}.has.js`);
+    withConditions.push(id);
   }
-  assert.deepEqual(readdirSync('dist/themes').sort(), readdirSync('themes').filter(name => name.endsWith('.css')).sort());
+  assert.deepEqual(readdirSync('dist/themes').sort(), expected.sort());
+  assert.deepEqual(JSON.parse(readFileSync('dist/has-themes.json', 'utf8')), withConditions);
+  assert.deepEqual(themeFiles(rule('gmeet')).js.filter(file => file.endsWith('.has.js')), ['googleapps', 'gmeet'].filter(id => withConditions.includes(id)).map(id => `dist/themes/${id}.has.js`));
 });
 
 test('evidence files back every 2019 feature with a source and name what they hide', () => {

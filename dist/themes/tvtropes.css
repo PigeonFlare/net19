@@ -6,7 +6,7 @@
 :where(:root:not([data-n19-bare])) .action-bar li.link-todo,.action-bar:where(:root:not([data-n19-bare])) li.link-todo{display:none!important}
 :where(:root:not([data-n19-bare])) a[href="/pmwiki/query.php?type=wl"]{display:none!important}
 :where(:root:not([data-n19-bare])) [data-n19-tvt-later],[data-n19-tvt-later]:where(:root:not([data-n19-bare])){display:none!important}
-:where(:root:not([data-n19-bare])) .section-block:has(>div>.podcast_photo),.section-block:has(>div>.podcast_photo):where(:root:not([data-n19-bare])){display:none!important}
+:where(:root:not([data-n19-bare])) .section-block:is([data-n19-h~="1v5zhuz"],.n19-never:not(n19-never):not(*)),.section-block:is([data-n19-h~="1v5zhuz"],.n19-never:not(n19-never):not(*)):where(:root:not([data-n19-bare])){display:none!important}
 :where(:root:not([data-n19-bare])) .video-star-rating,.video-star-rating:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) .video-comment-count,.video-comment-count:where(:root:not([data-n19-bare])){display:none!important}
 @media (max-width:1060px){#main-header-nav a{font-size:15px!important}}
 @media (max-width:1035px){#main-header-nav a{font-size:14px!important}}

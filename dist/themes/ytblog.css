@@ -35,13 +35,13 @@ html[data-net19-mode="dark"] :is(.yt-page,.yt-header__topic-hub-nav) :is(.yt-her
 html[data-net19-mode="dark"] :is(.yt-article-grid,.yt-page section){background-image:none!important}
 html[data-net19-mode="dark"] .yt-page .filter-topics__button:not(.active){border-color:var(--n19-rule)!important}
 html[data-net19-mode="dark"] .yt-page :is(.yt-social,[class*="share"]) :is(a,button){background-color:var(--n19-band)!important}
-:where(:root:not([data-n19-safe])) a.yt-header__youtube-logo:has(.n19-blog-title){display:inline-flex!important;align-items:center!important;width:auto!important;gap:8px!important}
-a.yt-header__youtube-logo:has(.n19-blog-title){text-decoration:none!important}
-:where(:root:not([data-n19-bare])) a.yt-header__youtube-logo:has(.n19-blog-title)>svg{display:none!important}
+:where(:root:not([data-n19-safe])) a.yt-header__youtube-logo[data-n19-h~="1lttg2p"]{display:inline-flex!important;align-items:center!important;width:auto!important;gap:8px!important}
+a.yt-header__youtube-logo[data-n19-h~="1lttg2p"]{text-decoration:none!important}
+:where(:root:not([data-n19-bare])) a.yt-header__youtube-logo[data-n19-h~="1lttg2p"]>svg{display:none!important}
 a.yt-header__youtube-logo::before{content:""}
 :where(:root:not([data-n19-safe])) a.yt-header__youtube-logo::before{display:inline-block;width:90px;height:20px;flex:none}
 a.yt-header__youtube-logo::before{background:var(--n19-logo) no-repeat left center / contain}
-:where(:root:not([data-n19-bare])) a.yt-header__youtube-logo:not(:has(.n19-blog-title))::before{display:none}
+:where(:root:not([data-n19-bare])) a.yt-header__youtube-logo:not([data-n19-h~="1lttg2p"])::before{display:none}
 .n19-blog-title{font:300 20px/28px var(--n19-font)!important;color:var(--n19-text)!important}
 :where(:root:not([data-n19-safe])) .n19-blog-title,.n19-blog-title:where(:root:not([data-n19-safe])){white-space:nowrap!important}
 .n19-blog-title{letter-spacing:0!important}

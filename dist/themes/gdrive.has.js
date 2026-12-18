@@ -1,0 +1,15 @@
+(globalThis.net19Has ??= []).push(
+["00k6uxa","body.docs-gm .docs-branding-icon:has(>[class*=\"docs-icon-slides-\"])","body.docs-gm .docs-branding-icon","subtree",["class"],["class"]],
+["06iod4k","body.docs-gm .kixWizBarkickWrapper:has(button[aria-label*=\"Gemini\"i])","body.docs-gm .kixWizBarkickWrapper","subtree",["aria-label","class"],["class"]],
+["0a9070d","#gb:has(input[placeholder*=\"Drive\"i])","#gb","subtree",["id","placeholder"],[]],
+["0nd7ai6","#drive-main-page [role=\"toolbar\"]:has(#askGemini)","#drive-main-page [role=\"toolbar\"]","subtree",["id","role"],["id"]],
+["0rcr3y1","#gb .e5IPTd:has(button[aria-label^=\"Ask Gemini\"i])","#gb .e5IPTd","subtree",["aria-label","class","id"],["id"]],
+["0szm1o1","#gb span[data-is-tooltip-wrapper]:has(>button[aria-label=\"AI Overview search\"i])","#gb span[data-is-tooltip-wrapper]","subtree",["aria-label","data-is-tooltip-wrapper","id"],["id"]],
+["0x01vm6","#drive-main-page [role=\"radiogroup\"]:has(>*>[role=\"radio\"])","#drive-main-page [role=\"radiogroup\"]","subtree",["id","role"],["id"]],
+["1f9vib5","body.docs-gm .docs-branding-icon:has(>.docs-branding-icon-drive)","body.docs-gm .docs-branding-icon","subtree",["class"],["class"]],
+["1ht3dbf","body.docs-gm .goog-menuitem:has(.docs-icon-img[class*=\"spark-\"])","body.docs-gm .goog-menuitem","subtree",["class"],["class"]],
+["1lk3qio","body.docs-gm .docs-branding-icon:has(>.docs-branding-icon-img)","body.docs-gm .docs-branding-icon","subtree",["class"],["class"]],
+["1ovm1dr","body.docs-gm .docs-branding-icon:has(>[class*=\"docs-icon-sheets-\"])","body.docs-gm .docs-branding-icon","subtree",["class"],["class"]],
+["1qk00c1","body.docs-gm .goog-menuitem:has([class*=\"docs-icon-spark\"])","body.docs-gm .goog-menuitem","subtree",["class"],["class"]],
+["1w5d5ii","body.docs-gm .docs-branding-icon:has(>[class*=\"docs-icon-docs-\"])","body.docs-gm .docs-branding-icon","subtree",["class"],["class"]],
+["1yug5p7","body.docs-gm .docs-branding-icon:has(>[class*=\"docs-icon-drawings-\"])","body.docs-gm .docs-branding-icon","subtree",["class"],["class"]]);

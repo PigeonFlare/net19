@@ -1,8 +1,16 @@
 export const SAFE_ATTRIBUTE: string;
 export const BARE_ATTRIBUTE: string;
+export const HAS_ATTRIBUTE: string;
+export type HasCondition = { query: string; fixed: string; scope: 'subtree' | 'next' | 'siblings'; attributes: string[]; context: string[] };
+export type HasRecord = { conditions: Map<string, HasCondition>; rewritten: Map<string, string>; native: string[] };
 export function isLayout(property: string, value: string): boolean;
 export function isHiding(property: string, value: string): boolean;
-export function compileTheme(css: string): string;
+export function specificity(selector: string): [number, number, number];
+export function neverMatching(specificity: number[]): string;
+export function newHasRecord(): HasRecord;
+export function compileHas(selector: string, record?: HasRecord): string;
+export function hasScript(record: HasRecord): string;
+export function compileTheme(css: string, record?: HasRecord): string;
 export function buildStyles(root: URL): Promise<void>;
 export function inlineFonts(css: string, root: URL): Promise<string>;
 export function rootHasSelectors(css: string): string[];

@@ -9,7 +9,7 @@ a[href*="/Profile/"] :is(img,picture,picture *){border-radius:50%!important}
 header:not(main header){border-bottom:1px solid var(--n19-rule)!important}
 header nav [data-automation^="topNav"] :is(a,button){font-size:14px!important;font-weight:700!important;color:var(--n19-text)!important;border-radius:3px!important}
 main h1:first-of-type{color:var(--n19-ink)!important}
-main div:has(>form[role="search"]){border:none!important;box-shadow:var(--n19-shadow)!important;background:var(--n19-card)!important}
+main div:is([data-n19-h~="0jjqqwp"],.n19-never:not(n19-never):not(*)){border:none!important;box-shadow:var(--n19-shadow)!important;background:var(--n19-card)!important}
 main form[role="search"] button:not([type="submit"]):last-of-type{background:var(--n19-green)!important;border-color:var(--n19-green)!important;color:#fff!important;font-weight:700!important;font-size:15px!important}
 main form[role="search"] button:not([type="submit"]):last-of-type *{color:#fff!important}
 main form[role="search"] button:not([type="submit"]):last-of-type:hover{background:var(--n19-green-hover)!important}
@@ -23,6 +23,6 @@ main form[role="search"] button:not([type="submit"]):last-of-type:hover{backgrou
 [data-automation="tab-list"] [role="tab"][aria-selected="true"] span{color:var(--n19-ink)!important}
 :where(:root:not([data-n19-bare])) [data-automation="tab-list"] [role="tab"]::after,[data-automation="tab-list"]:where(:root:not([data-n19-bare])) [role="tab"]::after,:where(:root:not([data-n19-bare])) [data-automation="tab-list"] [role="tab"]::before,[data-automation="tab-list"]:where(:root:not([data-n19-bare])) [role="tab"]::before{display:none!important}
 [data-automation="tab-list"] [role="tab"] svg{fill:var(--n19-green)!important}
-main a img,main picture img,main a>div:has(picture){border-radius:2px!important}
+main a img,main picture img,main a>div:is(:where([data-n19-h~="0pms7f3"]),:not(n19-never):not(*)){border-radius:2px!important}
 :where(:root:not([data-n19-bare])) [data-net19-hidden],[data-net19-hidden]:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) #GAI_REVIEWS,#GAI_REVIEWS:where(:root:not([data-n19-bare])){display:none!important}
-:where(:root:not([data-n19-bare])) [data-automation="topNav_rewards"],[data-automation="topNav_rewards"]:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) [data-automation^="footer_section"] li:has(a[href*="bugcrowd.com"],a[href$="/developers"],a[href*="/AddListing"],a[href$="/Articles"]),[data-automation^="footer_section"]:where(:root:not([data-n19-bare])) li:has(a[href*="bugcrowd.com"],a[href$="/developers"],a[href*="/AddListing"],a[href$="/Articles"]),:where(:root:not([data-n19-bare])) footer a:is([href*="tiktok.com/"],[href*="youtube.com/"]){display:none!important}
+:where(:root:not([data-n19-bare])) [data-automation="topNav_rewards"],[data-automation="topNav_rewards"]:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) [data-automation^="footer_section"] li:is([data-n19-h~="1xnlneq"],.n19-never:not(n19-never):not(*)),[data-automation^="footer_section"]:where(:root:not([data-n19-bare])) li:is([data-n19-h~="1xnlneq"],.n19-never:not(n19-never):not(*)),:where(:root:not([data-n19-bare])) footer a:is([href*="tiktok.com/"],[href*="youtube.com/"]){display:none!important}

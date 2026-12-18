@@ -8,7 +8,7 @@ input#main-search-input,input.rounded-3xl{border-radius:4px!important;border:1px
 button[data-testid="submit-search"],button.rounded-r-3xl[type="submit"]{background:transparent!important;color:var(--n19-text-2)!important;border-radius:0 4px 4px 0!important}
 button[data-testid="submit-search"] svg,button.rounded-r-3xl[type="submit"] svg{color:var(--n19-text-2)!important;fill:currentColor}
 [data-testid="directions-cta-heading"]{color:var(--n19-text)!important;font-size:16px!important;font-weight:700!important}
-main#shell-drawer div:has(>[data-testid="directions-cta-heading"]){background:var(--n19-block)!important;border-bottom:1px solid var(--n19-border)!important}
+main#shell-drawer div[data-n19-h~="0x9zjvn"]{background:var(--n19-block)!important;border-bottom:1px solid var(--n19-border)!important}
 button[data-testid="directions-cta-button"]{background:var(--n19-lime)!important;color:var(--n19-lime-text)!important;border-radius:4px!important;font-weight:700!important;text-transform:uppercase!important;letter-spacing:.05em!important;font-size:14px!important}
 button[data-testid="directions-cta-button"] svg{color:var(--n19-lime-text)!important}
 .bg-primary,.bg-primary-800,.bg-primary-700,.bg-primary-600,.bg-primary-800 .text-white,.bg-primary .text-white{color:var(--n19-lime-text)!important;font-weight:700!important}
@@ -16,10 +16,10 @@ button[data-testid="directions-cta-button"] svg{color:var(--n19-lime-text)!impor
 .bg-primary-800,.bg-primary-700,.bg-primary-600{background-color:var(--n19-lime)!important}
 .hover\:bg-primary-700:hover,.hover\:bg-primary-900:hover{background-color:var(--n19-lime-hover)!important}
 .text-primary,.text-primary-800,.text-primary-700,.text-primary-600{color:var(--n19-link)!important}
-[data-testid="map-chiclets"] a,nav[aria-label="Category navigation"]:not(:has(a.group)) :is(button,a){border-radius:4px!important;border:1px solid var(--n19-border)!important;box-shadow:0 1px 2px rgba(0,0,0,.15)!important;background:var(--n19-panel)!important;color:var(--n19-text)!important;font-weight:700!important;font-size:12px!important}
-:where(:root:not([data-n19-safe])) [data-testid="map-chiclets"] a,[data-testid="map-chiclets"]:where(:root:not([data-n19-safe])) a,:where(:root:not([data-n19-safe])) nav[aria-label="Category navigation"]:not(:has(a.group)) :is(button,a){height:34px!important}
-[data-testid="map-chiclets"] a.bg-primary-800,nav[aria-label="Category navigation"]:not(:has(a.group)) :is(button,a).bg-primary{background:var(--n19-cyan)!important;border-color:var(--n19-cyan)!important;color:#fff!important}
-[data-testid="map-chiclets"] a.bg-primary-800 *,nav[aria-label="Category navigation"]:not(:has(a.group)) :is(button,a).bg-primary *{color:#fff!important}
+[data-testid="map-chiclets"] a,nav[aria-label="Category navigation"]:not(:is([data-n19-h~="1rbtvf1"],.n19-never:not(n19-never):not(*))) :is(button,a){border-radius:4px!important;border:1px solid var(--n19-border)!important;box-shadow:0 1px 2px rgba(0,0,0,.15)!important;background:var(--n19-panel)!important;color:var(--n19-text)!important;font-weight:700!important;font-size:12px!important}
+:where(:root:not([data-n19-safe])) [data-testid="map-chiclets"] a,[data-testid="map-chiclets"]:where(:root:not([data-n19-safe])) a,:where(:root:not([data-n19-safe])) nav[aria-label="Category navigation"]:not(:is([data-n19-h~="1rbtvf1"],.n19-never:not(n19-never):not(*))) :is(button,a){height:34px!important}
+[data-testid="map-chiclets"] a.bg-primary-800,nav[aria-label="Category navigation"]:not(:is([data-n19-h~="1rbtvf1"],.n19-never:not(n19-never):not(*))) :is(button,a).bg-primary{background:var(--n19-cyan)!important;border-color:var(--n19-cyan)!important;color:#fff!important}
+[data-testid="map-chiclets"] a.bg-primary-800 *,nav[aria-label="Category navigation"]:not(:is([data-n19-h~="1rbtvf1"],.n19-never:not(n19-never):not(*))) :is(button,a).bg-primary *{color:#fff!important}
 h1,h2,h3{font-weight:700!important;color:var(--n19-text)}
 .rounded-xl,.rounded-2xl,.rounded-\[16px\]{border-radius:4px!important}
 :where(:root:not([data-n19-bare])) a[aria-label^="MapQuest has a new app"i]{display:none!important}

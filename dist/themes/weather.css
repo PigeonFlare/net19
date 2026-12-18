@@ -14,16 +14,16 @@ main#main-content-wrapper>header .rounded-4xl.bg-white{background:transparent!im
 main#main-content-wrapper>header .rounded-4xl.bg-white>button{background:transparent!important;color:var(--n19-band-text)!important;border-radius:0!important}
 main#main-content-wrapper>header .rounded-4xl.bg-white>button *{color:var(--n19-band-text)!important}
 :where(:root:not([data-n19-bare])) a[href^="/subscribe?tpcc=mktg-"]{display:none!important}
-:where(:root:not([data-n19-bare])) main#main-content-wrapper>header .rounded-4xl.bg-white:not(:has(>button)){display:none!important}
+:where(:root:not([data-n19-bare])) main#main-content-wrapper>header .rounded-4xl.bg-white:not(:is(:where([data-n19-h~="0qhqns5"]),:not(n19-never):not(*))){display:none!important}
 :where(:root:not([data-n19-safe])) main#main-content-wrapper>header{margin-left:-32px!important;width:calc(100% + 32px)!important}
 html:is([data-n19-wx-hero],main#main-content-wrapper>header:where([data-n19-never])) div.z-nav>nav{background:linear-gradient(var(--n19-band) 72px, transparent 72px)!important}
 html:is([data-n19-wx-hero],main#main-content-wrapper>header:where([data-n19-never])):where(:root:not([data-n19-safe])) div.z-nav>nav>div:first-child{height:72px!important;margin-bottom:0!important}
-section:has(>.pointer-events-none.absolute.inset-0){background-image:linear-gradient(transparent, transparent)!important}
+section:is([data-n19-h~="0vejdfb"],.n19-never.n19-never.n19-never:not(*)){background-image:linear-gradient(transparent, transparent)!important}
 header[class*="MainMenuHeader--MainMenuHeader"]{background:var(--n19-band)!important;border-bottom:0!important}
 header[class*="MainMenuHeader--MainMenuHeader"] [class*="MainMenuHeader--wrapperRight"] :is(span,button,svg):not(.searchWrapper *){color:var(--n19-band-text)!important;fill:currentColor}
 header[class*="MainMenuHeader--MainMenuHeader"] [class*="SearchInput--SearchInput"],header[class*="MainMenuHeader--MainMenuHeader"] input[id$="LocationSearch_input"]{border-radius:2px!important;background:#fff!important}
 :where(:root:not([data-n19-bare])) a[class*="PremiumButton--link"][href^="/subscribe"]{display:none!important}
-:where(:root:not([data-n19-bare])) a:is([aria-label="SnowCast"i],[title="SnowCast"i]),:where(:root:not([data-n19-bare])) a:has(img[alt="SnowCast"i]){display:none!important}
+:where(:root:not([data-n19-bare])) a:is([aria-label="SnowCast"i],[title="SnowCast"i]),:where(:root:not([data-n19-bare])) a:is([data-n19-h~="0f9qgwc"],.n19-never:not(n19-never):not(*)){display:none!important}
 main :is(.text-white[data-net19-ink="dark"],.text-white [data-net19-ink="dark"],.text-white[data-net19-ink="dark"] *){color:#fff!important;-webkit-text-fill-color:#fff!important}
 nav[data-testid="sidebar-navigation"] a,nav[data-testid="sidebar-navigation"] a :is(p,span){color:#252422!important}
 html.dark nav[data-testid="sidebar-navigation"] a,html.dark nav[data-testid="sidebar-navigation"] a :is(p,span){color:#eee!important}

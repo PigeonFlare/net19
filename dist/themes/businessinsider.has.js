@@ -1,0 +1,14 @@
+(globalThis.net19Has ??= []).push(
+["01pdi3r",".masthead-subnav .subnav-item:has(>a:is([href$=\"/military-defense\"],[href*=\"/military\"],[href$=\"/ai\"],[href*=\"artificial-intelligence\"]))",".masthead-subnav .subnav-item","subtree",["class","href"],["class"]],
+["0jmzaq1",".masthead-subnav .subnav-item:has(>a[href*=\"/games\"])",".masthead-subnav .subnav-item","subtree",["class","href"],["class"]],
+["0mqfwpx",".vertical-subnav .subnav-item:has(>a:is([href$=\"/ai\"],[href*=\"artificial-intelligence\"],[href$=\"/enterprise\"],[href$=\"/innovation\"],[href$=\"/startups\"]))",".vertical-subnav .subnav-item","subtree",["class","href"],["class"]],
+["0onwxd5",".hamburger-menu .accordion-row:has(>span>a:is([href$=\"/defense\"],[href*=\"artificial-intelligence\"],[href$=\"/enterprise\"],[href$=\"/innovation\"]))",".hamburger-menu .accordion-row","subtree",["class","href"],["class"]],
+["0xkk06h","footer a:has(>img[src*=\"app-store-badge\"])","footer a","subtree",["src"],[]],
+["0xv73x8",":is(.tout,.post-top,section) span.label:has(>.label-text)",":is(.tout,.post-top,section) span.label","subtree",["class"],["class"]],
+["18srmmq",".masthead-subnav .subnav-item:has(>a[href*=\"/level-up\"])",".masthead-subnav .subnav-item","subtree",["class","href"],["class"]],
+["1dpiq9a",".masthead-subnav .subnav-item:has(>a[href*=\"/community\"])",".masthead-subnav .subnav-item","subtree",["class","href"],["class"]],
+["1h72smf","footer li:has(>a:is([href=\"/terms-of-sale\"],[href=\"/code-of-ethics\"],[href*=\"parsintl.com\"],[href=\"/advertising-policies\"],[href=\"/conflict-of-interest-policy\"],[href=\"/coupons-privacy-policy\"],[href=\"/coupons-terms\"],[href$=\"/about-us\"],[href=\"/work-at-business-insider\"],[href^=\"https://advertising.businessinsider\"],[href=\"/contact\"],[href=\"/secure-news-tips\"],[href*=\"press-room\"],[href=\"/awards\"],[href=\"/masthead\"],[href=\"/games\"],[href=\"/category/corrections\"],[href=\"/community-guidelines\"],[href*=\"uses-ai\"],[href*=\"live.businessinsider\"],[href$=\"businessinsider.com/app\"]))","footer li","subtree",["href"],[]],
+["1ig0xzj",".masthead-subnav .subnav-item:has(>a[href$=\"/defense\"])",".masthead-subnav .subnav-item","subtree",["class","href"],["class"]],
+["1ivyiog",".hamburger-menu .accordion-row:has(>span>a:is([href=\"/games\"],[href=\"/careers\"],[href=\"/parenting\"],[href$=\"/ai\"],[href*=\"/military\"]))",".hamburger-menu .accordion-row","subtree",["class","href"],["class"]],
+["1naw95k","footer a:has(>img[src*=\"google-play-badge\"])","footer a","subtree",["src"],[]],
+["1tl5j4g",".answers-search .results-section:has(.content-disclaimer)",".answers-search .results-section","subtree",["class"],["class"]]);

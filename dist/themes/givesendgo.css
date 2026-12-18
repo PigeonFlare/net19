@@ -25,13 +25,13 @@ body :is(a,button)[data-slot="base"][class*="rounded-lg"]{border-radius:4px!impo
 section[style*="teal-hero.jpg"]{background-image:url("https://s3.amazonaws.com/gsgbucket/images/banners/NewStaticHeader.jpg")!important;background-size:cover!important;background-position:center top!important}
 :where(:root:not([data-n19-safe])) section[style*="teal-hero.jpg"]{min-height:505px!important;padding-top:0!important;padding-bottom:36px!important;justify-content:flex-end!important;align-items:flex-start!important}
 :where(:root:not([data-n19-bare])) section[style*="teal-hero.jpg"]>img[src*="help%20and%20hope"]{display:none!important}
-:where(:root:not([data-n19-bare])) section[style*="teal-hero.jpg"]>div.absolute:has(>svg){display:none!important}
+:where(:root:not([data-n19-bare])) section[style*="teal-hero.jpg"]>div.absolute:is(:where([data-n19-h~="1qk5mra"]),:not(n19-never):not(*)){display:none!important}
 :where(:root:not([data-n19-safe])) section[style*="teal-hero.jpg"]>div.relative{justify-content:flex-start!important;margin-top:0!important;max-width:none!important;margin-left:0!important;padding-left:40px!important}
 section[style*="teal-hero.jpg"] a[href="/signup"]{background-image:linear-gradient(var(--n19-red), var(--n19-red))!important}
 :where(:root:not([data-n19-safe])) section[style*="teal-hero.jpg"] a[href="/signup"]{width:auto!important}
 section[style*="teal-hero.jpg"] a[href="/signup"]{font-size:16px!important;letter-spacing:normal!important}
 .flex-grow h2,.flex-grow h1:not(.sr-only){color:var(--n19-red);font-weight:400!important}
-.flex-grow section[class*="bg-gradient"] h2,.flex-grow section:has(>img.absolute) h2,.flex-grow .text-white h2{color:inherit}
+.flex-grow section[class*="bg-gradient"] h2,.flex-grow section:is([data-n19-h~="1hmp4lw"],.n19-never:not(n19-never):not(*)) h2,.flex-grow .text-white h2{color:inherit}
 .campaign-article>p.font-bold{font-weight:700!important;color:var(--n19-title)!important;font-size:30px!important}
 .campaign-article .ql-editor,.campaign-article .ql-editor :is(p,li,span){font-size:16px!important;line-height:1.5!important}
 .flex-grow [data-slot="root"].shadow-md,.flex-grow [data-slot="root"][class*="bg-neutral-100"]{background:var(--n19-panel)!important;box-shadow:none!important;border:1px solid var(--n19-edge)!important;border-radius:4px!important}
@@ -49,7 +49,7 @@ footer[class~="bg-[#2c2b34]"] button[type="submit"]{background-color:var(--n19-r
 :where(:root:not([data-n19-bare])) .min-h-screen>div.absolute[class*="w-[800px]"],.min-h-screen:where(:root:not([data-n19-bare]))>div.absolute[class*="w-[800px]"]{display:none!important}
 .flex-grow section[class*="from-teal"]{background-image:none!important;background-color:var(--n19-band)!important}
 .flex-grow section[class*="from-teal"] h2{color:var(--n19-red)!important}
-:where(:root:not([data-n19-bare])) div.w-full:has(>img[class*="h-[80px]"]):has(+footer){display:none!important}
+:where(:root:not([data-n19-bare])) div.w-full:is([data-n19-h~="1p00mxi"],.n19-never:not(n19-never):not(*)):is(:where([data-n19-h~="0bsm49f"]),:not(n19-never):not(*)){display:none!important}
 :where(:root:not([data-n19-bare])) a[href="/giver-army"],:where(:root:not([data-n19-bare])) a[href$="givesendgo.com/giver-army"]{display:none!important}
 div.min-h-screen[style*="teal-hero.jpg"]{background-image:none!important;background-color:var(--n19-band)!important}
 div.min-h-screen[style*="teal-hero.jpg"] .overflow-hidden.ring{border-radius:4px!important;box-shadow:0 1px 3px rgba(0, 0, 0, .2)!important;backdrop-filter:none!important}

@@ -1,3 +1,5 @@
+import themesWithConditions from '../dist/has-themes.json';
+
 export type HandmadeTheme = {
   id: string;
   name: string;
@@ -9,11 +11,14 @@ export type HandmadeTheme = {
   frames?: boolean;
 };
 
+const WITH_CONDITIONS = new Set<string>(themesWithConditions);
+const conditionFiles = (...ids: string[]): string[] => ids.filter(id => WITH_CONDITIONS.has(id)).map(id => `dist/themes/${id}.has.js`);
+
 export function themeFiles(theme: HandmadeTheme): { css: string[]; js: string[] } {
   const base = theme.extends;
   return {
     css: base ? [`dist/themes/${base}.css`, `dist/themes/${theme.id}.css`] : [`dist/themes/${theme.id}.css`],
-    js: ['dist/runtime.js', `themes/${base ?? theme.id}.js`, 'dist/content.js'],
+    js: ['dist/runtime.js', `themes/${base ?? theme.id}.js`, ...conditionFiles(...base ? [base, theme.id] : [theme.id]), 'dist/content.js'],
   };
 }
 

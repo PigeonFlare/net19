@@ -30,9 +30,9 @@ h2.h2_entry{font-weight:400!important;font-size:30px!important}
 .dc .word-frequency-container .level.roundRed{background-color:var(--n19-freq)!important}
 .dc .word-frequency-container .level{border-radius:50%!important}
 .hom>.gramGrp>.pos,.hom>.gramGrp.pos,.type-drv .gramGrp .pos{color:var(--n19-text)!important;font-weight:400!important;font-size:16px!important}
-:where(:root:not([data-n19-bare])) .miniWordle,.miniWordle:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) a[href*="/games/wordle-helper"],:where(:root:not([data-n19-bare])) span:has(>a[href*="/games/wordle-helper"]){display:none!important}
+:where(:root:not([data-n19-bare])) .miniWordle,.miniWordle:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) a[href*="/games/wordle-helper"],:where(:root:not([data-n19-bare])) span:is([data-n19-h~="01hxi84"],.n19-never:not(n19-never):not(*)){display:none!important}
 :where(:root:not([data-n19-bare])) #ai-assistant-chat,#ai-assistant-chat:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) .idm-assistant,.idm-assistant:where(:root:not([data-n19-bare])){display:none!important}
-:where(:root:not([data-n19-bare])) body>header .major-links-container.sub :is(div,span):has(>a[href*="/dictionary/english-korean"],>span>a[href*="/dictionary/english-korean"],>a[href*="/dictionary/english-japanese"],>span>a[href*="/dictionary/english-japanese"]){display:none!important}
+:where(:root:not([data-n19-bare])) body>header .major-links-container.sub :is(div,span):is([data-n19-h~="1dmvkgb"],.n19-never:not(n19-never):not(n19-never):not(*)){display:none!important}
 :where(:root:not([data-n19-bare])) body>header .major-links-container.sub .moreButton{display:none!important}
 :where(:root:not([data-n19-bare])) footer a:is([href*="instagram.com"],[href*="linkedin"i],[aria-label*="linkedin"i],[href*="/security"i]){display:none!important}
 .res_cell_right .pB-quiz .quizBlock{background:var(--n19-tab)!important;border:1px solid #333!important;border-radius:0!important}
