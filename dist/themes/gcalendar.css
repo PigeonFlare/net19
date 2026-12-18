@@ -44,7 +44,7 @@ html[data-net19-mode="dark"]{--n19-cal-line:#5f6368;--n19-cal-head:#e8eaed;--n19
 :where(:root:not([data-n19-safe])) :is(html[data-n19-g="calendar"]) header#gb :is(button[jsname="P6mm8"],button[jsname="jnPWCc"]) .UTNHae,:is(html[data-n19-g="calendar"]):where(:root:not([data-n19-safe])) header#gb :is(button[jsname="P6mm8"],button[jsname="jnPWCc"]) .UTNHae{inset:0!important}
 :is(html[data-n19-g="calendar"]) header#gb :is(button[jsname="P6mm8"],button[jsname="jnPWCc"]) .UTNHae{border-color:var(--n19-cal-line)!important}
 :is(html[data-n19-g="calendar"]) header#gb :is(button[jsname="P6mm8"],button[jsname="jnPWCc"]) :is(.AeBiU-vQzf8d,span){font-family:var(--n19-sans)!important;font-weight:500!important;color:var(--n19-cal-head)!important}
-:is(html[data-n19-g="calendar"]) header#gb :is(button[jsname="gVHlfb"],button[jsname="O0IQ6"],button[jsname="xJyP9e"]){display:none!important}
+:where(:root:not([data-n19-bare])) :is(html[data-n19-g="calendar"]) header#gb :is(button[jsname="gVHlfb"],button[jsname="O0IQ6"],button[jsname="xJyP9e"]),:is(html[data-n19-g="calendar"]):where(:root:not([data-n19-bare])) header#gb :is(button[jsname="gVHlfb"],button[jsname="O0IQ6"],button[jsname="xJyP9e"]){display:none!important}
 :is(html[data-n19-g="calendar"]) .dwlvNd{border-radius:24px!important}
 :where(:root:not([data-n19-safe])) :is(html[data-n19-g="calendar"]) .dwlvNd,:is(html[data-n19-g="calendar"]):where(:root:not([data-n19-safe])) .dwlvNd{height:48px!important;width:auto!important}
 :is(html[data-n19-g="calendar"]) .dwlvNd{box-shadow:var(--n19-create-shadow)!important;background:var(--n19-bg)!important}
@@ -60,7 +60,7 @@ html[data-net19-mode="dark"]{--n19-cal-line:#5f6368;--n19-cal-head:#e8eaed;--n19
 :is(html[data-n19-g="calendar"]) .dwlvNd button.gPr58d .bjMtic>i:first-child{font-size:0!important}
 :where(:root:not([data-n19-safe])) :is(html[data-n19-g="calendar"]) .dwlvNd button.gPr58d .bjMtic>i:first-child,:is(html[data-n19-g="calendar"]):where(:root:not([data-n19-safe])) .dwlvNd button.gPr58d .bjMtic>i:first-child{width:36px!important;height:36px!important;margin-right:12px!important}
 :is(html[data-n19-g="calendar"]) .dwlvNd button.gPr58d .bjMtic>i:first-child{background:url("https://www.gstatic.com/images/icons/material/colored_icons/2x/create_32dp.png") center / 36px 36px no-repeat!important}
-:is(html[data-n19-g="calendar"]) .dwlvNd button.gPr58d .bjMtic>i.fPL74e{display:none!important}
+:where(:root:not([data-n19-bare])) :is(html[data-n19-g="calendar"]) .dwlvNd button.gPr58d .bjMtic>i.fPL74e,:is(html[data-n19-g="calendar"]):where(:root:not([data-n19-bare])) .dwlvNd button.gPr58d .bjMtic>i.fPL74e{display:none!important}
 :is(html[data-n19-g="calendar"]) [role="main"] .pbeTDb[role="grid"]{border-radius:0!important;background:var(--n19-bg)!important}
 :is(html[data-n19-g="calendar"]) [role="main"] .pbeTDb .sVASAd.tWjOu{text-transform:uppercase!important;font:500 11px/32px var(--n19-sans)!important;letter-spacing:.8px!important}
 :is(html[data-n19-g="calendar"]) [role="main"] .pbeTDb .sVASAd.tWjOu:not(.pg6Wvd){color:var(--n19-cal-muted)!important}
@@ -69,8 +69,8 @@ html[data-net19-mode="dark"]{--n19-cal-line:#5f6368;--n19-cal-head:#e8eaed;--n19
 :is(html[data-n19-g="calendar"]) .mkaajd{font:500 14px/20px var(--n19-display)!important;color:var(--n19-cal-head)!important}
 :is(html[data-n19-g="calendar"]) table.ei1jbe[role="grid"] :is(div,.x5FT4e){font-family:var(--n19-sans)!important}
 :is(html[data-n19-g="calendar"]) .qXIcZc .J09ahd,:is(html[data-n19-g="calendar"]) .qXIcZc .J09ahd>div{border-radius:4px!important;background-color:var(--n19-field)!important}
-:is(html[data-n19-g="calendar"]) [role="complementary"][aria-label="Booking pages"]{display:none!important}
-:is(html[data-n19-g="calendar"]) [role="tab"][data-guest-app-id]:is([aria-label="Contacts"],[aria-label="Maps"]){display:none!important}
+:where(:root:not([data-n19-bare])) :is(html[data-n19-g="calendar"]) [role="complementary"][aria-label="Booking pages"],:is(html[data-n19-g="calendar"]):where(:root:not([data-n19-bare])) [role="complementary"][aria-label="Booking pages"]{display:none!important}
+:where(:root:not([data-n19-bare])) :is(html[data-n19-g="calendar"]) [role="tab"][data-guest-app-id]:is([aria-label="Contacts"],[aria-label="Maps"]),:is(html[data-n19-g="calendar"]):where(:root:not([data-n19-bare])) [role="tab"][data-guest-app-id]:is([aria-label="Contacts"],[aria-label="Maps"]){display:none!important}
 :is(html[data-n19-g="calendar"]) [role="tablist"]:has(>[role="tab"][data-guest-app-id]){border-left:1px solid var(--n19-cal-line)!important}
 :is(html[data-n19-g="calendar"]) button[aria-label$=", today"]{background-color:var(--n19-accent)!important;color:var(--n19-on-accent)!important}
 :is(html[data-n19-g="calendar"]) [role="main"] [role="columnheader"]:has(button[aria-label$=", today"]) .sVASAd.tWjOu{color:var(--n19-accent)!important}

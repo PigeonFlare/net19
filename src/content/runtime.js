@@ -64,7 +64,13 @@
     }
     return count;
   };
-  globalThis.net19 = { lang, say, english, onBody, frame, watch, rename };
+  const misfit = (lost = true) => {
+    const theme = globalThis.net19Theme;
+    if (!theme || !!theme.misfit === !!lost) return;
+    theme.misfit = !!lost;
+    document.dispatchEvent(new CustomEvent('net19-misfit'));
+  };
+  globalThis.net19 = { lang, say, english, onBody, frame, watch, rename, misfit };
   globalThis.net19Lang = lang;
   globalThis.net19Say = say;
   globalThis.net19English = english;

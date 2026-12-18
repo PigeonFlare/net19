@@ -103,6 +103,10 @@ import { createRecolor } from './recolor.js';
       if (attributes || sheets) later(sheets);
     });
     observer.observe(document.documentElement, { attributes: true, attributeFilter: theme.watch || ['class', 'dark', 'data-color-mode', 'data-theme', 'style'] });
+    new MutationObserver(() => {
+      const root = document.documentElement;
+      if (!root.hasAttribute('data-net19-mode') || (recolor.active() && !root.hasAttribute('data-net19-recolor'))) apply(true);
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-net19-mode', 'data-net19-recolor'] });
     if (hasMap && document.head) observer.observe(document.head, { childList: true });
     if (document.body) observer.observe(document.body, { attributes: true, attributeFilter: ['class', 'style'] });
     new MutationObserver(() => { if (document.body) observer.observe(document.body, { attributes: true, attributeFilter: ['class', 'style'] }); }).observe(document.documentElement, { childList: true });

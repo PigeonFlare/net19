@@ -24,7 +24,7 @@ body.body-fluid .force-rounded-input input,body.body-fluid .force-rounded-input 
 #discover-header .btn-primary>div{font-size:20px!important;line-height:1.15!important}
 #discover-header .btn-primary>div>span{font-size:12px!important}
 :where(:root:not([data-n19-safe])) .row-fluid:has(>#campaign-nav-col+#campaign-grid-col),.row-fluid:has(>#campaign-nav-col+#campaign-grid-col):where(:root:not([data-n19-safe])){display:flex!important;flex-direction:row-reverse!important;justify-content:space-between!important}
-.row-fluid:has(>#campaign-nav-col+#campaign-grid-col)::before,.row-fluid:has(>#campaign-nav-col+#campaign-grid-col)::after{display:none!important}
+:where(:root:not([data-n19-bare])) .row-fluid:has(>#campaign-nav-col+#campaign-grid-col)::before,.row-fluid:has(>#campaign-nav-col+#campaign-grid-col):where(:root:not([data-n19-bare]))::before,:where(:root:not([data-n19-bare])) .row-fluid:has(>#campaign-nav-col+#campaign-grid-col)::after,.row-fluid:has(>#campaign-nav-col+#campaign-grid-col):where(:root:not([data-n19-bare]))::after{display:none!important}
 :where(:root:not([data-n19-safe])) #campaign-nav-col,#campaign-nav-col:where(:root:not([data-n19-safe])),:where(:root:not([data-n19-safe])) #campaign-nav-col+#campaign-grid-col,#campaign-nav-col:where(:root:not([data-n19-safe]))+#campaign-grid-col{float:none!important;margin-left:0!important}
 .discover-nav>li>a{color:var(--n19-link)!important;background:transparent!important;border-bottom:1px solid #eeeeee!important;font-size:14px!important}
 :where(:root:not([data-n19-safe])) .discover-nav>li>a,.discover-nav:where(:root:not([data-n19-safe]))>li>a{padding-top:6px!important;padding-bottom:6px!important}
@@ -68,7 +68,7 @@ body:is(.wp-singular,.page,.home,.single,.blog,.archive,.search) #ajax-content-w
 #header-outer #header-secondary-outer a{background-color:var(--n19-cta)!important;border-radius:30px!important;color:#fff!important}
 #ajax-content-wrap .wpb_row.top-level>.row-bg-wrap .row-bg,#ajax-content-wrap .row-bg-wrap.has-animated-gradient .row-bg{background:var(--n19-band)!important;background-image:none!important}
 #ajax-content-wrap .wpb_row.top-level,#ajax-content-wrap .wpb_row[style*="background-color: #0891af"],#ajax-content-wrap .wpb_row[style*="rgb(8, 145, 175)"]{background-color:var(--n19-band)!important}
-#ajax-content-wrap .nectar-shape-divider-wrap{display:none!important}
+:where(:root:not([data-n19-bare])) #ajax-content-wrap .nectar-shape-divider-wrap,#ajax-content-wrap:where(:root:not([data-n19-bare])) .nectar-shape-divider-wrap{display:none!important}
 #ajax-content-wrap a.nectar-button.regular-button,#ajax-content-wrap a.nectar-button.accent-color,#ajax-content-wrap a.nectar-button[class*="extra-color"]:not(.see-through){background-color:var(--n19-cta)!important;border-color:var(--n19-cta)!important;border-radius:30px!important;color:#fff!important;box-shadow:none!important}
 #ajax-content-wrap a.nectar-button.see-through{border-radius:30px!important}
 #ajax-content-wrap .nectar-cta .link_wrap{border-radius:30px!important}
@@ -76,7 +76,7 @@ body:is(.wp-singular,.page,.home,.single,.blog,.archive,.search) #ajax-content-w
 #footer-outer #footer-widgets a{color:var(--n19-link)!important;font-weight:400!important}
 #footer-outer #footer-widgets :is(h4,h3){color:var(--n19-text)!important;font-weight:700!important}
 #footer-outer #copyright{border-top:1px solid var(--n19-edge)!important}
-#ajax-content-wrap .nectar-animated-gradient{display:none!important}
+:where(:root:not([data-n19-bare])) #ajax-content-wrap .nectar-animated-gradient,#ajax-content-wrap:where(:root:not([data-n19-bare])) .nectar-animated-gradient{display:none!important}
 :where(:root:not([data-n19-safe])) #cmp-grid .widget .details p.description,#cmp-grid:where(:root:not([data-n19-safe])) .widget .details p.description{display:-webkit-box!important;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden!important}
-a.connect-icon,li:has(>a.connect-icon),a[href*="connectionpoint.com"],#to-top{display:none!important}
+:where(:root:not([data-n19-bare])) a.connect-icon,:where(:root:not([data-n19-bare])) li:has(>a.connect-icon),:where(:root:not([data-n19-bare])) a[href*="connectionpoint.com"],:where(:root:not([data-n19-bare])) #to-top,#to-top:where(:root:not([data-n19-bare])){display:none!important}
 #ajax-content-wrap .wpb_row.top-level :is(h1,h2):not(.vc_col-sm-6 *),#ajax-content-wrap .wpb_row.top-level :is(h1,h2):not(.vc_col-sm-6 *) em{color:#fff!important}

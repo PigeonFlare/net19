@@ -1,9 +1,9 @@
 html{--n19-meet:#00796b;--n19-meet-hover:#00695c;--n19-meet-soft:#e0f2f1;--n19-meet-on:#fff}
 html[data-net19-mode="dark"]{--n19-meet:#4db6ac;--n19-meet-hover:#80cbc4;--n19-meet-soft:#243d3a;--n19-meet-on:#202124}
-header[role="banner"] :is(span[data-action-behavior*="one.google.com"],span[data-promo-type]:has(button[role="link"])){display:none!important}
-nav[jsname="dtnVpf"]:has(button[role="menuitem"]){display:none!important}
+:where(:root:not([data-n19-bare])) header[role="banner"] :is(span[data-action-behavior*="one.google.com"],span[data-promo-type]:has(button[role="link"])){display:none!important}
+:where(:root:not([data-n19-bare])) nav[jsname="dtnVpf"]:has(button[role="menuitem"]){display:none!important}
 :where(:root:not([data-n19-safe])) body:has(nav[jsname="dtnVpf"]) main{margin-left:0!important;left:0!important}
-div[jscontroller]:has(>[role="region"] a[href*="support.google.com/meet/answer/9852160"]){display:none!important}
+:where(:root:not([data-n19-bare])) div[jscontroller]:has(>[role="region"] a[href*="support.google.com/meet/answer/9852160"]){display:none!important}
 button[jsname="SkMU8"]{background:var(--n19-meet)!important;color:var(--n19-meet-on)!important;border-radius:4px!important;box-shadow:none!important;font:500 14px/36px "Google Sans", Roboto, Arial, sans-serif!important;letter-spacing:.25px!important}
 :where(:root:not([data-n19-safe])) button[jsname="SkMU8"]{height:40px!important}
 button[jsname="SkMU8"] :is(span,i,svg){color:var(--n19-meet-on)!important;fill:currentColor!important}
@@ -20,5 +20,5 @@ main :is(h1,h2){font-family:"Google Sans", "Product Sans", Roboto, Arial, sans-s
 a[aria-label="Google Meet"]>img{content:url("https://www.gstatic.com/images/branding/product/2x/meet_48dp.png")!important}
 :where(:root:not([data-n19-safe])) a[aria-label="Google Meet"]>img{width:40px!important;height:40px!important}
 a[aria-label="Google Meet"]>img{object-fit:contain!important}
-[role="dialog"][aria-label="Receive desktop notifications from Meet"],button[aria-label="Open calendar"],[style*="display: contents"]:has(button[aria-label="Previous week"]){display:none!important}
-span[data-is-tooltip-wrapper]:has(button[data-rp-placement-id*="tnfm"]),button[data-rp-placement-id*="tnfm"],div:has(>div>[role="dialog"][aria-modal="true"][aria-label="Welcome"]){display:none!important}
+:where(:root:not([data-n19-bare])) [role="dialog"][aria-label="Receive desktop notifications from Meet"],[role="dialog"][aria-label="Receive desktop notifications from Meet"]:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) button[aria-label="Open calendar"],:where(:root:not([data-n19-bare])) [style*="display: contents"]:has(button[aria-label="Previous week"]),[style*="display: contents"]:has(button[aria-label="Previous week"]):where(:root:not([data-n19-bare])){display:none!important}
+:where(:root:not([data-n19-bare])) span[data-is-tooltip-wrapper]:has(button[data-rp-placement-id*="tnfm"]),:where(:root:not([data-n19-bare])) button[data-rp-placement-id*="tnfm"],:where(:root:not([data-n19-bare])) div:has(>div>[role="dialog"][aria-modal="true"][aria-label="Welcome"]){display:none!important}

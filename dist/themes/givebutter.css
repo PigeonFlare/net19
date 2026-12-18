@@ -6,10 +6,10 @@ html[data-wf-site] body :is(h1,h2,h3,h4,h5,h6,p,a,span,li,label,button,input,tex
 html[data-wf-site] body :is(h1,h2,h3,h4,.heading-style-h1,.heading-style-h2,.heading-style-h3,.heading-style-h4){font-weight:700!important}
 html[data-wf-site] body :is(h1,h2,h3,h4,.heading-style-h1,.heading-style-h2,.heading-style-h3,.heading-style-h4):not(.text-color-white,.text-color-white *,[class*="is-dark"] *){color:var(--n19-gb-text)!important}
 html[data-wf-site] .heading_span,html[data-wf-site] :is(h1,h2) span{font-family:inherit!important}
-html[data-wf-site] .banner-v2_component,html[data-wf-site] .nav-banner-v3,html[data-wf-site] a.navbar_platform-callout,html[data-wf-site] :is(.navbar_v2,.footer-v2) a:is([href$="/wallet"],[href$="/the-spread"],[href$="/plus"]){display:none!important}
+html[data-wf-site]:where(:root:not([data-n19-bare])) .banner-v2_component,html[data-wf-site]:where(:root:not([data-n19-bare])) .nav-banner-v3,html[data-wf-site]:where(:root:not([data-n19-bare])) a.navbar_platform-callout,html[data-wf-site]:where(:root:not([data-n19-bare])) :is(.navbar_v2,.footer-v2) a:is([href$="/wallet"],[href$="/the-spread"],[href$="/plus"]){display:none!important}
 html[data-wf-site] .navbar_v2{background:var(--n19-gb-page)!important;box-shadow:none!important}
 html[data-wf-site] .navbar_v2 .navbar_container{background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important}
-html[data-wf-site] .navbar_v2 .navbar_shadow{display:none!important}
+html[data-wf-site]:where(:root:not([data-n19-bare])) .navbar_v2 .navbar_shadow{display:none!important}
 html[data-wf-site] img.navbar_logo_icon{content:var(--n19-gb-logo)!important}
 html[data-wf-site]:where(:root:not([data-n19-safe])) img.navbar_logo_icon{width:200px!important;height:41px!important;max-width:none!important}
 html[data-wf-site] img.navbar_logo_icon{object-fit:contain!important}
@@ -40,11 +40,11 @@ html:not([data-wf-site]) body :is(h1,h2,h3,h4,h5,h6,p,a,span,li,label,button,inp
 html:not([data-wf-site]) header.bg-brand-butter-primary{background:var(--n19-gb-page)!important;border-bottom:1px solid var(--n19-gb-rule)!important}
 html:not([data-wf-site]):where(:root:not([data-n19-safe])) header.bg-brand-butter-primary{height:80px!important}
 html:not([data-wf-site]):where(:root:not([data-n19-safe])) header.bg-brand-butter-primary>a{display:flex!important;align-items:center!important;justify-content:center!important;margin:auto!important;height:80px!important}
-html:not([data-wf-site]) header.bg-brand-butter-primary>a>div{display:none!important}
+html:not([data-wf-site]):where(:root:not([data-n19-bare])) header.bg-brand-butter-primary>a>div{display:none!important}
 html:not([data-wf-site]) header.bg-brand-butter-primary>a>img{content:var(--n19-gb-logo)!important}
 html:not([data-wf-site]):where(:root:not([data-n19-safe])) header.bg-brand-butter-primary>a>img{width:200px!important;height:41px!important;margin:0!important}
 html:not([data-wf-site]) main#main-content form button.button:not([class*="gbtheme"]){background:var(--n19-gb-blue)!important;border-color:var(--n19-gb-blue)!important;color:#fff!important;border-radius:3px!important}
-html:not([data-wf-site]) main#main-content div.bg-blue-50.rounded-full:has(a[href*="reward"i],a[href*="wallet"i]){display:none!important}
+html:not([data-wf-site]):where(:root:not([data-n19-bare])) main#main-content div.bg-blue-50.rounded-full:has(a[href*="reward"i],a[href*="wallet"i]){display:none!important}
 html:not([data-wf-site]) main#main-content a.text-blue-500{color:var(--n19-gb-blue)!important}
 html:not([data-wf-site]) main#main-content :is(input[type="email"],input[type="password"],input[type="text"]){border-radius:3px!important}
 html:not([data-wf-site]) .campaign-page :is(h1,h2){color:var(--n19-gb-text)!important}
@@ -52,15 +52,15 @@ html:not([data-wf-site]) .campaign-page h1{font-weight:700!important}
 html:not([data-wf-site]) .campaign-sidebar button#donate-sidebar,html:not([data-wf-site]) #stickyBar button{border-radius:4px!important}
 html:not([data-wf-site]) .campaign-page .main-goal-bar .rounded-full{border-radius:3px!important}
 html:not([data-wf-site]) .bg-brand-butter-primary:not(header){background:var(--n19-gb-soft)!important}
-html[data-wf-site] .navbar_v2 .navbar_dropdown>div>.hide-tablet{display:none!important}
-@media (min-width:992px){html[data-wf-site] .navbar_v2 .navbar_dropdown:not(.is-active){display:none!important}}
+html[data-wf-site]:where(:root:not([data-n19-bare])) .navbar_v2 .navbar_dropdown>div>.hide-tablet{display:none!important}
+@media (min-width:992px){html[data-wf-site]:where(:root:not([data-n19-bare])) .navbar_v2 .navbar_dropdown:not(.is-active){display:none!important}}
 html[data-wf-site]:where(:root:not([data-n19-safe])) .navbar_v2 .navbar_dropdown>div:has(>.hide-tablet){grid-template-columns:1fr!important;width:auto!important}
 html[data-wf-site] .navbar_v2 :is(.navbar_platform_top,.navbar_switch_top){background:var(--n19-gb-soft)!important;border-radius:3px!important}
 html[data-wf-site] .navbar_v2 .navbar_platform_top-heading{color:var(--n19-gb-text)!important;font-weight:600!important;font-size:18px!important}
 html[data-wf-site] .navbar_v2 .navbar_platform_top-button{background:var(--n19-gb-blue)!important;color:#fff!important;border-radius:3px!important}
 html[data-wf-site] .navbar_v2 .navbar_platform_top-button img{filter:brightness(0) invert(1)!important}
 html[data-wf-site] section.section-component{--butter-base-ffbf00:var(--n19-gb-soft)}
-html[data-wf-site] :is(.section_compare2-results,.section_home2-help,.section_home2-unlock){display:none!important}
-html[data-wf-site] .footer-v2 form,html[data-wf-site] .footer-v2 :has(>form){display:none!important}
-html[data-wf-site] .footer-v2 a:is([href*="stripe.com"],[href*="tiktok.com"],[href*="apps.apple.com"],[href*="play.google.com"]){display:none!important}
-.intercom-lightweight-app,#intercom-container,.intercom-launcher,iframe[name="intercom-launcher-frame"]{display:none!important}
+html[data-wf-site]:where(:root:not([data-n19-bare])) :is(.section_compare2-results,.section_home2-help,.section_home2-unlock){display:none!important}
+html[data-wf-site]:where(:root:not([data-n19-bare])) .footer-v2 form,html[data-wf-site]:where(:root:not([data-n19-bare])) .footer-v2 :has(>form){display:none!important}
+html[data-wf-site]:where(:root:not([data-n19-bare])) .footer-v2 a:is([href*="stripe.com"],[href*="tiktok.com"],[href*="apps.apple.com"],[href*="play.google.com"]){display:none!important}
+:where(:root:not([data-n19-bare])) .intercom-lightweight-app,.intercom-lightweight-app:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) #intercom-container,#intercom-container:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) .intercom-launcher,.intercom-launcher:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) iframe[name="intercom-launcher-frame"]{display:none!important}

@@ -8,7 +8,7 @@ form[role="search"] .RNNXgb:hover,form[role="search"] .emcav .RNNXgb{box-shadow:
 form[role="search"] .SDkEP,form[role="search"] .fM33ce,form[role="search"] .dRYYxd{background:transparent!important}
 form[role="search"] .aajZCb,.UUbT9,.erkvQe{background:var(--n19-bg)!important;box-shadow:var(--n19-shadow)!important;border-radius:0 0 24px 24px!important}
 textarea[name="q"],input[name="q"]{color:var(--n19-text)!important;background:transparent!important;font-size:16px!important}
-form[role="search"] button.UbbAWe,form[role="search"] div.etxtjc:not(:has([aria-label="Search by voice"i])),form[role="search"] button.plR5qb,form[role="search"] [aria-label="AI Mode"i],form[role="search"] [role="button"][aria-label="Search by image"i]{display:none!important}
+:where(:root:not([data-n19-bare])) form[role="search"] button.UbbAWe,:where(:root:not([data-n19-bare])) form[role="search"] div.etxtjc:not(:has([aria-label="Search by voice"i])),:where(:root:not([data-n19-bare])) form[role="search"] button.plR5qb,:where(:root:not([data-n19-bare])) form[role="search"] [aria-label="AI Mode"i],:where(:root:not([data-n19-bare])) form[role="search"] [role="button"][aria-label="Search by image"i]{display:none!important}
 :where(:root:not([data-n19-safe])) form[role="search"] :not([style*="none"])>[aria-label="Search by voice"i]{display:flex!important}
 form[role="search"] :not([style*="none"])>[aria-label="Search by voice"i]{visibility:visible!important;opacity:1!important}
 form[role="search"] .RNNXgb :is(textarea[name="q"],input[name="q"]),form[role="search"] .RNNXgb .a4bIc{text-decoration:none!important;outline:none!important;border:0!important;box-shadow:none!important}
@@ -16,7 +16,7 @@ form[role="search"] .RNNXgb :is(textarea[name="q"],input[name="q"]),form[role="s
 :where(:root:not([data-n19-safe])) form[role="search"] .RNNXgb .ywK6Rd{height:44px!important}
 :where(:root:not([data-n19-safe])) form[role="search"] .RNNXgb .dRYYxd .ywK6Rd:not([style*="none"]){display:flex!important;align-items:center!important}
 :where(:root:not([data-n19-safe])) form[role="search"] .RNNXgb,:where(:root:not([data-n19-safe])) form[role="search"] .RNNXgb .SDkEP{max-width:100%!important;box-sizing:border-box!important}
-form[role="search"] .RNNXgb .ywK6Rd[style*="none"],form[role="search"] .RNNXgb .ywK6Rd[style*="none"] [aria-label="Search by voice"i]{display:none!important}
+:where(:root:not([data-n19-bare])) form[role="search"] .RNNXgb .ywK6Rd[style*="none"],:where(:root:not([data-n19-bare])) form[role="search"] .RNNXgb .ywK6Rd[style*="none"] [aria-label="Search by voice"i]{display:none!important}
 :where(:root:not([data-n19-safe])) form[role="search"] .RNNXgb textarea[name="q"]{padding:10px 0!important}
 form[role="search"] .RNNXgb textarea[name="q"]{line-height:22px!important}
 :where(:root:not([data-n19-safe])) form[role="search"] .RNNXgb textarea[name="q"]{margin:0!important;min-height:0!important;height:22px!important;max-height:22px!important;box-sizing:content-box!important;white-space:pre!important;overflow-wrap:normal!important;overflow:hidden!important;resize:none!important}
@@ -27,27 +27,27 @@ form[role="search"] .RNNXgb textarea[name="q"]{line-height:22px!important}
 :where(:root:not([data-n19-safe])) #sI1XGe .naW5gc,#sI1XGe:where(:root:not([data-n19-safe])) .naW5gc{margin-top:87px!important}
 :where(:root:not([data-n19-safe])) #sI1XGe,#sI1XGe:where(:root:not([data-n19-safe])){height:179px!important;max-height:179px!important}
 form[role="search"] [aria-label="Search by voice"]{background:url("https://www.google.com/images/branding/googlemic/2x/googlemic_color_24dp.png") center / 24px 24px no-repeat!important}
-form[role="search"] [aria-label="Search by voice"]>svg{visibility:hidden!important}
+:where(:root:not([data-n19-bare])) form[role="search"] [aria-label="Search by voice"]>svg{visibility:hidden!important}
 div:has(>svg[viewBox="0 0 272 92"]){background:url("https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_272x92dp.png") center bottom / 272px 92px no-repeat!important}
-div:has(>svg[viewBox="0 0 272 92"])>svg{visibility:hidden!important}
+:where(:root:not([data-n19-bare])) div:has(>svg[viewBox="0 0 272 92"])>svg{visibility:hidden!important}
 input[name="btnK"],input[name="btnI"]{background:var(--n19-button)!important;border:1px solid var(--n19-button)!important;border-radius:4px!important;color:var(--n19-button-text)!important;font-size:14px!important;font-family:arial, sans-serif!important;box-shadow:none!important}
 :where(:root:not([data-n19-safe])) input[name="btnK"],:where(:root:not([data-n19-safe])) input[name="btnI"]{height:36px!important}
 input[name="btnK"],input[name="btnI"]{line-height:27px!important}
 :where(:root:not([data-n19-safe])) input[name="btnK"],:where(:root:not([data-n19-safe])) input[name="btnI"]{padding:0 16px!important;margin:11px 4px!important}
 input[name="btnK"]:hover,input[name="btnI"]:hover{border-color:var(--n19-button-hover-border)!important;color:var(--n19-text)!important;box-shadow:0 1px 1px rgba(0,0,0,.1)!important}
-a#logo svg,#logo img,a[href*="webhp"] svg[viewBox="0 0 272 92"]{visibility:hidden!important}
+:where(:root:not([data-n19-bare])) a#logo svg,:where(:root:not([data-n19-bare])) #logo img,#logo:where(:root:not([data-n19-bare])) img,:where(:root:not([data-n19-bare])) a[href*="webhp"] svg[viewBox="0 0 272 92"]{visibility:hidden!important}
 a#logo,a[href*="webhp"]:has(svg[viewBox="0 0 272 92"]){background:url("https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_92x30dp.png") left center / 92px 30px no-repeat!important}
 div[role="navigation"] a,#hdtb a,[role="list"] a[role="link"]{color:var(--n19-text-3)!important}
 div[role="navigation"] [aria-current="page"],div[role="navigation"] [selected],#hdtb .hdtb-msel{color:var(--n19-accent)!important;border-color:var(--n19-accent)!important}
-a[href*="udm=50"],a[href*="udm=39"],a[href*="udm=18"],a[href*="udm=14"],a[href*="udm=forums"],a[href*="udm=web&"],a[href$="udm=web"]{display:none!important}
+:where(:root:not([data-n19-bare])) a[href*="udm=50"],:where(:root:not([data-n19-bare])) a[href*="udm=39"],:where(:root:not([data-n19-bare])) a[href*="udm=18"],:where(:root:not([data-n19-bare])) a[href*="udm=14"],:where(:root:not([data-n19-bare])) a[href*="udm=forums"],:where(:root:not([data-n19-bare])) a[href*="udm=web&"],:where(:root:not([data-n19-bare])) a[href$="udm=web"]{display:none!important}
 :where(:root:not([data-n19-safe])) #search :has(>a.zReHs),#search:where(:root:not([data-n19-safe])) :has(>a.zReHs),:where(:root:not([data-n19-safe])) #rso :has(>a.zReHs),#rso:where(:root:not([data-n19-safe])) :has(>a.zReHs),:where(:root:not([data-n19-safe])) #search a.zReHs>*,#search:where(:root:not([data-n19-safe])) a.zReHs>*,:where(:root:not([data-n19-safe])) #rso a.zReHs>*,#rso:where(:root:not([data-n19-safe])) a.zReHs>*{transform:none!important}
 :where(:root:not([data-n19-safe])) #search a.zReHs,#search:where(:root:not([data-n19-safe])) a.zReHs,:where(:root:not([data-n19-safe])) #rso a.zReHs,#rso:where(:root:not([data-n19-safe])) a.zReHs{display:inline-flex!important;flex-direction:column!important}
-#search a.zReHs>br,#rso a.zReHs>br{display:none!important}
+:where(:root:not([data-n19-bare])) #search a.zReHs>br,#search:where(:root:not([data-n19-bare])) a.zReHs>br,:where(:root:not([data-n19-bare])) #rso a.zReHs>br,#rso:where(:root:not([data-n19-bare])) a.zReHs>br{display:none!important}
 :where(:root:not([data-n19-safe])) #search a.zReHs>h3,#search:where(:root:not([data-n19-safe])) a.zReHs>h3,:where(:root:not([data-n19-safe])) #rso a.zReHs>h3,#rso:where(:root:not([data-n19-safe])) a.zReHs>h3{padding-top:0!important;margin:0!important}
 #search a.zReHs>h3,#rso a.zReHs>h3{font-size:20px!important;line-height:1.3!important;font-weight:400!important;color:var(--n19-link)!important}
 #search a.zReHs:visited>h3{color:var(--n19-visited)!important}
 :where(:root:not([data-n19-safe])) #search a.zReHs>div,#search:where(:root:not([data-n19-safe])) a.zReHs>div,:where(:root:not([data-n19-safe])) #rso a.zReHs>div,#rso:where(:root:not([data-n19-safe])) a.zReHs>div{margin:0!important;position:static!important}
-#search .q0vns>span:first-child,#search span.VuuXrf,#search .B6fmyf{display:none!important}
+:where(:root:not([data-n19-bare])) #search .q0vns>span:first-child,#search:where(:root:not([data-n19-bare])) .q0vns>span:first-child,:where(:root:not([data-n19-bare])) #search span.VuuXrf,#search:where(:root:not([data-n19-bare])) span.VuuXrf,:where(:root:not([data-n19-bare])) #search .B6fmyf,#search:where(:root:not([data-n19-bare])) .B6fmyf{display:none!important}
 #search cite,#rso cite{color:var(--n19-url)!important;font-size:14px!important}
 #search .VwiC3b,#search [data-sncf]{color:var(--n19-text-2)!important;font-size:14px!important;line-height:1.58!important}
 #rcnt,#center_col,#search,#rhs{background:transparent!important}
@@ -84,12 +84,12 @@ html[data-net19-mode="dark"]{--n19-signin:#8ab4f8;--n19-signin-text:#202124}
 :where(:root:not([data-n19-safe])) [data-net19-lucky],[data-net19-lucky]:where(:root:not([data-n19-safe])),:where(:root:not([data-n19-safe])) [data-net19-gsearch],[data-net19-gsearch]:where(:root:not([data-n19-safe])){box-sizing:border-box!important}
 [data-net19-lucky],[data-net19-gsearch]{line-height:34px!important;vertical-align:top!important}
 [data-net19-lucky] *{color:inherit!important;font:inherit!important;background:transparent!important;border:0!important;box-shadow:none!important}
-[data-net19-lucky] :is(svg,img){display:none!important}
+:where(:root:not([data-n19-bare])) [data-net19-lucky] :is(svg,img),[data-net19-lucky]:where(:root:not([data-n19-bare])) :is(svg,img){display:none!important}
 [data-net19-lucky]:hover,[data-net19-gsearch]:hover{border-color:var(--n19-button-hover-border)!important;color:var(--n19-text)!important;box-shadow:0 1px 1px rgba(0,0,0,.1)!important}
 [data-net19-lucky]{text-transform:capitalize!important}
 [data-net19-gsearch]{cursor:pointer!important}
 :where(:root:not([data-n19-safe])) [data-net19-logo],[data-net19-logo]:where(:root:not([data-n19-safe])){display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-end!important;height:179px!important;max-height:179px!important;min-height:179px!important;overflow:hidden!important}
-[data-net19-logo]>*{display:none!important}
+:where(:root:not([data-n19-bare])) [data-net19-logo]>*,[data-net19-logo]:where(:root:not([data-n19-bare]))>*{display:none!important}
 [data-net19-logo]::before{content:""}
 :where(:root:not([data-n19-safe])) [data-net19-logo]::before,[data-net19-logo]:where(:root:not([data-n19-safe]))::before{display:block;flex:none;width:272px;height:92px}
 [data-net19-logo]::before{background:url("https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_272x92dp.png") center / 272px 92px no-repeat}
@@ -100,7 +100,7 @@ div[role="navigation"] .R1QWuf{font-size:13px!important}
 #rcnt [role="heading"][aria-level="2"]:is(.mgAbYb,.RES9jf),#rcnt .mgAbYb[role="heading"]{font-size:20px!important;font-weight:400!important;color:var(--n19-heading)!important}
 #rcnt .mgAbYb[role="heading"][aria-level="3"]{font-size:20px!important}
 #rcnt [data-attrid="title"][role="heading"]{font-size:30px!important;line-height:36px!important;font-weight:400!important;color:var(--n19-heading)!important}
-[aria-label="About this result"i][role="button"],#rcnt .YR2tRd:has([aria-label="About this result"i]){display:none!important}
+:where(:root:not([data-n19-bare])) [aria-label="About this result"i][role="button"],[aria-label="About this result"i][role="button"]:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) #rcnt .YR2tRd:has([aria-label="About this result"i]),#rcnt:where(:root:not([data-n19-bare])) .YR2tRd:has([aria-label="About this result"i]){display:none!important}
 :where(:root:not([data-n19-safe])) #search a.zReHs .ESMNde,#search:where(:root:not([data-n19-safe])) a.zReHs .ESMNde,:where(:root:not([data-n19-safe])) #rso a.zReHs .ESMNde,#rso:where(:root:not([data-n19-safe])) a.zReHs .ESMNde{max-width:none!important}
 :where(:root:not([data-n19-safe])) #search a.zReHs :is(.q0vns,.CA5RN),#search:where(:root:not([data-n19-safe])) a.zReHs :is(.q0vns,.CA5RN),:where(:root:not([data-n19-safe])) #rso a.zReHs :is(.q0vns,.CA5RN),#rso:where(:root:not([data-n19-safe])) a.zReHs :is(.q0vns,.CA5RN){overflow:visible!important}
 :where(:root:not([data-n19-safe])) #search a.zReHs cite,#search:where(:root:not([data-n19-safe])) a.zReHs cite,:where(:root:not([data-n19-safe])) #rso a.zReHs cite,#rso:where(:root:not([data-n19-safe])) a.zReHs cite{overflow:visible!important}
@@ -112,7 +112,7 @@ div[role="navigation"] .R1QWuf{font-size:13px!important}
 [data-n19-shape="pill"]{background-color:transparent!important;border-color:transparent!important;border-radius:0!important;box-shadow:none!important}
 [data-n19-shape="pill"],[data-n19-shape="pill"] :is(span,div){color:var(--n19-link)!important}
 [data-n19-shape="pill"] svg{fill:var(--n19-link)!important;color:var(--n19-link)!important}
-hr:has(+[data-n19-shape="pill"]),[data-n19-shape="pill"]+hr{visibility:hidden!important}
+:where(:root:not([data-n19-bare])) hr:has(+[data-n19-shape="pill"]),:where(:root:not([data-n19-bare])) [data-n19-shape="pill"]+hr,[data-n19-shape="pill"]:where(:root:not([data-n19-bare]))+hr{visibility:hidden!important}
 :where(:root:not([data-n19-safe])) .vtSz8d [jsname="wRSfy"],.vtSz8d:where(:root:not([data-n19-safe])) [jsname="wRSfy"]{display:flex!important;gap:8px!important;overflow-x:auto!important;overflow-y:hidden!important}
 .vtSz8d [jsname="wRSfy"]{scrollbar-width:thin}
 :where(:root:not([data-n19-safe])) .vtSz8d [jsname="wRSfy"]>.sHEJob,.vtSz8d:where(:root:not([data-n19-safe])) [jsname="wRSfy"]>.sHEJob{flex:0 0 205px!important;width:205px!important}
@@ -160,8 +160,8 @@ hr:has(+[data-n19-shape="pill"]),[data-n19-shape="pill"]+hr{visibility:hidden!im
 .pWvJNd article{border:1px solid var(--n19-card-border)!important;border-radius:8px!important}
 :where(:root:not([data-n19-safe])) .pWvJNd article,.pWvJNd:where(:root:not([data-n19-safe])) article{padding:16px!important}
 .pWvJNd article [data-n19-shape="card"]{border-color:transparent!important}
-#appbar div[role="navigation"]:is(.IGMoeb,[aria-label="Refinement"i]){display:none!important}
-#rcnt :is(.cUnQKe,[jscontroller="Da4hkd"]):has(.related-question-pair),#botstuff :is(.cUnQKe,[jscontroller="Da4hkd"]):has(.related-question-pair){display:none!important}
-form[role="search"]~* [role="button"][aria-label="Share"i][data-dt],form[role="search"]+div>[role="button"][aria-label="Share"i]{display:none!important}
+:where(:root:not([data-n19-bare])) #appbar div[role="navigation"]:is(.IGMoeb,[aria-label="Refinement"i]),#appbar:where(:root:not([data-n19-bare])) div[role="navigation"]:is(.IGMoeb,[aria-label="Refinement"i]){display:none!important}
+:where(:root:not([data-n19-bare])) #rcnt :is(.cUnQKe,[jscontroller="Da4hkd"]):has(.related-question-pair),#rcnt:where(:root:not([data-n19-bare])) :is(.cUnQKe,[jscontroller="Da4hkd"]):has(.related-question-pair),:where(:root:not([data-n19-bare])) #botstuff :is(.cUnQKe,[jscontroller="Da4hkd"]):has(.related-question-pair),#botstuff:where(:root:not([data-n19-bare])) :is(.cUnQKe,[jscontroller="Da4hkd"]):has(.related-question-pair){display:none!important}
+:where(:root:not([data-n19-bare])) form[role="search"]~* [role="button"][aria-label="Share"i][data-dt],:where(:root:not([data-n19-bare])) form[role="search"]+div>[role="button"][aria-label="Share"i]{display:none!important}
 #rso :is(a.DHZ0Bd,.D33W6b a[href],a.Gwptse),#rso :is(a.DHZ0Bd,.D33W6b a[href],a.Gwptse) :is(span,div){color:var(--n19-link)!important;-webkit-text-fill-color:var(--n19-link)!important}
 #rso :is(a.DHZ0Bd,.D33W6b a[href],a.Gwptse):visited,#rso :is(a.DHZ0Bd,.D33W6b a[href],a.Gwptse):visited :is(span,div){color:var(--n19-visited)!important;-webkit-text-fill-color:var(--n19-visited)!important}

@@ -23,11 +23,11 @@ html:root,body{--color-foreground-link-primary:var(--n19-link)!important;--color
 .s-item__title,.s-item__link,.s-card__title{color:var(--n19-link)!important}
 .s-item__price,.x-price-primary,.s-card__price{color:var(--n19-text)!important;font-weight:700!important}
 .gh-search__wrap{border-width:1px!important}
-.gh-search-input__wrap>svg,.gh-search-input__wrap .gh-search-input__icon,.gh-search__wrap>svg:first-child{display:none!important}
-.gh-search-input__camera-btn{display:none!important}
+:where(:root:not([data-n19-bare])) .gh-search-input__wrap>svg,.gh-search-input__wrap:where(:root:not([data-n19-bare]))>svg,:where(:root:not([data-n19-bare])) .gh-search-input__wrap .gh-search-input__icon,.gh-search-input__wrap:where(:root:not([data-n19-bare])) .gh-search-input__icon,:where(:root:not([data-n19-bare])) .gh-search__wrap>svg:first-child,.gh-search__wrap:where(:root:not([data-n19-bare]))>svg:first-child{display:none!important}
+:where(:root:not([data-n19-bare])) .gh-search-input__camera-btn,.gh-search-input__camera-btn:where(:root:not([data-n19-bare])){display:none!important}
 :where(:root:not([data-n19-safe])) #gh-ac,#gh-ac:where(:root:not([data-n19-safe])){padding-left:10px!important}
 :where(:root:not([data-n19-safe])) #gh-search-btn,#gh-search-btn:where(:root:not([data-n19-safe])){width:auto!important;min-width:90px!important;padding:0 22px!important;height:40px!important;align-self:center!important}
-.vl-flyout-nav li.vl-flyout-nav--pulsating-dot-live{display:none!important}
+:where(:root:not([data-n19-bare])) .vl-flyout-nav li.vl-flyout-nav--pulsating-dot-live,.vl-flyout-nav:where(:root:not([data-n19-bare])) li.vl-flyout-nav--pulsating-dot-live{display:none!important}
 .vl-flyout-nav li>a,.vl-flyout-nav li>span>a{background:transparent!important;border-radius:0!important}
 :where(:root:not([data-n19-safe])) main .page-grid-container:has(>[class*="dp-hero"]){padding-left:0!important;padding-right:0!important}
 main [class*="dp-hero"][class*="-module"]{border-radius:0!important}
@@ -35,8 +35,8 @@ main [class*="dp-hero"][class*="-module"]{border-radius:0!important}
 .su-card-container__header a:hover :is(span,div){text-decoration:underline!important}
 .fake-tabs__item>a{border-radius:0!important;background:transparent!important;border:0!important;border-bottom:2px solid transparent!important;color:var(--n19-text)!important}
 .fake-tabs__item--current>a{border-bottom-color:var(--n19-text)!important;font-weight:700!important}
-.s-card__searchsimilar,.s-tourtip{display:none!important}
-.x-evo-atf-top-river:has(a[href*="/ebaylive"]){display:none!important}
+:where(:root:not([data-n19-bare])) .s-card__searchsimilar,.s-card__searchsimilar:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) .s-tourtip,.s-tourtip:where(:root:not([data-n19-bare])){display:none!important}
+:where(:root:not([data-n19-bare])) .x-evo-atf-top-river:has(a[href*="/ebaylive"]),.x-evo-atf-top-river:has(a[href*="/ebaylive"]):where(:root:not([data-n19-bare])){display:none!important}
 .ux-image-carousel,.ux-image-carousel-item,.ux-image-filmstrip-carousel-item,.ux-image-grid-item{border-radius:0!important}
-#dp-live-events-carousel,.gf-big-links__list-item:has(>a[href*="//storefronts.ebay."]),.gf-big-links__element:has(>a[href*="tcgplayer.com"]){display:none!important}
-.x-ebay-signal,#infcontainer{display:none!important}
+:where(:root:not([data-n19-bare])) #dp-live-events-carousel,#dp-live-events-carousel:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) .gf-big-links__list-item:has(>a[href*="//storefronts.ebay."]),.gf-big-links__list-item:has(>a[href*="//storefronts.ebay."]):where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) .gf-big-links__element:has(>a[href*="tcgplayer.com"]),.gf-big-links__element:has(>a[href*="tcgplayer.com"]):where(:root:not([data-n19-bare])){display:none!important}
+:where(:root:not([data-n19-bare])) .x-ebay-signal,.x-ebay-signal:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) #infcontainer,#infcontainer:where(:root:not([data-n19-bare])){display:none!important}

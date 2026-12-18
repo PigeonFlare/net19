@@ -5,8 +5,8 @@ header[data-testid="FullHeader"]{background-color:var(--n19-bar)!important}
 ul[data-testid="MainNavLeftList"] a[data-testid="nav-link"],ul[data-testid="MainNavLeftList"] button,nav[data-testid="MainNavRight"] a[data-testid="nav-link"]{color:var(--n19-nav)!important;font-weight:400!important}
 ul[data-testid="MainNavLeftList"] a[data-testid="nav-link"]:hover,nav[data-testid="MainNavRight"] a[data-testid="nav-link"]:hover{color:var(--n19-nav-hover)!important}
 [data-testid="nav-sign_in"] a{background:transparent!important;border-color:transparent!important;color:#fff!important;font-weight:700!important}
-li[data-testid="ai-gen-link"],li[data-testid="mobile-nav-ai_gen"]{display:none!important}
+:where(:root:not([data-n19-bare])) li[data-testid="ai-gen-link"],:where(:root:not([data-n19-bare])) li[data-testid="mobile-nav-ai_gen"]{display:none!important}
 [data-testid="search-bar"],[data-testid*="search-box"i],form[role="search"]{border-radius:2px!important}
-a[href*="inclusive-storytelling"i],li:has(>a[href*="inclusive-storytelling"i]),[data-testid="search-bar"] button[aria-label*="Search by image"i],form[role="search"] button[aria-label*="Search by image"i]{display:none!important}
-button[data-testid="search-by-image-button"],div:has(>button[data-testid="search-by-image-button"]:only-child),[data-n19-later]{display:none!important}
-[data-testid="workbench-basic-hero"] a[href*="ai-free"]{display:none!important}
+:where(:root:not([data-n19-bare])) a[href*="inclusive-storytelling"i],:where(:root:not([data-n19-bare])) li:has(>a[href*="inclusive-storytelling"i]),:where(:root:not([data-n19-bare])) [data-testid="search-bar"] button[aria-label*="Search by image"i],[data-testid="search-bar"]:where(:root:not([data-n19-bare])) button[aria-label*="Search by image"i],:where(:root:not([data-n19-bare])) form[role="search"] button[aria-label*="Search by image"i]{display:none!important}
+:where(:root:not([data-n19-bare])) button[data-testid="search-by-image-button"],:where(:root:not([data-n19-bare])) div:has(>button[data-testid="search-by-image-button"]:only-child),:where(:root:not([data-n19-bare])) [data-n19-later],[data-n19-later]:where(:root:not([data-n19-bare])){display:none!important}
+:where(:root:not([data-n19-bare])) [data-testid="workbench-basic-hero"] a[href*="ai-free"],[data-testid="workbench-basic-hero"]:where(:root:not([data-n19-bare])) a[href*="ai-free"]{display:none!important}

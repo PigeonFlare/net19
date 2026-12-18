@@ -20,7 +20,8 @@ header.m-AolHeader :is(.m-mail__button,.m-profile__signin) svg{color:var(--n19-t
 header.m-AolHeader :is(.m-mail__button,.m-profile__signin):hover{color:var(--n19-link)!important}
 main :is(h2,h3){letter-spacing:0!important}
 main a:is([class*="LinkLine"],[class*="linkline"]){color:var(--n19-link)!important}
-header.m-AolHeader #header-form-search-button:has([data-n19-aol="search"]) svg{display:none!important}
+:where(:root:not([data-n19-bare])) header.m-AolHeader #header-form-search-button:has([data-n19-aol="search"]) svg{display:none!important}
 [data-n19-aol="search"]{font:400 15px var(--n19-font)!important;letter-spacing:1px!important;color:inherit!important}
-header.m-AolHeader .m-profile__signin :is(svg,img){display:none!important}
+:where(:root:not([data-n19-bare])) header.m-AolHeader .m-profile__signin :is(svg,img){display:none!important}
 main .dl__slide__title,main .dl__slide__title a{font-size:clamp(18px, 2vw, 26px)!important;line-height:1.2!important;font-weight:400!important}
+html[data-net19-mode="dark"]:has([data-net19-rc]){background-color:rgb(24, 24, 24)!important;color-scheme:dark!important}

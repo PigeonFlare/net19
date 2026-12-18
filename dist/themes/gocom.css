@@ -10,7 +10,7 @@ nav.navigation{box-shadow:0 1px 3px rgba(0,0,0,.12)!important}
 :where(:root:not([data-n19-safe])) nav.navigation .navLogo__icon{height:40px!important;width:116px!important}
 nav.navigation .navLogo__icon{background-size:contain!important;background-position:left center!important}
 nav.navigation .navMenu25__text{text-transform:uppercase!important;letter-spacing:.08em!important;font:700 13px/40px var(--n19-font)!important}
-nav.navigation .navigation__stream{display:none!important}
+:where(:root:not([data-n19-bare])) nav.navigation .navigation__stream{display:none!important}
 nav.navigation--has-subnav h2,nav.navigation--has-subnav h2 a,nav.navigation--has-subnav h2 span{font-family:var(--n19-font)!important;font-size:12px!important}
 .page-home main h2,.page-home main h3,.page-home main h1,main article h1,main article h2{font-family:var(--n19-font)!important;letter-spacing:0!important}
 .page-home main :is(h2,h3) a,.page-home main :is(h2,h3){color:var(--n19-text)!important}
@@ -21,7 +21,7 @@ nav.navigation~* main img,main figure.Image,main .MediaPlaceholder,main [class*=
 [data-testid="prism-byline"],[data-testid="prism-byline"] *{font-family:var(--n19-font)!important}
 [data-testid="prism-byline"] a{font-weight:700!important;color:var(--n19-text)!important;font-size:13px!important;text-transform:uppercase!important}
 [data-testid="prism-byline"]>div>div>div:last-child{color:#b2b0b1!important;font-size:13px!important}
-[class*="Byline__withGooglePreferredSource"] [class*="GooglePreferred"]:not([class*="Byline__withGooglePreferredSource"]),[data-testid*="google-preferred"i],[aria-label*="preferred source"i]{display:none!important}
+:where(:root:not([data-n19-bare])) [class*="Byline__withGooglePreferredSource"] [class*="GooglePreferred"]:not([class*="Byline__withGooglePreferredSource"]),[class*="Byline__withGooglePreferredSource"]:where(:root:not([data-n19-bare])) [class*="GooglePreferred"]:not([class*="Byline__withGooglePreferredSource"]),:where(:root:not([data-n19-bare])) [data-testid*="google-preferred"i],[data-testid*="google-preferred"i]:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) [aria-label*="preferred source"i],[aria-label*="preferred source"i]:where(:root:not([data-n19-bare])){display:none!important}
 [data-testid="prism-article-body"] p{font-family:var(--n19-font)!important;font-size:18px!important;line-height:27px!important;color:#333!important;letter-spacing:0!important}
 html[data-net19-mode="dark"] [data-testid="prism-article-body"] p{color:#ddd!important}
 [data-testid="prism-article-body"] p a{color:#275390!important;text-decoration:none!important}
@@ -32,6 +32,7 @@ html[data-net19-mode="dark"] [data-testid="prism-article-body"] p{color:#ddd!imp
 main :is(h1,h2,h3)[class]{letter-spacing:0!important}
 :where(:root:not([data-n19-safe])) nav.navigation .navLogo{align-self:center!important;height:auto!important}
 main [data-testid^="prism-"],main [data-testid^="prism-"]>:is(div,a,picture,img){border-radius:0!important}
-a[href*="tiktok.com"],a[href*="snapchat.com"],li:has(>a[href*="tiktok.com"]),li:has(>a[href*="snapchat.com"]){display:none!important}
-a.ext--hulu,a[aria-label="try hulu"i]{display:none!important}
-a[href*="disneyplus.com"],a[href*="hulu.com"]:not([href*="abcnews"]){display:none!important}
+:where(:root:not([data-n19-bare])) a[href*="tiktok.com"],:where(:root:not([data-n19-bare])) a[href*="snapchat.com"],:where(:root:not([data-n19-bare])) li:has(>a[href*="tiktok.com"]),:where(:root:not([data-n19-bare])) li:has(>a[href*="snapchat.com"]){display:none!important}
+:where(:root:not([data-n19-bare])) a.ext--hulu,:where(:root:not([data-n19-bare])) a[aria-label="try hulu"i]{display:none!important}
+:where(:root:not([data-n19-bare])) a[href*="disneyplus.com"],:where(:root:not([data-n19-bare])) a[href*="hulu.com"]:not([href*="abcnews"]){display:none!important}
+html[data-net19-mode="dark"] nav.navigation .navLogo__icon{filter:brightness(0) invert(1)!important}

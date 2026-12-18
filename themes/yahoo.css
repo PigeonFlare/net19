@@ -208,3 +208,4 @@ html[data-n19-yf] [data-testid="tabs-container"].rangeTabs button .title { color
 html[data-n19-yf] [data-testid="tabs-container"].rangeTabs button[aria-selected="true"] .title { color: var(--n19-yf-text) !important; font-weight: 700 !important; }
 
 aside :is(a[aria-label="Twitter"], a[aria-label="Facebook"], a[aria-label="Instagram"], a[aria-label="YouTube"], a[aria-label="TikTok"]) { display: none !important; }
+aside[aria-label*="Yahoo Scout" i], [class*="scout-widget-root"], aside:has(> * > button[aria-label*="Yahoo Scout" i]), button[data-ylk*="scout-widget-toggle"] { display: none !important; }

@@ -34,36 +34,36 @@ html:root, html.__fb-light-mode, html.__fb-dark-mode, html .__fb-light-mode, htm
 html[data-n19-bar]:root, html[data-n19-bar].__fb-light-mode, html[data-n19-bar].__fb-dark-mode, html[data-n19-bar] .__fb-light-mode, html[data-n19-bar] .__fb-dark-mode { --header-height: 42px !important; }
 body, button, input, textarea, [contenteditable] { font-family: Helvetica, Arial, sans-serif !important; }
 
-div[role="banner"] { --nav-bar-background: var(--n19-bar); --primary-icon: var(--n19-bar-glyph); --secondary-icon: var(--n19-bar-glyph); --primary-text: var(--n19-bar-glyph);
+div[role="banner"]:not([data-n19-fb="hero"]) { --nav-bar-background: var(--n19-bar); --primary-icon: var(--n19-bar-glyph); --secondary-icon: var(--n19-bar-glyph); --primary-text: var(--n19-bar-glyph);
   --secondary-text: var(--n19-bar-glyph); --secondary-button-background: transparent; --secondary-button-text: var(--n19-bar-glyph); --hover-overlay: rgba(0,0,0,.12);
   --fb-logo: var(--n19-bar-glyph); --blue-link: #fff; --accent: var(--n19-bar-glyph); --placeholder-text: var(--n19-muted); --placeholder-icon: var(--n19-icon); --comment-background: var(--n19-bar-field); }
-div[role="banner"] :is([role="dialog"], [role="menu"], [role="listbox"], [role="grid"]) { --primary-icon: var(--n19-text); --secondary-icon: var(--n19-icon); --primary-text: var(--n19-text);
+div[role="banner"]:not([data-n19-fb="hero"]) :is([role="dialog"], [role="menu"], [role="listbox"], [role="grid"]) { --primary-icon: var(--n19-text); --secondary-icon: var(--n19-icon); --primary-text: var(--n19-text);
   --secondary-text: var(--n19-text-2); --secondary-button-background: var(--n19-button); --secondary-button-text: var(--n19-text); --blue-link: var(--n19-link); --accent: var(--n19-accent);
   --hover-overlay: rgba(0,0,0,.04); --comment-background: var(--n19-comment); --nav-bar-background: var(--n19-card); }
-div[role="banner"] > div > div:first-child:not(:has(input, a, [role="button"])) { background: var(--n19-bar) !important; border-bottom: 1px solid var(--n19-bar-border) !important; box-sizing: border-box !important; }
-div[role="banner"] .xnzfen { display: none !important; }
-div[role="banner"] a[aria-label="Facebook"] svg[viewBox="0 0 36 36"] { width: 26px !important; height: 26px !important; color: var(--n19-bar-glyph) !important; }
-div[role="banner"] a[aria-label="Facebook"] svg[viewBox="0 0 36 36"] path:first-child { fill: var(--n19-bar-glyph) !important; }
-div[role="banner"] a[aria-label="Facebook"] svg[viewBox="0 0 36 36"] path:last-child:not(:first-child) { fill: var(--n19-bar) !important; }
-div[role="banner"] [aria-label="Facebook"] svg:not([viewBox="0 0 36 36"]) :is(path, g) { fill: var(--n19-bar-glyph) !important; }
-div[role="banner"] label:has(> input[type="search"]), div[role="banner"] label:has(input[role="combobox"]) { background: var(--n19-bar-field) !important; border-radius: 2px !important;
+div[role="banner"]:not([data-n19-fb="hero"]) > div > div:first-child:not(:has(input, a, [role="button"])) { background: var(--n19-bar) !important; border-bottom: 1px solid var(--n19-bar-border) !important; box-sizing: border-box !important; }
+div[role="banner"]:not([data-n19-fb="hero"]) .xnzfen { display: none !important; }
+div[role="banner"]:not([data-n19-fb="hero"]) a[aria-label="Facebook"] svg[viewBox="0 0 36 36"] { width: 26px !important; height: 26px !important; color: var(--n19-bar-glyph) !important; }
+div[role="banner"]:not([data-n19-fb="hero"]) a[aria-label="Facebook"] svg[viewBox="0 0 36 36"] path:first-child { fill: var(--n19-bar-glyph) !important; }
+div[role="banner"]:not([data-n19-fb="hero"]) a[aria-label="Facebook"] svg[viewBox="0 0 36 36"] path:last-child:not(:first-child) { fill: var(--n19-bar) !important; }
+div[role="banner"]:not([data-n19-fb="hero"]) [aria-label="Facebook"] svg:not([viewBox="0 0 36 36"]) :is(path, g) { fill: var(--n19-bar-glyph) !important; }
+div[role="banner"]:not([data-n19-fb="hero"]) label:has(> input[type="search"]), div[role="banner"]:not([data-n19-fb="hero"]) label:has(input[role="combobox"]) { background: var(--n19-bar-field) !important; border-radius: 2px !important;
   min-height: 0 !important; height: 26px !important; border: 1px solid var(--n19-bar-border) !important; box-sizing: border-box !important; padding: 0 0 0 6px !important; overflow: hidden !important; }
-div[role="banner"] label:has(input[type="search"]) > :is(span, div):has(svg) { order: 2 !important; align-self: stretch !important; display: flex !important; align-items: center !important;
+div[role="banner"]:not([data-n19-fb="hero"]) label:has(input[type="search"]) > :is(span, div):has(svg) { order: 2 !important; align-self: stretch !important; display: flex !important; align-items: center !important;
   background: var(--n19-bar-search) !important; padding: 0 8px !important; margin: 0 !important; border-left: 1px solid var(--n19-divider) !important; }
-div[role="banner"] label:has(input[type="search"]) svg { color: var(--n19-icon) !important; fill: var(--n19-icon) !important; }
-div[role="banner"] input:is([type="search"], [role="combobox"]) { font-size: 14px !important; color: var(--n19-bar-field-text) !important; background: transparent !important; padding: 0 !important; height: 24px !important; }
-div[role="banner"] form input:not([type="hidden"]) { background: var(--n19-bar-field) !important; color: var(--n19-bar-field-text) !important; border: 1px solid var(--n19-bar-border) !important;
+div[role="banner"]:not([data-n19-fb="hero"]) label:has(input[type="search"]) svg { color: var(--n19-icon) !important; fill: var(--n19-icon) !important; }
+div[role="banner"]:not([data-n19-fb="hero"]) input:is([type="search"], [role="combobox"]) { font-size: 14px !important; color: var(--n19-bar-field-text) !important; background: transparent !important; padding: 0 !important; height: 24px !important; }
+div[role="banner"]:not([data-n19-fb="hero"]) form input:not([type="hidden"]) { background: var(--n19-bar-field) !important; color: var(--n19-bar-field-text) !important; border: 1px solid var(--n19-bar-border) !important;
   border-radius: 0 !important; height: 24px !important; font-size: 12px !important; padding: 0 6px !important; box-sizing: border-box !important; }
-div[role="banner"] form div:has(> input:not([type="hidden"])) { height: auto !important; border: none !important; background: transparent !important; }
-div[role="banner"] form [role="button"][aria-label="Log In"] { background: var(--n19-bar) !important; border: 1px solid #fff !important; border-radius: 2px !important; height: 24px !important;
+div[role="banner"]:not([data-n19-fb="hero"]) form div:has(> input:not([type="hidden"])) { height: auto !important; border: none !important; background: transparent !important; }
+div[role="banner"]:not([data-n19-fb="hero"]) form [role="button"][aria-label="Log In"] { background: var(--n19-bar) !important; border: 1px solid #fff !important; border-radius: 2px !important; height: 24px !important;
   min-height: 0 !important; box-shadow: none !important; box-sizing: border-box !important; padding: 0 8px !important; display: flex !important; align-items: center !important; }
-div[role="banner"] form [role="button"][aria-label="Log In"] * { background: transparent !important; height: auto !important; min-height: 0 !important; padding: 0 !important; border: none !important; }
-div[role="banner"] form [aria-label="Log In"] span { color: #fff !important; font-size: 12px !important; font-weight: bold !important; }
-div[role="banner"] form a[href*="recover"] span, div[role="banner"] form a[href*="recover"] { color: #dfe3ee !important; font-size: 12px !important; font-weight: 400 !important; }
-div[role="banner"] [role="navigation"] :is([role="button"], a) { background: transparent !important; box-shadow: none !important; }
-div[role="banner"] [role="navigation"] :is([role="button"], a) svg:not(:has(image)) { color: var(--n19-bar-glyph) !important; fill: var(--n19-bar-glyph) !important; }
-div[role="banner"] [role="navigation"] :is([aria-label="Your profile"], [aria-label="Account"], [aria-label="Account controls and settings"]) svg:has(image) { zoom: .7; }
-div[role="banner"] :is([aria-label="Menu"], [aria-label="Meta AI"], [aria-label="Ask Meta AI"], a[href*="meta.ai"]), [data-n19-fb="tabs"], [data-n19-fb="tab"] { display: none !important; }
+div[role="banner"]:not([data-n19-fb="hero"]) form [role="button"][aria-label="Log In"] * { background: transparent !important; height: auto !important; min-height: 0 !important; padding: 0 !important; border: none !important; }
+div[role="banner"]:not([data-n19-fb="hero"]) form [aria-label="Log In"] span { color: #fff !important; font-size: 12px !important; font-weight: bold !important; }
+div[role="banner"]:not([data-n19-fb="hero"]) form a[href*="recover"] span, div[role="banner"]:not([data-n19-fb="hero"]) form a[href*="recover"] { color: #dfe3ee !important; font-size: 12px !important; font-weight: 400 !important; }
+div[role="banner"]:not([data-n19-fb="hero"]) [role="navigation"] :is([role="button"], a) { background: transparent !important; box-shadow: none !important; }
+div[role="banner"]:not([data-n19-fb="hero"]) [role="navigation"] :is([role="button"], a) svg:not(:has(image)) { color: var(--n19-bar-glyph) !important; fill: var(--n19-bar-glyph) !important; }
+div[role="banner"]:not([data-n19-fb="hero"]) [role="navigation"] :is([aria-label="Your profile"], [aria-label="Account"], [aria-label="Account controls and settings"]) svg:has(image) { zoom: .7; }
+div[role="banner"]:not([data-n19-fb="hero"]) :is([aria-label="Menu"], [aria-label="Meta AI"], [aria-label="Ask Meta AI"], a[href*="meta.ai"]), [data-n19-fb="tabs"], [data-n19-fb="tab"] { display: none !important; }
 
 [data-n19-fb="navrow"] { border-radius: 2px !important; min-height: 28px !important; display: flex !important; align-items: center !important; }
 [data-n19-fb="navrow"] > div { min-height: 0 !important; width: 100% !important; }
@@ -113,13 +113,14 @@ div[role="banner"] :is([aria-label="Menu"], [aria-label="Meta AI"], [aria-label=
 [data-n19-fb="top"] div { min-height: 0 !important; }
 [data-n19-fb="top"] :is(div, form):has([data-n19-fb^="f-"]) { position: static !important; }
 [data-n19-fb="row"] { justify-content: center !important; align-items: flex-start !important; gap: 0 !important; background: transparent !important; height: auto !important; padding-bottom: 60px !important; }
-[data-n19-fb="rule"], [data-n19-fb="hero"] img, [data-n19-fb="title"], [data-n19-fb="card"] svg[aria-label="Meta logo"], [data-n19-fb="card"] div:has(> svg[aria-label="Meta logo"]) { display: none !important; }
+[data-n19-fb="rule"], [data-n19-fb="hero"] img, [data-n19-fb="title"]:not(:has(svg)), [data-n19-fb="title"] :is(h1, h2, h3), [data-n19-fb="card"] svg[aria-label="Meta logo"], [data-n19-fb="card"] div:has(> svg[aria-label="Meta logo"]) { display: none !important; }
+[data-n19-fb="title"], [data-n19-fb="title"] div { position: static !important; height: 0 !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; }
 [data-n19-fb="hero"], [data-n19-fb="login"] { flex: none !important; background: transparent !important; height: auto !important; }
 [data-n19-fb="hero"] { width: 580px !important; padding-top: 72px !important; }
 [data-n19-fb="hero"] div { position: static !important; align-self: stretch !important; height: auto !important; justify-content: flex-start !important; border-radius: 0 !important; background: transparent !important; padding: 0 !important; margin: 0 !important; width: 100% !important; }
-[data-n19-fb="hero"] svg { position: absolute !important; top: 21px !important; left: calc(50% - 490px) !important; width: 40px !important; height: 40px !important; margin: 0 !important; color: var(--n19-land-logo) !important; fill: var(--n19-land-logo) !important; }
-[data-n19-fb="hero"] svg path { fill: var(--n19-land-logo) !important; }
-[data-n19-fb="hero"] span { font: bold 20px/28px Helvetica, Arial, sans-serif !important; --x-lineHeight: 28px; --x---base-line-clamp-line-height: 28px; letter-spacing: normal !important;
+:is([data-n19-fb="hero"], [data-n19-fb="title"]) svg { background-color: var(--n19-land-bar) !important; position: absolute !important; top: 21px !important; left: calc(50% - 490px) !important; width: 40px !important; height: 40px !important; margin: 0 !important; color: var(--n19-land-logo) !important; fill: var(--n19-land-logo) !important; z-index: 1 !important; }
+:is([data-n19-fb="hero"], [data-n19-fb="title"]) svg path { fill: var(--n19-land-logo) !important; }
+[data-n19-fb="hero"] :is(span, [data-n19-fb="slogan"]) { font: bold 20px/28px Helvetica, Arial, sans-serif !important; --x-lineHeight: 28px; --x---base-line-clamp-line-height: 28px; letter-spacing: normal !important;
   color: var(--n19-heading) !important; max-width: 400px !important; width: 400px !important; margin: 0 !important; padding: 0 !important; display: block !important; }
 [data-n19-fb="hero"] [data-n19-fb="features"] { display: block !important; margin: 36px 0 0 !important; width: 450px !important; font: 15px/20px Helvetica, Arial, sans-serif; color: var(--n19-land-soft); }
 [data-n19-fb="hero"] [data-n19-fb="feature"] { display: block !important; margin: 0 0 20px !important; }

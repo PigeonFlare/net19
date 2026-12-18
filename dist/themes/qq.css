@@ -4,16 +4,16 @@ html[data-net19-mode="dark"]{--n19-bar:#1b1d21;--n19-text:#e6e6e6;--n19-nav:#146
 .top-header{background:transparent!important;color:var(--n19-text)!important}
 :where(:root:not([data-n19-safe])) .top-header a.logo-link,.top-header:where(:root:not([data-n19-safe])) a.logo-link{width:118px!important;height:32px!important}
 .top-header a.logo-link{background:var(--n19-logo) 0 50% / contain no-repeat!important}
-.top-header a.logo-link>*{visibility:hidden!important}
+:where(:root:not([data-n19-bare])) .top-header a.logo-link>*,.top-header:where(:root:not([data-n19-bare])) a.logo-link>*{visibility:hidden!important}
 .top-header input{background:var(--n19-field)!important;border:1px solid var(--n19-field-line)!important;border-radius:15px!important;color:var(--n19-text)!important}
 .top-header input~button:has(svg[id*="search"]){background:var(--n19-go)!important;color:var(--n19-go-text)!important;border-radius:0 15px 15px 0!important}
 :where(:root:not([data-n19-safe])) .top-header input~button:has(svg[id*="search"]),.top-header:where(:root:not([data-n19-safe])) input~button:has(svg[id*="search"]){padding:0 14px!important;width:auto!important}
 .top-header input~button:has(svg[id*="search"]){font-size:14px!important}
-.top-header input~button:has(svg[id*="search"]) svg{display:none!important}
+:where(:root:not([data-n19-bare])) .top-header input~button:has(svg[id*="search"]) svg,.top-header:where(:root:not([data-n19-bare])) input~button:has(svg[id*="search"]) svg{display:none!important}
 .top-header :is(a.jump-link,a.user-icon){color:var(--n19-text)!important}
 .top-header .icon-link{filter:none!important}
 .top-header a.user-icon .login-button{background:var(--n19-soft)!important;color:var(--n19-soft-text)!important;border:1px solid var(--n19-field-line)!important}
-.top-header :is(.news-sis-entry,.home-download-btn){display:none!important}
+:where(:root:not([data-n19-bare])) .top-header :is(.news-sis-entry,.home-download-btn),.top-header:where(:root:not([data-n19-bare])) :is(.news-sis-entry,.home-download-btn){display:none!important}
 .channel-header-wrap,.channel-header{background:var(--n19-bar)!important}
 .channel-header ul.nav-list{background:var(--n19-nav)!important;border-radius:3px!important}
 :where(:root:not([data-n19-safe])) .channel-header ul.nav-list,.channel-header:where(:root:not([data-n19-safe])) ul.nav-list{height:50px!important;align-items:center!important;padding:0 20px!important;margin-top:8px!important}

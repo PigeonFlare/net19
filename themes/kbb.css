@@ -14,6 +14,10 @@ kbb-global-nav nav a, kbb-global-nav nav label, kbb-global-nav nav button { font
 kbb-global-nav nav nav > div > div > a { font-weight: 700 !important; padding-top: 0 !important; padding-bottom: 0 !important; line-height: 49px !important; }
 kbb-global-nav nav nav > div > ul { top: 49px !important; background: var(--n19-menu) !important; }
 kbb-global-nav nav nav > div:hover { background: var(--n19-bar-hover) !important; }
+kbb-global-nav nav a[data-tag-id^="PrimaryNavList"] { font-weight: 700 !important; padding-top: 0 !important; padding-bottom: 0 !important; line-height: 49px !important; }
+kbb-global-nav nav a[data-tag-id^="PrimaryNavList"] + ul { top: 49px !important; background: var(--n19-menu) !important; }
+kbb-global-nav nav div:not(:first-child) > div > a[data-tag-id^="PrimaryNavList"] + ul { left: auto !important; right: 0 !important; }
+kbb-global-nav nav div:has(> div > a[data-tag-id^="PrimaryNavList"]):hover { background: var(--n19-bar-hover) !important; }
 
 #content, #content :is(h1, h2, h3, h4, h5, p, span, a, div, button, li, label, input) { font-family: var(--n19-font) !important; }
 #content :is(h2, h3) { font-weight: 700 !important; letter-spacing: -.5px !important; }

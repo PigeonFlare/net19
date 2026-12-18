@@ -2,16 +2,24 @@ import * as csstree from 'css-tree';
 import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 
 export const SAFE_ATTRIBUTE = 'data-n19-safe';
+export const BARE_ATTRIBUTE = 'data-n19-bare';
 
 const GEOMETRY = /^(?:display|position|top|right|bottom|left|inset(?:-.+)?|float|clear|(?:min-|max-)?(?:width|height|inline-size|block-size)|margin(?:-.+)?|padding(?:-.+)?|flex(?:-.+)?|grid(?:-.+)?|order|gap|row-gap|column-gap|columns|column-(?:count|width|span|fill)|justify-.+|align-.+|place-.+|overflow(?:-.+)?|transform(?:-.+)?|translate|rotate|scale|z-index|contain(?:-.+)?|aspect-ratio|zoom|box-sizing|white-space|-webkit-line-clamp|line-clamp|-webkit-box-orient|table-layout|resize|writing-mode|all)$/;
 
-const ungated = csstree.parse(`:where(:root:not([${SAFE_ATTRIBUTE}]))`, { context: 'selector' }).children.first;
+const unless = attribute => csstree.parse(`:where(:root:not([${attribute}]))`, { context: 'selector' }).children.first;
+const GATES = { layout: unless(SAFE_ATTRIBUTE), hiding: unless(BARE_ATTRIBUTE) };
 
 export const isLayout = (property, value) => {
   const name = property.toLowerCase();
   if (name.startsWith('--') || !GEOMETRY.test(name)) return false;
   return !(name === 'display' && /^none\s*$/i.test(value));
 };
+
+export const isHiding = (property, value) => {
+  const name = property.toLowerCase();
+  return (name === 'display' && /^none\s*$/i.test(value)) || (name === 'visibility' && /^(?:hidden|collapse)\s*$/i.test(value));
+};
+const kindOf = (property, value) => isLayout(property, value) ? 'layout' : isHiding(property, value) ? 'hiding' : 'plain';
 
 function nestedIn(selector, parent) {
   if (!parent) return selector;
@@ -27,7 +35,7 @@ function nestedIn(selector, parent) {
   return csstree.generate(list).replace(/&/g, parentText);
 }
 
-function gate(selector) {
+function gate(selector, ungated) {
   const list = csstree.parse(selector, { context: 'selectorList' });
   const variants = [];
   list.children.forEach(complex => {
@@ -58,12 +66,12 @@ function compileBlock(block, parent, out) {
   const flush = () => {
     if (!run.length) return;
     const text = list => list.map(d => `${d.property}:${d.value}${d.important ? '!important' : ''}`).join(';');
-    let gated = null;
+    const gated = {};
     for (let i = 0; i < run.length;) {
-      const layout = isLayout(run[i].property, run[i].value);
+      const kind = kindOf(run[i].property, run[i].value);
       let end = i;
-      while (end < run.length && isLayout(run[end].property, run[end].value) === layout) end++;
-      out.push(`${layout ? (gated ??= gate(parent)) : parent}{${text(run.slice(i, end))}}`);
+      while (end < run.length && kindOf(run[end].property, run[end].value) === kind) end++;
+      out.push(`${kind === 'plain' ? parent : (gated[kind] ??= gate(parent, GATES[kind]))}{${text(run.slice(i, end))}}`);
       i = end;
     }
     run = [];

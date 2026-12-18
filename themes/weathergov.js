@@ -1,4 +1,4 @@
-globalThis.net19Theme = { intended: '[data-n19-later]' };
+globalThis.net19Theme = { intended: '[data-n19-later]', keep: 'div:has(> .header-content .header-nws), div:has(> a.header-nws), .header-nws' };
 (() => {
   const fix = () => {
     for (const h of document.querySelectorAll('h1, h2, h3, h4, .panel-title')) {

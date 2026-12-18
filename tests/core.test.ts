@@ -67,11 +67,13 @@ test('theme stylesheets follow the styling-rule contract', () => {
   }
 });
 
-test('theme geometry is gated so a theme can step back to its colors, fonts and hidden features', () => {
+test('theme geometry and hidden features are gated so a theme can step back to its colors and fonts, then to the whole page', () => {
   const css = compileTheme('html { --n19-a: 1px; } .card { color: red; display: none; background: url(x.png); width: 2px; background-color: blue } html[data-x] .bar { margin: 0 } [data-y] { display: flex }');
   assert.equal(css, [
     'html{--n19-a:1px}',
-    '.card{color:red;display:none;background:url(x.png)}',
+    '.card{color:red}',
+    ':where(:root:not([data-n19-bare])) .card,.card:where(:root:not([data-n19-bare])){display:none}',
+    '.card{background:url(x.png)}',
     ':where(:root:not([data-n19-safe])) .card,.card:where(:root:not([data-n19-safe])){width:2px}',
     '.card{background-color:blue}',
     'html[data-x]:where(:root:not([data-n19-safe])) .bar{margin:0}',
@@ -83,6 +85,13 @@ test('theme geometry is gated so a theme can step back to its colors, fonts and 
     ':where(:root:not([data-n19-safe])) :is(html[data-g]) a,:is(html[data-g]):where(:root:not([data-n19-safe])) a{order:1}',
     '@media (min-width:9px){:where(:root:not([data-n19-safe])) :is(html[data-g]) b,:is(html[data-g]):where(:root:not([data-n19-safe])) b{top:0}}',
     ':where(:root:not([data-n19-safe])) ::selection,:where(:root:not([data-n19-safe]))::selection{width:0}',
+    '',
+  ].join('\n'));
+  assert.equal(compileTheme('html[data-g] .new { visibility: hidden; opacity: 0 } .old { visibility: visible; display: block }'), [
+    'html[data-g]:where(:root:not([data-n19-bare])) .new{visibility:hidden}',
+    'html[data-g] .new{opacity:0}',
+    '.old{visibility:visible}',
+    ':where(:root:not([data-n19-safe])) .old,.old:where(:root:not([data-n19-safe])){display:block}',
     '',
   ].join('\n'));
 });

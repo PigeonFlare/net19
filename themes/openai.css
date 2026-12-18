@@ -21,7 +21,7 @@ html[data-net19-home] header [class*="bg-background"]:not(#header-mobile-drawer-
 [data-net19-cover] :is(.text-primary-100, .text-h2, .text-h5, p, span, a) { color: var(--n19-cover-text) !important; }
 [data-net19-cover] .rounded-md { border-radius: 4px !important; background: var(--n19-card) !important; padding: 8px !important; box-shadow: var(--n19-card-shadow) !important; overflow: hidden !important; }
 [data-net19-cover] .rounded-md img, [data-net19-cover] .rounded-md video { border-radius: 0 !important; }
-[data-net19-cover] .absolute.inset-s-0.top-0 { display: none !important; }
+[data-net19-cover] div.absolute.inset-s-0.top-0:not(:has(video, img, picture)) { display: none !important; }
 [data-net19-cover] .text-h2 { font-size: 30px !important; line-height: 1.25 !important; font-weight: 400 !important; letter-spacing: 0 !important; }
 [data-net19-cover] .text-h5 { font-size: 15px !important; line-height: 1.35 !important; font-weight: 700 !important; letter-spacing: .01em !important; }
 

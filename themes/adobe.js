@@ -19,8 +19,16 @@ globalThis.net19Theme = { intended: '[data-n19-later]', later: /^(?:create with 
       if (FOOTER_LATER.test(link.textContent.replace(/\s+/g, ' ').trim())) hide(link.closest('li') || link);
     }
   };
+  const watched = new WeakSet();
+  const skipLater = () => {
+    for (const view of document.querySelectorAll('.router-marquee .rm-viewport')) {
+      if (!watched.has(view)) { watched.add(view); new MutationObserver(later).observe(view, { attributes: true, attributeFilter: ['class'], subtree: true }); }
+      if (view.querySelector('.rm-slide.is-active a[href*="firefly" i]')) view.querySelector('.rm-arrow-next')?.click();
+    }
+  };
   const mark = () => {
     restore();
+    skipLater();
     if (!root.hasAttribute('data-net19-recolor')) return;
     for (const el of document.querySelectorAll(SEL)) if (!el.hasAttribute('data-net19-keep')) { el.removeAttribute('data-net19-scrim'); el.setAttribute('data-net19-keep', ''); }
   };

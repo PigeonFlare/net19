@@ -15,5 +15,15 @@ globalThis.net19Theme = {
       if (link.textContent.trim() === 'Voices') for (const node of link.childNodes) if (node.nodeType === 3 && node.textContent.trim() === 'Voices') node.textContent = node.textContent.replace('Voices', 'Opinion');
     }
   };
-  net19.watch(() => fix(document));
+  const modal = () => {
+    for (const host of document.querySelectorAll('modality-custom-element')) {
+      const sr = host.shadowRoot;
+      if (!sr || sr.querySelector('style[data-n19-logo]')) continue;
+      const style = document.createElement('style');
+      style.setAttribute('data-n19-logo', '');
+      style.textContent = ':host-context(html[data-net19-mode="dark"]) img.logo, :host-context(html[data-net19-mode="dark"]) img[src*="logo"] { filter: brightness(0) invert(1) !important; }';
+      sr.append(style);
+    }
+  };
+  net19.watch(() => { fix(document); modal(); });
 })();

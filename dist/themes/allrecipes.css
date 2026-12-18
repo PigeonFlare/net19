@@ -21,14 +21,14 @@ h2,h3,[class*="text-headline"],[class*="text-title"]{font-weight:400!important;l
 .mntl-header .mntl-utility-nav__signin>a{text-decoration:none!important}
 .mntl-header .mntl-utility-nav__signin>a *{color:#fff!important;fill:#fff!important}
 .mntl-utility-nav__magazine a,.header .mntl-header-nav__subscribe-link{color:var(--n19-orange)!important;letter-spacing:0!important}
-.mm-myrecipes-app-promo-banner,.mntl-message-banner:has(a[href*="myrecipes"i]){display:none!important}
+:where(:root:not([data-n19-bare])) .mm-myrecipes-app-promo-banner,.mm-myrecipes-app-promo-banner:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) .mntl-message-banner:has(a[href*="myrecipes"i]),.mntl-message-banner:has(a[href*="myrecipes"i]):where(:root:not([data-n19-bare])){display:none!important}
 body{color:var(--n19-text)!important}
 .card__title-text,.card__title{font-weight:400!important;letter-spacing:0!important;color:var(--n19-title)!important}
 .card,.card__content,.mntl-card,.card__media,.card__img{border-radius:0!important}
 .mntl-breadcrumbs__link,.mntl-breadcrumbs__item{color:var(--n19-text)!important}
-.mntl-utility-nav__sweepstakes,.mntl-utility-nav__signin--myr-app,a[href*="myrecipes.com"],.mm-myrecipes-toast,.mm-myrecipes-toast-promo,#site-wide-notification_1-0,.site-wide-notification{display:none!important}
-:is(.mntl-header-nav__list-item,.mntl-fullscreen-nav__list-item,.mntl-footer-nav__list-item):has(>a[href*="/food-news-trends"]){display:none!important}
-.social-nav__item--tiktok,.social-nav__item--flipboard{display:none!important}
-.mntl-footer-links__item:has(>a[href*="#toc-editorial-guidelines"],>a[href*="#toc-product-reviews"]){display:none!important}
-.homepage-overview__our-people-section,.recipe-ugc-qanda-wrapper,.mm-recipes-ugc-qanda,.mm-recipes-ugc-threaded-carousel{display:none!important}
-.mm-recipes-ugc-shared-response-button{display:none!important}
+:where(:root:not([data-n19-bare])) .mntl-utility-nav__sweepstakes,.mntl-utility-nav__sweepstakes:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) .mntl-utility-nav__signin--myr-app,.mntl-utility-nav__signin--myr-app:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) a[href*="myrecipes.com"],:where(:root:not([data-n19-bare])) .mm-myrecipes-toast,.mm-myrecipes-toast:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) .mm-myrecipes-toast-promo,.mm-myrecipes-toast-promo:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) #site-wide-notification_1-0,#site-wide-notification_1-0:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) .site-wide-notification,.site-wide-notification:where(:root:not([data-n19-bare])){display:none!important}
+:where(:root:not([data-n19-bare])) :is(.mntl-header-nav__list-item,.mntl-fullscreen-nav__list-item,.mntl-footer-nav__list-item):has(>a[href*="/food-news-trends"]),:is(.mntl-header-nav__list-item,.mntl-fullscreen-nav__list-item,.mntl-footer-nav__list-item):has(>a[href*="/food-news-trends"]):where(:root:not([data-n19-bare])){display:none!important}
+:where(:root:not([data-n19-bare])) .social-nav__item--tiktok,.social-nav__item--tiktok:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) .social-nav__item--flipboard,.social-nav__item--flipboard:where(:root:not([data-n19-bare])){display:none!important}
+:where(:root:not([data-n19-bare])) .mntl-footer-links__item:has(>a[href*="#toc-editorial-guidelines"],>a[href*="#toc-product-reviews"]),.mntl-footer-links__item:has(>a[href*="#toc-editorial-guidelines"],>a[href*="#toc-product-reviews"]):where(:root:not([data-n19-bare])){display:none!important}
+:where(:root:not([data-n19-bare])) .homepage-overview__our-people-section,.homepage-overview__our-people-section:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) .recipe-ugc-qanda-wrapper,.recipe-ugc-qanda-wrapper:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) .mm-recipes-ugc-qanda,.mm-recipes-ugc-qanda:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) .mm-recipes-ugc-threaded-carousel,.mm-recipes-ugc-threaded-carousel:where(:root:not([data-n19-bare])){display:none!important}
+:where(:root:not([data-n19-bare])) .mm-recipes-ugc-shared-response-button,.mm-recipes-ugc-shared-response-button:where(:root:not([data-n19-bare])){display:none!important}

@@ -65,7 +65,18 @@ globalThis.net19Theme = {
       }
     }
     const hero = row.querySelector('[data-n19-fb="hero"]');
-    const headline = hero && [...hero.querySelectorAll('span')].find(s => s.textContent.trim().length > 20);
+    const code = hero?.querySelector('[role="img"][aria-label*="QR" i], canvas');
+    let phone = code;
+    while (phone?.parentElement && phone.parentElement !== hero && !phone.parentElement.querySelector('img')) phone = phone.parentElement;
+    if (phone && phone !== hero) mark(phone, 'later');
+    const slogan = hero && [...hero.querySelectorAll('span')].find(s => !s.closest('[data-n19-fb="later"], [data-n19-fb="features"]') && s.textContent.trim().length > 20);
+    if (settled && hero && !slogan && globalThis.net19Lang?.() === 'en' && !hero.querySelector('[data-n19-fb="slogan"]')) {
+      const line = document.createElement('div');
+      line.setAttribute('data-n19-fb', 'slogan');
+      line.textContent = 'Connect with friends and the world around you on Facebook.';
+      hero.prepend(line);
+    }
+    const headline = slogan || hero?.querySelector('[data-n19-fb="slogan"]');
     if (settled && headline && globalThis.net19Lang?.() === 'en' && !hero.querySelector('[data-n19-fb="features"]')) {
       const list = document.createElement('div');
       list.setAttribute('data-n19-fb', 'features');
@@ -79,10 +90,12 @@ globalThis.net19Theme = {
       }
       hero.append(list);
     }
-    const main = [...document.querySelectorAll('[role="main"]')].find(m => !m.contains(form) && !row.contains(m));
-    let foot = main;
+    const outside = el => !el.contains(form) && !row.contains(el);
+    const links = [...document.querySelectorAll('[role="contentinfo"], footer, [role="main"]')].filter(outside);
+    let foot = links.find(el => el.querySelector('a[href*="/reg/"], a[href*="/privacy/"], a[href*="/login/"]')) || links[0];
     while (foot?.parentElement && !foot.parentElement.contains(row)) foot = foot.parentElement;
     if (foot?.parentElement) { mark(foot, 'foot'); mark([...foot.parentElement.children].find(c => c.contains(row)), 'top'); if (settled) footer(foot); }
+    if (settled) net19.misfit(!(list && create && row.closest('[data-n19-fb="top"]')));
     if (settled) words(row);
   };
 
@@ -93,7 +106,7 @@ globalThis.net19Theme = {
   const surface = el => { const s = getComputedStyle(el); return s.boxShadow !== 'none' || (s.backgroundColor !== 'rgba(0, 0, 0, 0)' && parseFloat(s.borderTopLeftRadius) > 0); };
   const seen = new WeakSet();
   const app = () => {
-    const banner = document.querySelector('div[role="banner"]');
+    const banner = document.querySelector('div[role="banner"]:not([data-n19-fb="hero"])');
     if (!!banner !== document.documentElement.hasAttribute('data-n19-bar')) document.documentElement.toggleAttribute('data-n19-bar', !!banner);
     if (banner) {
       for (const layer of banner.children) {

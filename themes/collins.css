@@ -10,6 +10,10 @@ body > header .major-links-container:not(.sub) a { display: inline-block !import
 body > header .major-links-container:not(.sub) a::first-letter { text-transform: uppercase !important; }
 body > header .major-links-container > div::before { border-right-color: var(--n19-rule) !important; }
 body > header img.home_logo { filter: invert(1) !important; }
+#global_header a[href="/"] img { filter: brightness(0) invert(1) !important; }
+#global_header > div > div:first-child :is(span, a, button, svg) { color: var(--n19-header-text) !important; }
+#global_header > div > div:first-child button { background-color: transparent !important; }
+#global_header > div > div:first-child button[id^="headlessui-menu-button"] :is(span, div):empty { background-color: var(--n19-header-text) !important; }
 .header-complete-top .major-links-container.sub .major-links, body[class*="context-language"] .header-complete-top .major-links-container.sub .major-links { background-color: transparent !important; border-radius: 0 !important; }
 .header-complete-top .major-links-container.sub .major-links:first-child { background-color: #3d3d3d !important; }
 body > header .search-desktop .search-input-container, body > header .search-desktop, body > header .search-input, body > header .search-select { border-radius: 0 !important; }

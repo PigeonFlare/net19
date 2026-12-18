@@ -82,13 +82,13 @@ await Promise.race([browser?.context?.close(), new Promise(done => setTimeout(do
 
 results.sort((a, b) => a.id.localeCompare(b.id));
 writeFileSync(`${OUT}/fit.json`, JSON.stringify(results, null, 1));
-const broken = results.filter(r => r.verdict === 'unfit' || r.verdict === 'unthemed');
+const broken = results.filter(r => r.verdict === 'unfit' || r.verdict === 'overhidden' || r.verdict === 'unthemed');
 const unreachable = results.filter(r => r.verdict === 'blocked' || r.verdict === 'error');
 const line = r => `- **${r.id}** ${r.url} (${r.verdict}${r.fit ? `: ${r.fit}` : ''}${r.finalUrl && r.finalUrl !== r.url ? `, landed on ${r.finalUrl}` : ''})`;
 writeFileSync(`${OUT}/report.md`, [
   `Checked ${results.length} themed sites in ${SCHEME} mode.`,
   '',
-  broken.length ? `### Stopped fitting (${broken.length})\n\nnet19 falls back to the safe 2019 layer on these until the theme is updated.\n\n${broken.map(line).join('\n')}` : '### Every reachable theme still fits',
+  broken.length ? `### Stopped fitting (${broken.length})\n\nnet19 falls back to the safe or bare 2019 layer on these until the theme is updated.\n\n${broken.map(line).join('\n')}` : '### Every reachable theme still fits',
   '',
   unreachable.length ? `<details><summary>Could not be checked from GitHub's servers (${unreachable.length})</summary>\n\n${unreachable.map(line).join('\n')}\n</details>` : '',
 ].join('\n'));

@@ -3,14 +3,14 @@ html[data-net19-mode="dark"]{--n19-play-page:#202124;--n19-play-card:#2d2e30;--n
 :is(html[data-n19-g="play"])[data-net19-mode] body{background-color:var(--n19-play-page)!important}
 :is(html[data-n19-g="play"]) header[role="banner"]{background:var(--n19-play-card)!important;box-shadow:var(--n19-play-bar-shadow)!important;border-bottom:0!important}
 :is(html[data-n19-g="play"]) header[role="banner"] a[aria-label="Google Play logo"]>svg{background:var(--n19-play-logo) center / contain no-repeat!important}
-:is(html[data-n19-g="play"]) header[role="banner"] a[aria-label="Google Play logo"]>svg>*{display:none!important}
+:where(:root:not([data-n19-bare])) :is(html[data-n19-g="play"]) header[role="banner"] a[aria-label="Google Play logo"]>svg>*,:is(html[data-n19-g="play"]):where(:root:not([data-n19-bare])) header[role="banner"] a[aria-label="Google Play logo"]>svg>*{display:none!important}
 :is(html[data-n19-g="play"]) header[role="banner"] [role="tablist"] button[role="tab"] :is(.VfPpkd-jY41G-V67aGc,span){font:400 14px/20px var(--n19-sans)!important;color:var(--n19-play-sub)!important;letter-spacing:0!important}
 :is(html[data-n19-g="play"]) header[role="banner"] [role="tablist"] button[role="tab"][aria-selected="true"] :is(.VfPpkd-jY41G-V67aGc,span){font-weight:500!important;color:var(--n19-play-head)!important}
 :is(html[data-n19-g="play"]) header[role="banner"] [role="tablist"] .VfPpkd-AznF2e-wEcVzc{border-color:var(--n19-play-green)!important}
 :is(html[data-n19-g="play"]) a.D3Qfie{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
 :where(:root:not([data-n19-safe])) :is(html[data-n19-g="play"]) a.D3Qfie,:is(html[data-n19-g="play"]):where(:root:not([data-n19-safe])) a.D3Qfie{padding:0 12px!important}
 :is(html[data-n19-g="play"]) a.D3Qfie{outline:0!important}
-:is(html[data-n19-g="play"]) a.D3Qfie .Gggmbb{display:none!important}
+:where(:root:not([data-n19-bare])) :is(html[data-n19-g="play"]) a.D3Qfie .Gggmbb,:is(html[data-n19-g="play"]):where(:root:not([data-n19-bare])) a.D3Qfie .Gggmbb{display:none!important}
 :is(html[data-n19-g="play"]) a.D3Qfie :is(.ypTNYd,i){color:var(--n19-play-sub)!important}
 :is(html[data-n19-g="play"]) a.D3Qfie .ypTNYd{font-family:var(--n19-sans)!important;font-weight:400!important}
 :is(html[data-n19-g="play"]) a.D3Qfie:is([aria-current],.KKjvXb,[aria-selected="true"]){box-shadow:inset 0 -2px 0 var(--n19-play-green)!important}
@@ -31,10 +31,10 @@ html[data-net19-mode="dark"]{--n19-play-page:#202124;--n19-play-card:#2d2e30;--n
 :is(html[data-n19-g="play"]) .VfPpkd-LgbsSe-OWXEXe-INsAgc{border-color:var(--n19-play-green)!important;color:var(--n19-play-link)!important}
 :is(html[data-n19-g="play"]) .VfPpkd-LgbsSe .VfPpkd-vQzf8d{font:500 14px/36px var(--n19-sans)!important;letter-spacing:.25px!important}
 :is(html[data-n19-g="play"]) :is([role="dialog"],[role="alertdialog"],.VfPpkd-P5QLlc){border-radius:2px!important}
-:is(html[data-n19-g="play"]) [role="list"]:has(>[role="listitem"]>a[href*="?device="]){display:none!important}
-:is(html[data-n19-g="play"]) [role="list"]:has(>[role="listitem"]>[role="button"][data-single-select]:is([aria-label="Phone"],[aria-label="Tablet"],[aria-label="Desktop"],[aria-label="Chromebook"],[aria-label="Watch"],[aria-label="TV"],[aria-label="Car"])){display:none!important}
-:is(html[data-n19-g="play"]) button[data-video-url][aria-label^="Play "]{display:none!important}
-:is(html[data-n19-g="play"]) [data-is-touch-wrapper]:has(>button[disabled]):has(+[data-is-touch-wrapper]){display:none!important}
-:is(html[data-n19-g="play"]) section:has(a[href*="/store/apps/datasafety"]){display:none!important}
-:is(html[data-n19-g="play"]) [data-enable-ratings-copy-without-device-context] [data-is-touch-wrapper]{display:none!important}
+:where(:root:not([data-n19-bare])) :is(html[data-n19-g="play"]) [role="list"]:has(>[role="listitem"]>a[href*="?device="]),:is(html[data-n19-g="play"]):where(:root:not([data-n19-bare])) [role="list"]:has(>[role="listitem"]>a[href*="?device="]){display:none!important}
+:where(:root:not([data-n19-bare])) :is(html[data-n19-g="play"]) [role="list"]:has(>[role="listitem"]>[role="button"][data-single-select]:is([aria-label="Phone"],[aria-label="Tablet"],[aria-label="Desktop"],[aria-label="Chromebook"],[aria-label="Watch"],[aria-label="TV"],[aria-label="Car"])),:is(html[data-n19-g="play"]):where(:root:not([data-n19-bare])) [role="list"]:has(>[role="listitem"]>[role="button"][data-single-select]:is([aria-label="Phone"],[aria-label="Tablet"],[aria-label="Desktop"],[aria-label="Chromebook"],[aria-label="Watch"],[aria-label="TV"],[aria-label="Car"])){display:none!important}
+:where(:root:not([data-n19-bare])) :is(html[data-n19-g="play"]) button[data-video-url][aria-label^="Play "],:is(html[data-n19-g="play"]):where(:root:not([data-n19-bare])) button[data-video-url][aria-label^="Play "]{display:none!important}
+:where(:root:not([data-n19-bare])) :is(html[data-n19-g="play"]) [data-is-touch-wrapper]:has(>button[disabled]):has(+[data-is-touch-wrapper]),:is(html[data-n19-g="play"]):where(:root:not([data-n19-bare])) [data-is-touch-wrapper]:has(>button[disabled]):has(+[data-is-touch-wrapper]){display:none!important}
+:where(:root:not([data-n19-bare])) :is(html[data-n19-g="play"]) section:has(a[href*="/store/apps/datasafety"]),:is(html[data-n19-g="play"]):where(:root:not([data-n19-bare])) section:has(a[href*="/store/apps/datasafety"]){display:none!important}
+:where(:root:not([data-n19-bare])) :is(html[data-n19-g="play"]) [data-enable-ratings-copy-without-device-context] [data-is-touch-wrapper],:is(html[data-n19-g="play"]):where(:root:not([data-n19-bare])) [data-enable-ratings-copy-without-device-context] [data-is-touch-wrapper]{display:none!important}
 :is(html[data-n19-g="play"]) :is([role="menu"],.VfPpkd-xl07Ob){border-radius:2px!important}

@@ -78,6 +78,7 @@
     ...(gemini ? { keepLabels: /[\s\S]/ } : {}),
     ...(key === 'earth' ? { only: () => globalThis.net19Theme.detect() } : {}),
     ...(key === 'arts' ? { keep: 'div[data-current-step-index][data-vertical]' } : {}),
+    ...(key === 'myaccount' ? { keep: ':is(h1, h2, h3) > span[style*="background-image"]' } : {}),
   };
   if (gemini) return;
 

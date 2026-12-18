@@ -31,6 +31,7 @@ globalThis.net19Theme = {
     for (const a of document.querySelectorAll('main a[href*="apps.apple.com"], main a[href*="play.google.com"]')) hide(a.closest('[class*="appBannerWrapper"]') || a);
     for (const a of document.querySelectorAll('footer a[href*="apps.apple.com"], footer a[href*="play.google.com"]')) hide(a.closest('li') || a);
     hide(document.querySelector('main [class*="transparencyLink"]'));
+    for (const a of document.querySelectorAll('main [class*="styles_heroContainer"] a[href*="corporate.trustpilot.com"]')) hide(a.closest('p'));
     for (const nav of document.querySelectorAll('main nav[aria-label="Breadcrumb" i], main nav:has(> ol li a[href^="/categories/"])')) if (location.pathname.startsWith('/review/')) hide(nav);
     for (const banner of document.querySelectorAll('main [class*="styles_banners"] > [role="button"][aria-controls]')) if (/merged|human content|AI/i.test(banner.textContent)) hide(banner);
     for (const input of document.querySelectorAll('main input[placeholder^="Search by keyword" i]')) hide(input.closest('form, [role="search"]') || input.parentElement);

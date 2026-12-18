@@ -13,6 +13,13 @@ kbb-global-nav nav nav>div>div>a{line-height:49px!important}
 :where(:root:not([data-n19-safe])) kbb-global-nav nav nav>div>ul{top:49px!important}
 kbb-global-nav nav nav>div>ul{background:var(--n19-menu)!important}
 kbb-global-nav nav nav>div:hover{background:var(--n19-bar-hover)!important}
+kbb-global-nav nav a[data-tag-id^="PrimaryNavList"]{font-weight:700!important}
+:where(:root:not([data-n19-safe])) kbb-global-nav nav a[data-tag-id^="PrimaryNavList"]{padding-top:0!important;padding-bottom:0!important}
+kbb-global-nav nav a[data-tag-id^="PrimaryNavList"]{line-height:49px!important}
+:where(:root:not([data-n19-safe])) kbb-global-nav nav a[data-tag-id^="PrimaryNavList"]+ul{top:49px!important}
+kbb-global-nav nav a[data-tag-id^="PrimaryNavList"]+ul{background:var(--n19-menu)!important}
+:where(:root:not([data-n19-safe])) kbb-global-nav nav div:not(:first-child)>div>a[data-tag-id^="PrimaryNavList"]+ul{left:auto!important;right:0!important}
+kbb-global-nav nav div:has(>div>a[data-tag-id^="PrimaryNavList"]):hover{background:var(--n19-bar-hover)!important}
 #content,#content :is(h1,h2,h3,h4,h5,p,span,a,div,button,li,label,input){font-family:var(--n19-font)!important}
 #content :is(h2,h3){font-weight:700!important;letter-spacing:-.5px!important}
 #content h2[class*="css-"]:not(#superheroSection *){font-size:28px!important;line-height:33px!important;letter-spacing:-.7px!important;color:var(--n19-text)!important}
@@ -20,7 +27,7 @@ kbb-global-nav nav nav>div:hover{background:var(--n19-bar-hover)!important}
 #superheroSection [data-lean-auto^="green-monster"]{background:var(--n19-hero-box)!important;border-radius:0!important}
 #superheroSection h1{font-size:34px!important;line-height:40px!important;letter-spacing:-.9px!important;font-weight:700!important}
 :where(:root:not([data-n19-safe])) #superheroSection h1,#superheroSection:where(:root:not([data-n19-safe])) h1{margin-bottom:4px!important}
-#superheroSection h1::after{display:none!important}
+:where(:root:not([data-n19-bare])) #superheroSection h1::after,#superheroSection:where(:root:not([data-n19-bare])) h1::after{display:none!important}
 #superheroSection h1+h2{font-size:14px!important;line-height:22px!important;font-weight:700!important;letter-spacing:0!important}
 :where(:root:not([data-n19-safe])) #superheroSection h1+h2,#superheroSection:where(:root:not([data-n19-safe])) h1+h2{margin-bottom:14px!important}
 #superheroSection a[data-lean-auto$="entry-point"]>span{background:linear-gradient(var(--n19-green), var(--n19-green-dark))!important;border:1px solid var(--n19-green-dark)!important;border-radius:4px!important;color:#fff!important;font-size:20px!important;font-weight:600!important;letter-spacing:0!important}
@@ -33,11 +40,11 @@ kbb-global-nav nav nav>div:hover{background:var(--n19-bar-hover)!important}
 #content a[class*="e1uau9z02"]>span,#content button[class*="e1uau9z02"]>span{font-family:var(--n19-font)!important;font-weight:600!important;letter-spacing:0!important;border-radius:4px!important}
 #content a[class*="e1ez57g00"]{color:var(--n19-link)!important}
 #content div[class*="e1ngkdb71"][class*="css-zfugvv"]{background:var(--n19-band)!important}
-a[href*="kbb.com/ai-mode"],a[href^="/ai-mode"]{display:none!important}
-[data-n19-post]{display:none!important}
+:where(:root:not([data-n19-bare])) a[href*="kbb.com/ai-mode"],:where(:root:not([data-n19-bare])) a[href^="/ai-mode"]{display:none!important}
+:where(:root:not([data-n19-bare])) [data-n19-post],[data-n19-post]:where(:root:not([data-n19-bare])){display:none!important}
 kbb-global-nav a[aria-label="Kelley Blue Book"][data-google-tag*="logo"]{background:url("https://file.kbb.com/kbb/images/header/redesign/KBB_mobile_navbar_logo@2x.png") no-repeat left top / 215px 64px!important}
 :where(:root:not([data-n19-safe])) kbb-global-nav a[aria-label="Kelley Blue Book"][data-google-tag*="logo"]{width:215px!important;height:64px!important;align-self:flex-start!important;position:relative!important;z-index:2!important}
-kbb-global-nav a[aria-label="Kelley Blue Book"][data-google-tag*="logo"]>*{visibility:hidden!important}
+:where(:root:not([data-n19-bare])) kbb-global-nav a[aria-label="Kelley Blue Book"][data-google-tag*="logo"]>*{visibility:hidden!important}
 #content h1{font-size:28px!important;line-height:33px!important;letter-spacing:-.5px!important;font-weight:700!important}
 [data-automation="vehicle-picker-container"]{background:var(--n19-band)!important;border:1px solid var(--n19-edge)!important;border-radius:0!important}
 [data-automation="vehicle-picker-container"] :is(h2,p,span,label,a){color:var(--n19-text)!important}

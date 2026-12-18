@@ -12,7 +12,7 @@ net19 is a set of handmade themes and a service worker that registers them. It d
 | `src/themes.ts` | the list of themed sites, their domains and URL rules |
 | `src/background.ts`, `src/navigation.ts`, `src/settings.ts` | the service worker: registers themes, redirects to legacy frontends, stores the two switches |
 | `src/popup.ts` | the popup's two switches |
-| `src/content/runtime.js` | loads before every theme: `net19.watch`/`onBody`/`frame`/`rename` and the language helpers |
+| `src/content/runtime.js` | loads before every theme: `net19.watch`/`onBody`/`frame`/`rename`/`misfit` and the language helpers |
 | `src/content/palette.js`, `src/content/recolor.js`, `src/content/guard.js`, `src/content/fit.js` | the engine that runs after every theme (light/dark, post-2019 features, readability, redesign fallback) |
 | `evidence/<id>.json` | each theme's 2019 sources and every feature it shows or hides, checked by `tests/` and `npm run audit:inventory` |
 | `scripts/` | build and package; `styles.mjs` compiles `themes/*.css` into `dist/themes/` |
@@ -84,23 +84,35 @@ Each look is built from real 2019 screenshots of what users saw, recorded in `ev
 
 Sites change their markup without notice, so every theme is built to fail soft.
 
-**Two layers.** `npm run build` compiles each `themes/<id>.css` into `dist/themes/<id>.css`. Geometry declarations, the ones that break a page when they land on the wrong element, are gated behind `html:not([data-n19-safe])`: `display` (except `none`), `position`, sizes, margins, padding, flex and grid, overflow, transforms, `z-index`. Everything else always applies: colors, fonts, borders, shadows, pictures, `--n19-*` tokens, and the rules that hide post-2019 features. The gate adds no specificity (`:where`), keeps every declaration in source order, and flattens nesting with `:is()`, so a page renders exactly as the source CSS would. With `data-n19-safe` set, the site keeps its current layout in 2019 colors and fonts, in both light and dark, with post-2019 features still removed.
+**Three layers.** `npm run build` compiles each `themes/<id>.css` into `dist/themes/<id>.css` in three kinds of rule:
 
-**Checking the fit.** `fit.js` runs once a page has settled (2.5 s after load, and after each in-app navigation). Within one task, it measures the page with and without the gated layer, then restores it, so nothing is painted in between. Scroll positions are restored too. It counts visible links, buttons, fields, headings, and images and video at least 32 px wide, overall and on screen. The theme no longer fits when any of these hold:
+- Geometry declarations, the ones that break a page when they land on the wrong element, are gated behind `html:not([data-n19-safe])`: `display` (except `none`), `position`, sizes, margins, padding, flex and grid, overflow, transforms, `z-index`.
+- Hiding declarations (`display: none`, `visibility: hidden`), the ones that lose content when they land on the wrong element, are gated behind `html:not([data-n19-bare])`.
+- Everything else always applies: colors, fonts, borders, shadows, pictures and `--n19-*` tokens.
+
+The gates add no specificity (`:where`), keep every declaration in source order, and flatten nesting with `:is()`, so a page renders exactly as the source CSS would. With `data-n19-safe` set, the site keeps its current layout in 2019 colors and fonts, in both light and dark, with post-2019 features still removed. With `data-n19-bare` set as well, nothing is hidden either: the whole current page, in 2019 colors and fonts.
+
+**Checking the fit.** `fit.js` runs once a page has settled (2.5 s after load, and after each in-app navigation). Within one task, it measures the page with and without the gated layers, then restores it, so nothing is painted in between. Scroll positions are restored too. It counts visible links, buttons, fields, headings, and images and video at least 32 px wide, overall and on screen. The theme no longer fits when any of these hold:
 
 - the full theme's geometry hides or collapses more than 40% of what the safe layer shows (a theme can change this with `fitFloor`, a number or a function of the page);
 - it leaves less than a quarter as much on the first screen;
-- it makes the page scroll sideways: more than a quarter of the window wider than the safe layer does, or 16 px below 1100 px wide.
+- it makes the page scroll sideways: more than a quarter of the window wider than the safe layer does, or 16 px below 1100 px wide;
+- it piles things up: on the first screen, the full theme leaves clearly more of those items covered by something else than the safe layer does (at least 8 more, and more than a fifth of what is on screen);
+- the theme says so itself: a theme script that reshapes a page by its structure calls `net19.misfit()` when it cannot find that structure (and `net19.misfit(false)` once it can), which puts the page on the safe layer at once.
+
+The theme's hiding rules are judged the same way: when they leave fewer than a fifth of the items the page would show without them (`hideFloor` changes this for a theme whose 2019 page really was that much smaller), a redesign has put real content under a selector meant for a post-2019 feature, and the page steps back to the bare layer. That third measurement only runs when the page has enough hidden items for it to be possible.
 
 Pages with fewer than 12 such items are left undecided.
 
 The check takes about 10–100 ms, depending on the size of the page.
 
+**Attributes that go missing.** Frameworks that rewrite `<html>` when they hydrate (Yahoo does) drop `data-net19-mode` and the layer attributes with it. The engine watches for that and puts them back, so a page never falls out of dark mode or back onto a layout that didn't fit.
+
 **Small screens.** Themes are drawn for desktop widths. On a phone-sized screen (under 760 px) or a touch-only screen under 1000 px, `fit.js` starts on the safe layer at `document_start`, before anything paints, and skips the check, so a site's mobile layout keeps working with 2019 colors, fonts and dark mode and without post-2019 features. Width here is the smaller of the window and the screen, because a phone reports a 980 px window until the page's viewport tag is read. Resizing the window, rotating a device or zooming re-decides it. Verdicts made under 1100 px are stored apart from desktop ones, so a narrow split-screen window never sends a wide window to the safe layer. The attribute is put back if a site's framework rewrites `<html>`.
 
-**Falling back.** A page that no longer fits switches to the safe layer at once. Its section (host plus first path segment, such as `youtube.com/watch`) is remembered in `chrome.storage.local`, so later visits start on the safe layer. The background worker turns the stored sections into one small `document_start` script (`safe.js`, or `safe-narrow.js` for narrow verdicts) that sets `data-n19-safe` before anything paints, so a page that doesn't fit never shows the full theme first. Every visit keeps checking, and two fitting visits in a row return the section to the full theme. Nothing is stored for sections that fit, and updating net19 clears the list.
+**Falling back.** A page that no longer fits switches to the safe layer at once, and one whose content is being hidden to the bare layer. Its section (host plus first path segment, such as `youtube.com/watch`) is remembered in `chrome.storage.local`, so later visits start there. The background worker turns the stored sections into one small `document_start` script (`safe.js`, or `safe-narrow.js` for narrow verdicts) that sets `data-n19-safe` before anything paints, so a page that doesn't fit never shows the full theme first; `data-n19-bare` follows as soon as the stored record is read. Every visit keeps checking, and two fitting visits in a row return the section to the full theme. Nothing is stored for sections that fit, and updating net19 clears the list.
 
-**Weekly check.** `.github/workflows/weekly-fit.yml` runs `scripts/audit/fit.mjs` against every start URL in `scripts/audit/urls.json` each Monday. When a theme stops fitting or stops applying, it opens or updates a single "Weekly site check" issue, and closes it once everything fits again. Sites that block GitHub's servers are listed separately.
+**Weekly check.** `.github/workflows/weekly-fit.yml` runs `scripts/audit/fit.mjs` against every start URL in `scripts/audit/urls.json` each Monday. When a theme stops fitting, starts hiding the page or stops applying, it opens or updates a single "Weekly site check" issue, and closes it once everything fits again. Sites that block GitHub's servers are listed separately.
 
 **Writing selectors that last.** Prefer hooks sites keep across redesigns: ids, `role` and `aria-*`, `data-testid`, custom element names, `name` and `href` patterns, and visible labels (as `guard.js` does). Generated class names (such as Google's `.RNNXgb` or CSS-module hashes) change with every build; reach for them last, especially in rules that hide things.
 
@@ -140,4 +152,4 @@ net19 needs Chrome 120 or newer, or any browser built on the same Chromium with 
 
 - Themes restyle the current markup; they do not move sites back to their 2019 layout where the structure changed. Old Reddit and the wikis' legacy skins are the exceptions, because those sites still serve that structure.
 - Logged-in pages that could not be inspected are best-effort.
-- After a redesign, a theme can fall back to its safe layer (colors, fonts and dark mode on the site's current layout) until it is updated.
+- After a redesign, a theme can fall back to its safe layer (colors, fonts and dark mode on the site's current layout), or to the bare layer (the same with nothing hidden), until it is updated.

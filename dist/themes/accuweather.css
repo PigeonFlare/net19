@@ -12,12 +12,12 @@ html[data-net19-mode="dark"]{--n19-page:#161616;--n19-hero:#1a1a1a;--n19-card:#2
 :where(:root:not([data-n19-safe])) .subnav.secondary-nav .subnav-item,.subnav.secondary-nav:where(:root:not([data-n19-safe])) .subnav-item{padding-left:18px!important;padding-right:18px!important}
 .subnav.secondary-nav .subnav-item{border:1px solid transparent!important;border-bottom:0!important}
 .subnav.secondary-nav .subnav-item.active{background:var(--n19-tab)!important;border-color:var(--n19-rule)!important;border-top:3px solid var(--n19-orange)!important;color:var(--n19-text)!important}
-.subnav.secondary-nav .subnav-item.active::after,.subnav.secondary-nav .subnav-item.active h2::after{display:none!important}
+:where(:root:not([data-n19-bare])) .subnav.secondary-nav .subnav-item.active::after,.subnav.secondary-nav:where(:root:not([data-n19-bare])) .subnav-item.active::after,:where(:root:not([data-n19-bare])) .subnav.secondary-nav .subnav-item.active h2::after,.subnav.secondary-nav:where(:root:not([data-n19-bare])) .subnav-item.active h2::after{display:none!important}
 .page-hero{background:var(--n19-hero)!important}
 .page-hero::before,.page-hero::after{background:none!important}
 :where(:root:not([data-n19-safe])) .page-hero .page-hero-content,.page-hero:where(:root:not([data-n19-safe])) .page-hero-content{min-height:0!important;padding-top:16px!important;padding-bottom:20px!important}
 body.home,.template-root{background:var(--n19-page)!important}
-.basic-header .afb-nav-container,.header-upsell,a.upsell-ad[href*="/g-account/offerings"]{display:none!important}
-[data-n19-later]{display:none!important}
+:where(:root:not([data-n19-bare])) .basic-header .afb-nav-container,.basic-header:where(:root:not([data-n19-bare])) .afb-nav-container,:where(:root:not([data-n19-bare])) .header-upsell,.header-upsell:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) a.upsell-ad[href*="/g-account/offerings"]{display:none!important}
+:where(:root:not([data-n19-bare])) [data-n19-later],[data-n19-later]:where(:root:not([data-n19-bare])){display:none!important}
 .temp-container>.temp{line-height:1.05!important}
 :where(:root:not([data-n19-safe])) .thumbnail-right-rail a.cta,.thumbnail-right-rail:where(:root:not([data-n19-safe])) a.cta{padding-top:6px!important}

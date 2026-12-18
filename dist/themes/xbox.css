@@ -29,9 +29,9 @@ html .mwf-v1-xbox .btn.ghost:hover{background-color:transparent!important}
 html .mwf-v1-xbox :is(h1,h2):is(.display,.h-title){font-weight:200!important}
 html body .m-in-page-navigation:not(.trans) .CTAdiv button.c-call-to-action.c-call-to-action{background:var(--n19-green)!important;color:#fff!important;border-color:var(--n19-green)!important}
 html body span.jump-g:not(#n19-none):not(#n19-none){color:var(--n19-green)!important}
-#storeassistantroot,.sa-default-entry-container{display:none!important}
-[data-net19-hidden]{display:none!important}
-[data-n19-later]{display:none!important}
-uhf-footer-nav-group:is([heading="Browse"],[heading="Microsoft Store"],[heading="Rewards"]){display:none!important}
-a[aria-label^="Play, play games with"i]{display:none!important}
+:where(:root:not([data-n19-bare])) #storeassistantroot,#storeassistantroot:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) .sa-default-entry-container,.sa-default-entry-container:where(:root:not([data-n19-bare])){display:none!important}
+:where(:root:not([data-n19-bare])) [data-net19-hidden],[data-net19-hidden]:where(:root:not([data-n19-bare])){display:none!important}
+:where(:root:not([data-n19-bare])) [data-n19-later],[data-n19-later]:where(:root:not([data-n19-bare])){display:none!important}
+:where(:root:not([data-n19-bare])) uhf-footer-nav-group:is([heading="Browse"],[heading="Microsoft Store"],[heading="Rewards"]){display:none!important}
+:where(:root:not([data-n19-bare])) a[aria-label^="Play, play games with"i]{display:none!important}
 [class*="ProductDetailsHeader-module__container"] :is(h1,h2,p,span,div,a,button):not(:is([role="menu"],[role="listbox"],[role="dialog"],[class*="flyoutContent"i],[class*="Flyout-module__flyout_"i]) *){color:#fff!important}

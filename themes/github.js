@@ -10,7 +10,7 @@ globalThis.net19Theme = {
     const theme = mode === 'dark' || mode === 'auto' && system ? root.getAttribute('data-dark-theme') : root.getAttribute('data-light-theme');
     return /dark/.test(theme || (mode === 'dark' ? 'dark' : '')) ? 'dark' : 'light';
   },
-  only: () => globalThis.net19Theme.home() ? 'light' : globalThis.net19Theme.brand() ? 'dark' : undefined,
+  only: () => globalThis.net19Theme.brand() ? 'dark' : undefined,
   later: /^(?:open in github copilot app|github copilot|copilot(?: chat| spaces?| app)?|ask copilot|copy markdown|agents?|spaces|new agent task|assign to copilot)$/i,
   watch: ['data-color-mode', 'data-light-theme', 'data-dark-theme'],
   intended: '.lp-Home #automation, .lp-Home #security, .lp-Home #customer-stories, [data-n19-later], aside[aria-label="Issues sidebar navigation"], [class*="PageLayout-PaneWrapper"]:has(#repos-file-tree), footer li, footer div',

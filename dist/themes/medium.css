@@ -15,8 +15,8 @@ html[data-net19-mode="dark"]{--n19-bg:#121212;--n19-text:rgba(255, 255, 255, .86
 :is(nav,header,[role="banner"],[role="navigation"]) :is(a,button,span,p,div,input),[data-testid^="header"],[data-testid^="header"] *{font-family:var(--n19-sans)!important}
 :where(:root:not([data-n19-safe])) [data-testid="headerMediumLogo"],[data-testid="headerMediumLogo"]:where(:root:not([data-n19-safe])){width:45px!important;height:45px!important}
 [data-testid="headerMediumLogo"]{background:var(--n19-logo) center / 45px 45px no-repeat!important}
-[data-testid="headerMediumLogo"]>svg{visibility:hidden!important}
-button[aria-label="Get the Medium app"i],a[aria-label="Get the Medium app"i]{display:none!important}
+:where(:root:not([data-n19-bare])) [data-testid="headerMediumLogo"]>svg,[data-testid="headerMediumLogo"]:where(:root:not([data-n19-bare]))>svg{visibility:hidden!important}
+:where(:root:not([data-n19-bare])) button[aria-label="Get the Medium app"i],:where(:root:not([data-n19-bare])) a[aria-label="Get the Medium app"i]{display:none!important}
 [data-testid="headerSignUpButton"]{background:transparent!important;border:1px solid var(--n19-green)!important;color:var(--n19-green)!important;border-radius:4px!important;font-size:15px!important;font-weight:400!important}
 :where(:root:not([data-n19-safe])) [data-testid="headerSignUpButton"],[data-testid="headerSignUpButton"]:where(:root:not([data-n19-safe])){padding:0 16px!important;height:37px!important}
 [data-testid="headerSignUpButton"]{line-height:35px!important;box-shadow:none!important}
@@ -37,5 +37,5 @@ article section mark{background:rgba(12, 235, 160, .5)!important;color:inherit!i
 :where(:root:not([data-n19-safe])) [data-n19-md="follow"],[data-n19-md="follow"]:where(:root:not([data-n19-safe])){padding:0 8px!important;height:auto!important}
 [data-n19-md="follow"]{font-family:var(--n19-sans)!important;font-size:15px!important;line-height:24px!important;font-weight:400!important}
 [data-n19-md="follow"]:hover{border-color:var(--n19-text)!important}
-[data-n19-md="topbar"],[data-n19-md="topics"],[data-testid="audioPlayButton"]{display:none!important}
+:where(:root:not([data-n19-bare])) [data-n19-md="topbar"],[data-n19-md="topbar"]:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) [data-n19-md="topics"],[data-n19-md="topics"]:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) [data-testid="audioPlayButton"],[data-testid="audioPlayButton"]:where(:root:not([data-n19-bare])){display:none!important}
 [data-testid="footerClapButton"]:hover svg,[data-testid="headerClapButton"]:hover svg{color:var(--n19-green)!important;fill:var(--n19-green)!important}

@@ -28,7 +28,7 @@ a.lk-entry-group,.more-menu-btn,a.lk-to-thesaurus{line-height:24px!important}
 li.item-entry-group.is-highlighted a.lk-entry-group{color:var(--n19-text)!important;font-weight:700!important}
 li.item-entry-group+li.item-entry-group{border-left:1px solid var(--n19-rule)!important}
 a.lk-to-thesaurus{color:var(--n19-orange)!important}
-section.sec-trivia-card,#trivia-question-container{display:none!important}
+:where(:root:not([data-n19-bare])) section.sec-trivia-card,:where(:root:not([data-n19-bare])) #trivia-question-container,#trivia-question-container:where(:root:not([data-n19-bare])){display:none!important}
 h1.hdr-headword{font-weight:700!important;color:var(--n19-text)!important;font-size:48px!important;line-height:56px!important;letter-spacing:0!important}
 .box-headword-audio-pronunciation{border-radius:0!important;box-shadow:none!important;border-bottom:1px solid var(--n19-rule)!important}
 :where(:root:not([data-n19-safe])) .box-headword-audio-pronunciation,.box-headword-audio-pronunciation:where(:root:not([data-n19-safe])){padding:0 0 16px!important}
@@ -44,7 +44,7 @@ ol.list-definition p.txt-variant-label-short{font-size:17px!important;line-heigh
 blockquote.box-examples{border:0!important}
 :where(:root:not([data-n19-safe])) blockquote.box-examples{padding:2px 0 0!important;margin:0!important}
 blockquote.box-examples{background:transparent!important}
-blockquote.box-examples::before{display:none!important}
+:where(:root:not([data-n19-bare])) blockquote.box-examples::before{display:none!important}
 blockquote.box-examples p.txt-example{font-size:15px!important;color:var(--n19-text-2)!important;font-style:italic!important}
 .definition-image-container,.definition-image-container img,main img{border-radius:0!important}
 main a:not([class]){color:var(--n19-blue)!important}
@@ -63,4 +63,4 @@ blockquote.box-examples,blockquote.box-examples>em,blockquote.box-examples p{bor
 .box-item-entry{background-image:none!important}
 :where(:root:not([data-n19-safe])) body.pg-dcom-home .wrapper-site-hdr,:where(:root:not([data-n19-safe])) body.pg-dcom-home header#id-site-hdr{height:auto!important;min-height:88px!important}
 :where(:root:not([data-n19-safe])) body.pg-dcom-home .wrapper-site-hdr{padding-bottom:28px!important}
-h2.hdr-for-real-world,footer.site-ftr a[href*="help.dictionary.com"]{display:none!important}
+:where(:root:not([data-n19-bare])) h2.hdr-for-real-world,:where(:root:not([data-n19-bare])) footer.site-ftr a[href*="help.dictionary.com"]{display:none!important}

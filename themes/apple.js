@@ -1,5 +1,5 @@
 globalThis.net19Theme = {
-  detect: () => matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light',
+  keep: 'main [class*="tile-wrapper"]:has(picture, img, video)',
   watch: [],
   intended: '[data-n19-later]',
 };

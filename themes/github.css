@@ -255,3 +255,4 @@ react-app[app-name="code-view"] [class*="SidebarSection-module__sidebarSection"]
 .lp-Home #cta .CtaForm button, .lp-Home #cta .CtaForm button * { color: #fff !important; }
 .lp-Home :is(#collaboration, #cta) :is(.lp-SectionBlock, .lp-SectionBlock-content, [class*="Grid__column"]) { border-color: var(--n19-border) !important; }
 .lp-Home #collaboration .lp-SectionTemplate-content { row-gap: 16px !important; }
+html[data-net19-recolor="dark"] main :is(img[src*="-light." i], img[src*="-light-" i], video[src*="-light" i], svg:has(rect[fill*="grid" i])) { filter: invert(1) hue-rotate(180deg) !important; }

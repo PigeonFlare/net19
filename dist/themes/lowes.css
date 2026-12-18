@@ -2,9 +2,9 @@ html{--n19-blue:#0471af;--n19-blue-hover:#035a8c;--n19-blue-pressed:#024a73;--n1
 html[data-net19-mode="dark"]{--n19-blue:#4ea3d9;--n19-blue-hover:#6db4e2;--n19-blue-pressed:#3b8cc0;--n19-navy:#004990;--n19-text:#eee;--n19-text-2:#bbb;--n19-field-border:#555;--n19-strip:#0a4f7e;--n19-rule:#333;--n19-page:#121212}
 html:root,html body{--bds-font-family-fellix:Helvetica, Arial, sans-serif!important;--bds-font-family-fellix-roboto:Helvetica, Arial, sans-serif!important;--bds-font-family-roboto:Helvetica, Arial, sans-serif!important;--bds-border-radius-sm:0!important;--bds-border-radius-md:0!important;--bds-border-radius-lg:0!important;--bds-color-action-interactive:var(--n19-blue)!important;--bds-color-action-interactive-hover:var(--n19-blue-hover)!important;--bds-color-action-interactive-pressed:var(--n19-blue-pressed)!important;--bds-color-text-interactive:var(--n19-blue)!important;--bds-color-icon-interactive:var(--n19-blue)!important;--bds-color-marketing-interactive:var(--n19-blue)!important;--bds-color-focus-interactive:var(--n19-blue)!important;--bds-color-surface-dark-blue:var(--n19-navy)!important}
 body,body :not(svg,svg *,i,[class*="icon"i]){font-family:Helvetica, Arial, sans-serif!important}
-header button[data-linkid="mylow"],header a[data-linkid="mylow"]{display:none!important}
-.ChatInviteButton,.chat-button-desktop[aria-label="Ask Mylow"]{display:none!important}
-#search-bar #visual-search,#search-bar .js-visual-search{display:none!important}
+:where(:root:not([data-n19-bare])) header button[data-linkid="mylow"],:where(:root:not([data-n19-bare])) header a[data-linkid="mylow"]{display:none!important}
+:where(:root:not([data-n19-bare])) .ChatInviteButton,.ChatInviteButton:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) .chat-button-desktop[aria-label="Ask Mylow"],.chat-button-desktop[aria-label="Ask Mylow"]:where(:root:not([data-n19-bare])){display:none!important}
+:where(:root:not([data-n19-bare])) #search-bar #visual-search,#search-bar:where(:root:not([data-n19-bare])) #visual-search,:where(:root:not([data-n19-bare])) #search-bar .js-visual-search,#search-bar:where(:root:not([data-n19-bare])) .js-visual-search{display:none!important}
 header [data-testid="global-message-ui"]{background:var(--n19-strip)!important;border-bottom:0!important}
 header [data-testid="global-message-ui"] :is(a,span,p){color:#fff!important;font-size:13px!important}
 header [data-testid="global-message-ui"] svg{color:#fff!important;fill:currentColor}
@@ -31,7 +31,7 @@ header nav .nav-diy-icons svg{color:var(--n19-navy)!important}
 #mh-nav-link-wrapper svg{color:#fff!important;fill:currentColor}
 #mh-nav-link-wrapper :is(a,button):hover{background:var(--n19-navy)!important}
 #mh-nav-link-wrapper :is(img,svg){filter:brightness(0) invert(1)}
-.rec-carousels-wrapper:has([data-testid^="lws_hp_recommendations_aboveimage"]){display:none!important}
+:where(:root:not([data-n19-bare])) .rec-carousels-wrapper:has([data-testid^="lws_hp_recommendations_aboveimage"]),.rec-carousels-wrapper:has([data-testid^="lws_hp_recommendations_aboveimage"]):where(:root:not([data-n19-bare])){display:none!important}
 #app :is(img,picture,a,button,section,[class*="banner"i],[class*="card"i],[class*="tile"i]){border-radius:0!important}
 #app .backyard.button{border-radius:2px!important}
-[data-component-name="EntryPointMyLow"],a[href="/ai"],li:has(>a[href="/ai"]:only-child),.badge:has(.social-proof-message-wrapper){display:none!important}
+:where(:root:not([data-n19-bare])) [data-component-name="EntryPointMyLow"],[data-component-name="EntryPointMyLow"]:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) a[href="/ai"],:where(:root:not([data-n19-bare])) li:has(>a[href="/ai"]:only-child),:where(:root:not([data-n19-bare])) .badge:has(.social-proof-message-wrapper),.badge:has(.social-proof-message-wrapper):where(:root:not([data-n19-bare])){display:none!important}

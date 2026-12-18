@@ -22,5 +22,5 @@ button[data-testid="directions-cta-button"] svg{color:var(--n19-lime-text)!impor
 [data-testid="map-chiclets"] a.bg-primary-800 *,nav[aria-label="Category navigation"]:not(:has(a.group)) :is(button,a).bg-primary *{color:#fff!important}
 h1,h2,h3{font-weight:700!important;color:var(--n19-text)}
 .rounded-xl,.rounded-2xl,.rounded-\[16px\]{border-radius:4px!important}
-a[aria-label^="MapQuest has a new app"i]{display:none!important}
-[data-testid="nearby-collections"],[data-testid="top-cities"],[data-testid="radio-streamer"]{display:none!important}
+:where(:root:not([data-n19-bare])) a[aria-label^="MapQuest has a new app"i]{display:none!important}
+:where(:root:not([data-n19-bare])) [data-testid="nearby-collections"],[data-testid="nearby-collections"]:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) [data-testid="top-cities"],[data-testid="top-cities"]:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) [data-testid="radio-streamer"],[data-testid="radio-streamer"]:where(:root:not([data-n19-bare])){display:none!important}

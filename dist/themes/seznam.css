@@ -12,7 +12,7 @@ input.search-form__input:focus{border-color:var(--n19-focus)!important;box-shado
 nav a.atm-link:has(.mol-trending-topics-popover-opener__image){border-color:transparent!important;background:transparent!important;box-shadow:none!important}
 :where(:root:not([data-n19-safe])) nav a.atm-link:has(.mol-trending-topics-popover-opener__image){padding-left:0!important;padding-right:4px!important}
 nav a.atm-link:has(.mol-trending-topics-popover-opener__image):hover span{text-decoration:underline!important}
-nav a.atm-link .w-6.h-6:has(>.mol-trending-topics-popover-opener__image){display:none!important}
+:where(:root:not([data-n19-bare])) nav a.atm-link .w-6.h-6:has(>.mol-trending-topics-popover-opener__image){display:none!important}
 .gadget-container a.atm-link--styled.color-primary-1,.gadget-container a.atm-link.color-primary-1{color:var(--n19-red)!important}
 .gadget-container a.atm-link--show-visited:visited{color:var(--n19-visited)!important}
 h2.mol-gadget-header-title a,h2.mol-gadget-header-title .style-tags--gadget-title{color:var(--n19-channel)!important}
@@ -40,6 +40,6 @@ form.login label.magic{border-radius:4px!important}
 form.login .submit-and-fido button[type="submit"],form.login button[type="submit"]{border-radius:4px!important;background-color:var(--n19-red)!important}
 form.login button[type="submit"]:hover{background-color:var(--n19-red-hover)!important}
 form.login .sn-buttons button,form.login .submit-and-fido iframe{border-radius:4px!important}
-a[href*="ucet.seznam.cz/bezreklam"],footer a[href^="https://vyvojari.seznam.cz"],li:has(>a[href^="https://podcasty.seznam.cz"]),button:is([aria-label="Ohodnoťte výsledky hledání"]),[class*="feedback"i]:has(textarea){display:none!important}
-[data-n19-later]{display:none!important}
-.mol-trending-topics-popup-card{display:none!important}
+:where(:root:not([data-n19-bare])) a[href*="ucet.seznam.cz/bezreklam"],:where(:root:not([data-n19-bare])) footer a[href^="https://vyvojari.seznam.cz"],:where(:root:not([data-n19-bare])) li:has(>a[href^="https://podcasty.seznam.cz"]),:where(:root:not([data-n19-bare])) button:is([aria-label="Ohodnoťte výsledky hledání"]),:where(:root:not([data-n19-bare])) [class*="feedback"i]:has(textarea),[class*="feedback"i]:has(textarea):where(:root:not([data-n19-bare])){display:none!important}
+:where(:root:not([data-n19-bare])) [data-n19-later],[data-n19-later]:where(:root:not([data-n19-bare])){display:none!important}
+:where(:root:not([data-n19-bare])) .mol-trending-topics-popup-card,.mol-trending-topics-popup-card:where(:root:not([data-n19-bare])){display:none!important}

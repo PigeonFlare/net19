@@ -327,7 +327,7 @@ export function createRecolor(theme) {
     return measure(el, cs);
   };
   const settle = (list, size) => {
-    const slice = list.splice(0, size);
+    const slice = [...new Set(list.splice(0, size))];
     for (const el of slice) { workSet.delete(el); urgentSet.delete(el); }
     const careful = slice.filter(el => el.nodeType === 1 && exact.has(el));
     for (const el of careful) el.setAttribute(READING, '');
@@ -537,7 +537,7 @@ export function createRecolor(theme) {
 
   let base = null;
   const start = mode => {
-    if (target === mode) return;
+    if (target === mode) { if (root.getAttribute('data-net19-recolor') !== mode) root.setAttribute('data-net19-recolor', mode); return; }
     stop();
     target = mode;
     tools = makeRecolor(mode);

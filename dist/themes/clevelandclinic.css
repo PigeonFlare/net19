@@ -15,7 +15,7 @@ header>div.flex.flex-row:has(>a>div>img)>div.flex-1>div,header>div.flex.flex-row
 :where(:root:not([data-n19-safe])) header>div.flex.flex-row:has(>a>div>img)>div:last-child{grid-row:1!important;grid-column:3!important}
 header ul li{font-size:17px!important}
 header ul .text-brandBlue-500,header nav .text-brandBlue-500,header ul li>button,header ul li>button *{color:var(--n19-head)!important;font-weight:400!important;font-size:17px!important}
-header ul li>a br{display:none!important}
+:where(:root:not([data-n19-bare])) header ul li>a br{display:none!important}
 :where(:root:not([data-n19-safe])) header ul li>a,:where(:root:not([data-n19-safe])) header ul li>button{white-space:nowrap!important;padding:8px 12px 10px 0!important}
 header ul li>a,header ul li>button{border-radius:0!important}
 header ul .text-brandBlue-500:hover{color:var(--n19-link)!important}
@@ -42,13 +42,13 @@ h3[data-identity="headline"],.container h3.font-bold{font-weight:600!important;f
 .container a.text-brandBlue-500,.container a.text-blue-600,p[data-identity="paragraph-element"] a{color:var(--n19-link)!important}
 main a.bg-brandBlue-500,main button.bg-brandBlue-500,.container a.bg-brandBlue-500,.container button.bg-brandBlue-500{background:var(--n19-orange)!important;border-color:var(--n19-orange)!important;text-transform:uppercase!important;letter-spacing:1px!important}
 a.rounded-rem5px,button.rounded-rem5px,.container [class*="rounded-"]:not([class*="rounded-full"]){border-radius:0!important}
-[data-n19-later]{display:none!important}
-header a.bg-brandBlue-500{display:none!important}
-header ul li>button svg,header ul li>button [class*="chevron"i]{display:none!important}
+:where(:root:not([data-n19-bare])) [data-n19-later],[data-n19-later]:where(:root:not([data-n19-bare])){display:none!important}
+:where(:root:not([data-n19-bare])) header a.bg-brandBlue-500{display:none!important}
+:where(:root:not([data-n19-bare])) header ul li>button svg,:where(:root:not([data-n19-bare])) header ul li>button [class*="chevron"i]{display:none!important}
 header ul li>a,header ul li>button{color:var(--n19-head)!important}
 header section.bg-gray-300 a{color:var(--n19-head)!important}
 header section.bg-gray-300 a[href^="tel:"]{color:var(--n19-link)!important}
-section.flex.flex-col.justify-start:has(>div.border-forestGreen-500)>div:not(:last-child){display:none!important}
+:where(:root:not([data-n19-bare])) section.flex.flex-col.justify-start:has(>div.border-forestGreen-500)>div:not(:last-child){display:none!important}
 :where(:root:not([data-n19-safe])) section.flex.flex-col.justify-start:has(>div.border-forestGreen-500) a{display:block!important}
 section.flex.flex-col.justify-start:has(>div.border-forestGreen-500) a{text-align:center!important;text-decoration:none!important;text-transform:uppercase!important;letter-spacing:1.5px!important;font-size:13px!important;font-weight:700!important}
 :where(:root:not([data-n19-safe])) section.flex.flex-col.justify-start:has(>div.border-forestGreen-500) a{padding:10px 16px!important}

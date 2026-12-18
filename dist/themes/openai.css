@@ -1,7 +1,7 @@
 html{--n19-cover-top:linear-gradient(to right, #ff157e, #ff4747 50%, #ffa30e);--n19-cover-bottom:linear-gradient(to right, #00e0ff, #328cff 50%, #873cff);--n19-cover:#ff157e;--n19-cover-text:#fff;--n19-text:#050526;--n19-text-2:#6e6e80;--n19-rule:#050526;--n19-card:#fff;--n19-card-shadow:0 8px 24px rgba(5,5,38,.28)}
 html[data-net19-mode="dark"]{--n19-cover:#d4105f;--n19-cover-text:#fff;--n19-text:#f7f7f7;--n19-text-2:#aaa;--n19-rule:#f7f7f7;--n19-card:#1c1c1c;--n19-card-shadow:0 8px 24px rgba(0,0,0,.6)}
 html:root{--radius-md:4px!important;--radius-lg:4px!important;--radius-xl:4px!important;--radius-2xl:4px!important;--cgm-radius-xl:4px!important;--cgm-radius-2xl:4px!important}
-[data-net19-hidden],[data-n19-later],header div:has(>button[aria-label="Open Search"]),header a[href*="chatgpt.com"]{display:none!important}
+:where(:root:not([data-n19-bare])) [data-net19-hidden],[data-net19-hidden]:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) [data-n19-later],[data-n19-later]:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) header div:has(>button[aria-label="Open Search"]),:where(:root:not([data-n19-bare])) header a[href*="chatgpt.com"]{display:none!important}
 .text-nav-header,header nav ul>li>:is(a,button){text-transform:uppercase!important;letter-spacing:.2em!important;font-size:11px!important;font-weight:700!important}
 :where(:root:not([data-n19-safe])) header nav ul{justify-content:flex-end!important}
 html[data-net19-home] header{background:var(--n19-cover-top)!important;color:var(--n19-cover-text)!important}
@@ -21,7 +21,7 @@ html[data-net19-home] header [class*="bg-background"]:not(#header-mobile-drawer-
 [data-net19-cover] .rounded-md{box-shadow:var(--n19-card-shadow)!important}
 :where(:root:not([data-n19-safe])) [data-net19-cover] .rounded-md,[data-net19-cover]:where(:root:not([data-n19-safe])) .rounded-md{overflow:hidden!important}
 [data-net19-cover] .rounded-md img,[data-net19-cover] .rounded-md video{border-radius:0!important}
-[data-net19-cover] .absolute.inset-s-0.top-0{display:none!important}
+:where(:root:not([data-n19-bare])) [data-net19-cover] div.absolute.inset-s-0.top-0:not(:has(video,img,picture)),[data-net19-cover]:where(:root:not([data-n19-bare])) div.absolute.inset-s-0.top-0:not(:has(video,img,picture)){display:none!important}
 [data-net19-cover] .text-h2{font-size:30px!important;line-height:1.25!important;font-weight:400!important;letter-spacing:0!important}
 [data-net19-cover] .text-h5{font-size:15px!important;line-height:1.35!important;font-weight:700!important;letter-spacing:.01em!important}
 [class*="rounded-[2.5rem]"],[class*="rounded-full"].text-cta,a.text-cta,button.text-cta{border-radius:4px!important}
@@ -36,4 +36,4 @@ main h1,main h2{font-weight:400!important;letter-spacing:-.01em!important}
 html[data-net19-home] body{background-image:var(--n19-cover-top)!important;background-size:100% 128px!important;background-repeat:no-repeat!important}
 :where(:root:not([data-n19-safe])) header div:has(>nav ul[data-n19-nav]){flex:1 1 auto!important;justify-content:flex-end!important}
 :where(:root:not([data-n19-safe])) header nav:has(ul[data-n19-nav]){margin-left:auto!important}
-header div:has(>button[aria-label="Close Search"]),header [class*="top-header-h"]:not(#header-mobile-drawer-panel){display:none!important}
+:where(:root:not([data-n19-bare])) header div:has(>button[aria-label="Close Search"]),:where(:root:not([data-n19-bare])) header [class*="top-header-h"]:not(#header-mobile-drawer-panel){display:none!important}

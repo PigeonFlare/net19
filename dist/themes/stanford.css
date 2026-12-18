@@ -5,7 +5,7 @@ header>.bg-bg-knockout-brand{background:var(--n19-cardinal)!important}
 header .bg-bg-knockout-brand-strong{background:var(--n19-cardinal)!important}
 :where(:root:not([data-n19-safe])) header .bg-bg-knockout-brand-strong{height:48px!important}
 :where(:root:not([data-n19-safe])) header .bg-bg-knockout-brand-strong>nav{height:48px!important;padding-top:0!important;padding-bottom:0!important}
-header .bg-bg-knockout-brand-strong #impact-nav-heading,header .bg-bg-knockout-brand-strong #impact-nav-heading+ul{display:none!important}
+:where(:root:not([data-n19-bare])) header .bg-bg-knockout-brand-strong #impact-nav-heading,:where(:root:not([data-n19-bare])) header .bg-bg-knockout-brand-strong #impact-nav-heading+ul{display:none!important}
 header .bg-bg-knockout-brand-strong form{background:transparent!important;border:0!important;border-bottom:1px solid var(--n19-field-line)!important;border-radius:0!important}
 :where(:root:not([data-n19-safe])) header .bg-bg-knockout-brand-strong form{height:30px!important}
 header .bg-bg-knockout-brand-strong form :is(input,button){border-radius:0!important;border:0!important}
@@ -23,10 +23,10 @@ header nav.main-nav>ul>li>:is(button,a):hover{color:var(--n19-nav-hover)!importa
 header nav.main-nav>ul>li>:is(button,a) svg{color:currentColor!important;fill:currentColor!important}
 main :is(img,picture,figure,video){border-radius:0!important}
 main a[class*="rounded"],main button[class*="rounded"]{border-radius:0!important}
-main#main-content>div:not([class]):has(>section.cc){display:none!important}
+:where(:root:not([data-n19-bare])) main#main-content>div:not([class]):has(>section.cc){display:none!important}
 main#main-content>div.bg-bg-subtle :is(form,div,input,button){border-radius:0!important}
-[data-n19-post2019]{display:none!important}
-footer li:has(>a:is([href*="linkedin.com"],[href*="news.stanford.edu/subscribe"],[href*="podcasts.apple.com"],[href="https://alumni.stanford.edu"],[href*="openfacultypositions"],[href*="careered.stanford.edu"],[href*="sustainability.stanford.edu"],[href="/athletics"])){display:none!important}
+:where(:root:not([data-n19-bare])) [data-n19-post2019],[data-n19-post2019]:where(:root:not([data-n19-bare])){display:none!important}
+:where(:root:not([data-n19-bare])) footer li:has(>a:is([href*="linkedin.com"],[href*="news.stanford.edu/subscribe"],[href*="podcasts.apple.com"],[href="https://alumni.stanford.edu"],[href*="openfacultypositions"],[href*="careered.stanford.edu"],[href*="sustainability.stanford.edu"],[href="/athletics"])){display:none!important}
 footer nav>h2{text-transform:uppercase!important;font-weight:700!important;color:var(--n19-cardinal)!important;letter-spacing:0!important}
 html[data-net19-mode="dark"] footer nav>h2{color:#f4795b!important}
 :where(:root:not([data-n19-safe])) header .bg-bg-knockout-brand-strong>nav{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-end!important}

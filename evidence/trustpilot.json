@@ -338,6 +338,14 @@
     "review-a201911c"
    ],
    "note": "required: hero search"
+  },
+  {
+   "match": "^(Had a great experience\\?|Not so great\\?|Looking to grow your business\\?|Our new Trust Report)$",
+   "in2019": false,
+   "evidence": [
+    "2019 home had no review prompt bar, business promo or Trust Report card (home-a201903)"
+   ],
+   "action": "hidden (CSS by link target)"
   }
  ]
 }

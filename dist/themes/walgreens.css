@@ -16,7 +16,7 @@ section.promo-contain :is(a,span,strong){color:var(--n19-strip-text)!important;f
 :where(:root:not([data-n19-safe])) .nav__main,.nav__main:where(:root:not([data-n19-safe])),:where(:root:not([data-n19-safe])) .nav__main-container,.nav__main-container:where(:root:not([data-n19-safe])){height:46px!important}
 .nav__main-container>li>:is(a,button),.nav__main-container>li>:is(a,button) span,.default-dropdown.menu-dropdown>*>:is(a,span),.default-dropdown.menu-dropdown a.dropdown__title{color:var(--n19-band-text)!important;font-weight:400!important;font-size:17px!important}
 :where(:root:not([data-n19-safe])) .nav__main-container>li>:is(a,button),.nav__main-container:where(:root:not([data-n19-safe]))>li>:is(a,button){height:46px!important;padding:0 14px!important;align-items:center!important}
-.nav__main-container>li>:is(a,button) :is(svg,img,.icon){display:none!important}
+:where(:root:not([data-n19-bare])) .nav__main-container>li>:is(a,button) :is(svg,img,.icon),.nav__main-container:where(:root:not([data-n19-bare]))>li>:is(a,button) :is(svg,img,.icon){display:none!important}
 .default-dropdown.menu-dropdown a:hover{text-decoration:underline!important;background:transparent!important}
 .nav__main-container>li:is(:hover,:focus-within){background:var(--n19-tile)!important}
 .nav__main-container>li:is(:hover,:focus-within)>:is(a,button),.nav__main-container>li:is(:hover,:focus-within)>:is(a,button) span{color:var(--n19-link)!important}
@@ -27,10 +27,10 @@ main .card__basic{border:1px solid var(--n19-tile-line)!important;background-col
 main h2,main h3{font-family:var(--n19-font)!important;font-weight:400!important;color:var(--n19-text)}
 main a:not([class*="btn"]):not(.card):not(.wag-card):not(.quicklinkcardv1){color:var(--n19-link)}
 main [class*="btn"],main button{border-radius:3px!important}
-#at_close_alert,div#grid-hide:has(a[id^="health-pills-tile"]),#menu-financial-services,#menu-immunizations,#menu-language-switcher,[id^="vaccinations-tile"]{display:none!important}
+:where(:root:not([data-n19-bare])) #at_close_alert,#at_close_alert:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) div#grid-hide:has(a[id^="health-pills-tile"]),:where(:root:not([data-n19-bare])) #menu-financial-services,#menu-financial-services:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) #menu-immunizations,#menu-immunizations:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) #menu-language-switcher,#menu-language-switcher:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) [id^="vaccinations-tile"],[id^="vaccinations-tile"]:where(:root:not([data-n19-bare])){display:none!important}
 .nav__top-container form input,.nav__top-container form input::placeholder{font-family:var(--n19-font)!important}
 :where(:root:not([data-n19-safe])) .nav__main-container,.nav__main-container:where(:root:not([data-n19-safe])){justify-content:center!important}
-#menu-holiday-quick-link{display:none!important}
+:where(:root:not([data-n19-bare])) #menu-holiday-quick-link,#menu-holiday-quick-link:where(:root:not([data-n19-bare])){display:none!important}
 .nav__main .nav__main-container>li>:is(a,button) :is(span,strong),.nav__main .nav__main-container>li>:is(a,button){font-size:17px!important;font-weight:400!important}
 :where(:root:not([data-n19-safe])) .nav__main .nav__main-container>li>:is(a,button),.nav__main:where(:root:not([data-n19-safe])) .nav__main-container>li>:is(a,button){padding:0 16px!important}
 :where(:root:not([data-n19-safe])) main .link__caret .icon:has(>svg){overflow:visible!important}

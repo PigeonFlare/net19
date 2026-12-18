@@ -246,6 +246,50 @@ test('a theme that stops fitting a redesigned page steps back to its safe layer,
   await expect(html).not.toHaveAttribute('data-n19-safe', /.*/);
 });
 
+test('the mode comes back when a site\'s framework rewrites the attributes of <html>', async () => {
+  const page = await open('https://www.youtube.com/');
+  const html = page.locator('html');
+  await expect(html).toHaveAttribute('data-net19-mode', 'dark');
+  await expect(html).toHaveAttribute('data-net19-recolor', 'dark');
+  await page.evaluate(() => { for (const a of [...document.documentElement.attributes]) document.documentElement.removeAttribute(a.name); });
+  await expect(html).toHaveAttribute('data-net19-mode', 'dark');
+  await expect(html).toHaveAttribute('data-net19-recolor', 'dark');
+});
+
+const OVERHIDDEN = `<!doctype html><html><head><meta charset="utf-8"><title>Shelf</title></head><body><header><a href="/">Home</a></header>` +
+  `<ytd-reel-shelf-renderer id="feed">${Array.from({ length: 40 }, (_, i) => `<p><a href="/v${i}">Video ${i}</a></p>`).join('')}</ytd-reel-shelf-renderer><main><p><a href="/about">About</a></p></main></body></html>`;
+
+test('a theme whose hiding rules swallow most of a redesigned page gives the whole page back, in its colors, and remembers it', async () => {
+  await context.route('https://www.youtube.com/swallowed', route => route.fulfill({ contentType: 'text/html', body: OVERHIDDEN }));
+  const page = await open('https://www.youtube.com/swallowed');
+  const html = page.locator('html');
+  await expect(page.locator('#feed')).toBeHidden();
+  await page.evaluate(() => document.dispatchEvent(new CustomEvent('net19-fit-check')));
+  await expect(html).toHaveAttribute('data-n19-fit', /^overhidden/);
+  await expect(html).toHaveAttribute('data-n19-bare', '');
+  await expect(html).toHaveAttribute('data-n19-safe', '');
+  await expect(page.locator('#feed a').first()).toBeVisible();
+  await expect(html).toHaveAttribute('data-net19-mode', /^(light|dark)$/);
+  await expect.poll(fitRecords).toEqual(['youtube.com/swallowed']);
+  await page.reload();
+  await expect(html).toHaveAttribute('data-n19-bare', '');
+  await expect(page.locator('#feed a').first()).toBeVisible();
+});
+
+const LOGIN = `<!doctype html><html><head><meta charset="utf-8"><title>Log in</title></head><body><div id="row"><div id="art"><img src="/photo.jpg" width="300" height="200"></div>` +
+  `<div><div><form id="login_form"><div><div><input name="email"></div><div><input name="pass" type="password"></div><div><a href="/reg/">Create new account</a></div></div></form></div></div></div></body></html>`;
+
+test('a theme that cannot find the page structure it reshapes steps back to its safe layer by itself', async () => {
+  await context.route('https://www.facebook.com/', route => route.fulfill({ contentType: 'text/html', body: LOGIN }));
+  await context.route('https://www.facebook.com/photo.jpg', route => route.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200"/>' }));
+  const page = await open('https://www.facebook.com/');
+  const html = page.locator('html');
+  await expect(html).toHaveAttribute('data-net19-mode', /^(light|dark)$/);
+  await expect(html).toHaveAttribute('data-n19-safe', '', { timeout: 10000 });
+  await expect(html).toHaveAttribute('data-n19-fit', /^unfit .* misfit/, { timeout: 10000 });
+  await expect.poll(fitRecords).toEqual(['facebook.com/*']);
+});
+
 test('on a phone-sized or touch-only screen, layout rules step aside while colors and hidden features stay; a wide window gets them back', async () => {
   const page = await context.newPage();
   await page.setViewportSize({ width: 390, height: 800 });
@@ -269,7 +313,6 @@ test('switching net19 off removes every script and rule', async () => {
   await ui.getByLabel('net19', { exact: true }).uncheck();
   await expect.poll(scripts).toEqual([]);
   expect(await worker.evaluate(async () => (await chrome.declarativeNetRequest.getDynamicRules()).length)).toBe(0);
-  await site.reload();
   await expect(site.locator('html')).not.toHaveAttribute('data-net19-mode', /.*/);
   expect((await open('https://en.wikipedia.org/wiki/Cat')).url()).toBe('https://en.wikipedia.org/wiki/Cat');
 });

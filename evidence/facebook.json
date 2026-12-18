@@ -181,6 +181,14 @@
         "Reels 2021 (US), Meta AI 2023, Feeds tab 2022"
       ],
       "action": "hidden"
+    },
+    {
+      "match": "^(Logged in on your phone\\?|Scan the QR code with your phone.s camera and enter this code to log in\\.)$",
+      "in2019": false,
+      "evidence": [
+        "absent from the s1/s2 landing; QR login pane added to the login page in 2026"
+      ],
+      "action": "hidden (QR pane in the landing's banner column)"
     }
   ]
 }

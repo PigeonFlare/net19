@@ -5,7 +5,7 @@ body.customer-facing,body.customer-facing :is(h1,h2,h3,h4,p,a,button,input,span,
 body.customer-facing header:is(.LargeHeader,.SmallHeader){background:var(--n19-bar)!important;border-bottom:1px solid var(--n19-bar-line)!important;box-shadow:none!important}
 :where(:root:not([data-n19-safe])) [data-n19-rf="logo"],[data-n19-rf="logo"]:where(:root:not([data-n19-safe])){display:inline-block!important;width:118px!important;height:30px!important}
 [data-n19-rf="logo"]{background:var(--n19-logo) 0 50% / contain no-repeat!important}
-[data-n19-rf="logo"]>svg{visibility:hidden!important}
+:where(:root:not([data-n19-bare])) [data-n19-rf="logo"]>svg,[data-n19-rf="logo"]:where(:root:not([data-n19-bare]))>svg{visibility:hidden!important}
 body.customer-facing header:is(.LargeHeader,.SmallHeader) a.dropdownWidget{color:var(--n19-text)!important;font-size:14px!important;font-weight:400!important}
 body.customer-facing header:is(.LargeHeader,.SmallHeader) a.dropdownWidget:hover{color:var(--n19-red)!important}
 body.customer-facing .combinedLoginLinkWrapper .bp-Button.headerMenuButton{background:var(--n19-red)!important;border-color:var(--n19-red)!important;color:var(--n19-red-text)!important;border-radius:4px!important;font-weight:600!important}
@@ -24,5 +24,5 @@ body.customer-facing .SearchTabs .TabBarItem{background:transparent!important;bo
 body.customer-facing .SearchTabs .TabBarItem{color:#fff!important;font-size:16px!important;font-weight:400!important}
 body.customer-facing .SearchTabs .TabBarItem *{color:inherit!important;background:transparent!important;border-color:transparent!important;box-shadow:none!important}
 body.customer-facing .SearchTabs .TabBarItem:is([aria-selected="true"],.TabBarItem--selected,[class*="selected"]){font-weight:600!important;box-shadow:inset 0 -2px 0 #fff!important}
-.Flyout__container:has(.ai-search-tagline),.Flyout:has(.ai-search-tagline){display:none!important}
+:where(:root:not([data-n19-bare])) .Flyout__container:has(.ai-search-tagline),.Flyout__container:has(.ai-search-tagline):where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) .Flyout:has(.ai-search-tagline),.Flyout:has(.ai-search-tagline):where(:root:not([data-n19-bare])){display:none!important}
 body.customer-facing header:is(.LargeHeader,.SmallHeader) a:not(.bp-Button):not(.dropdownWidget):not([data-n19-rf]){color:var(--n19-text)!important;font-size:14px!important}

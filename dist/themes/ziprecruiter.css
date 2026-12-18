@@ -24,7 +24,7 @@ section.bg-\[\#F2F4F4\]{background:var(--n19-strip)!important}
 .xl\:bg-black p.text-\[21px\],section p.text-\[21px\]{font-size:16px!important;line-height:1.5!important}
 section [class*="md:text-[37px]"]{font-size:30px!important}
 .xl\:bg-black .text-green{color:var(--n19-green)!important}
-#main-content+div,[data-n19-post]{display:none!important}
+:where(:root:not([data-n19-bare])) #main-content+div,#main-content:where(:root:not([data-n19-bare]))+div,:where(:root:not([data-n19-bare])) [data-n19-post],[data-n19-post]:where(:root:not([data-n19-bare])){display:none!important}
 section[data-sentry-component="BeSeenFirstSearchBar"]{background:var(--n19-header)!important;border-bottom:1px solid var(--n19-header-edge)!important}
 :where(:root:not([data-n19-safe])) section[data-sentry-component="BeSeenFirstSearchBar"]{padding-top:12px!important;padding-bottom:12px!important;justify-content:flex-start!important;padding-left:72px!important}
 :where(:root:not([data-n19-safe])) section[data-sentry-component="BeSeenFirstSearchBar"] input:not([type="hidden"]){height:34px!important;padding-top:0!important;padding-bottom:0!important}

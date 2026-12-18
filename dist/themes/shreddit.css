@@ -7,7 +7,7 @@ reddit-header-large header,header.v2{background:var(--n19-header)!important;bord
 :where(:root:not([data-n19-safe])) reddit-header-large header nav.h-header-large{height:48px!important}
 :where(:root:not([data-n19-safe])) reddit-header-large{height:49px!important}
 :where(:root:not([data-n19-safe])) a#reddit-logo{position:relative!important;width:95px!important;height:32px!important;gap:0!important}
-a#reddit-logo>*{visibility:hidden!important}
+:where(:root:not([data-n19-bare])) a#reddit-logo>*{visibility:hidden!important}
 a#reddit-logo::before{content:''}
 :where(:root:not([data-n19-safe])) a#reddit-logo::before{position:absolute;left:0;top:0;width:32px;height:32px}
 a#reddit-logo::before{background:url("https://www.redditstatic.com/logo.svg") no-repeat -10.69px -10.69px / 114.3px 53.4px}
@@ -31,13 +31,13 @@ reddit-search-large>form.reddit-search-bar{background:var(--n19-field)!important
 :where(:root:not([data-n19-safe])) reddit-search-large>form.reddit-search-bar{height:36px!important}
 reddit-search-large input[name="q"]{text-align:left!important}
 :where(:root:not([data-n19-safe])) reddit-header-large div.h-\[40px\] reddit-search-large{max-width:600px!important}
-reddit-header-large :is(#advertise-button,a#recap-entrypoint){display:none!important}
-reddit-header-large :is(faceplate-tracker,span,div):has(>#advertise-button){display:none!important}
+:where(:root:not([data-n19-bare])) reddit-header-large :is(#advertise-button,a#recap-entrypoint){display:none!important}
+:where(:root:not([data-n19-bare])) reddit-header-large :is(faceplate-tracker,span,div):has(>#advertise-button){display:none!important}
 reddit-header-large a#create-post{background:transparent!important;border:0!important;border-radius:2px!important}
 :where(:root:not([data-n19-safe])) reddit-header-large a#create-post{padding:0 8px!important;min-width:0!important;gap:0!important}
 reddit-header-large a#create-post :is(span.text-14,span:not(:has(svg)):not(:empty)){font-size:0!important}
 reddit-header-large a#create-post:hover{background:var(--n19-hover)!important}
-#left-sidebar-container,flex-left-nav-container,flex-left-nav,#flex-nav-buttons,#flex-left-nav-container{display:none!important}
+:where(:root:not([data-n19-bare])) #left-sidebar-container,#left-sidebar-container:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) flex-left-nav-container,:where(:root:not([data-n19-bare])) flex-left-nav,:where(:root:not([data-n19-bare])) #flex-nav-buttons,#flex-nav-buttons:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) #flex-left-nav-container,#flex-left-nav-container:where(:root:not([data-n19-bare])){display:none!important}
 :where(:root:not([data-n19-safe])) .grid-container,.grid-container:where(:root:not([data-n19-safe])){grid-template-columns:minmax(0, 1fr)!important}
 :where(:root:not([data-n19-safe])) .grid-container>#subgrid-container,.grid-container:where(:root:not([data-n19-safe]))>#subgrid-container,:where(:root:not([data-n19-safe])) #subgrid-container,#subgrid-container:where(:root:not([data-n19-safe])){grid-column:1 / -1!important;margin:0 auto!important;width:100%!important;max-width:1032px!important;padding:20px 24px 0!important;box-sizing:border-box!important}
 :where(:root:not([data-n19-safe])) #subgrid-container .main-container,#subgrid-container:where(:root:not([data-n19-safe])) .main-container{display:flex!important;gap:24px!important;justify-content:center!important;align-items:flex-start!important}
@@ -50,7 +50,7 @@ reddit-header-large a#create-post:hover{background:var(--n19-hover)!important}
 :where(:root:not([data-n19-safe])) #subgrid-container .main-container:has(>main shreddit-post[view-context="CommentsPage"]) main#main-content,#subgrid-container:where(:root:not([data-n19-safe])) .main-container:has(>main shreddit-post[view-context="CommentsPage"]) main#main-content{flex:1 1 0!important;width:auto!important;min-width:0!important;max-width:none!important}
 main#main-content>div.my-xs,main#main-content>div.flex:has(>shreddit-sort-dropdown),main#main-content>div:has(>shreddit-async-loader[bundlename="shreddit_sort_dropdown"]){background:var(--n19-card)!important;border:1px solid var(--n19-border)!important;border-radius:4px!important}
 :where(:root:not([data-n19-safe])) main#main-content>div.my-xs,:where(:root:not([data-n19-safe])) main#main-content>div.flex:has(>shreddit-sort-dropdown),:where(:root:not([data-n19-safe])) main#main-content>div:has(>shreddit-async-loader[bundlename="shreddit_sort_dropdown"]){margin:0 0 16px!important;padding:10px 12px!important}
-shreddit-feed>hr,main#main-content>hr,main#main-content shreddit-feed+hr{display:none!important}
+:where(:root:not([data-n19-bare])) shreddit-feed>hr,:where(:root:not([data-n19-bare])) main#main-content>hr,:where(:root:not([data-n19-bare])) main#main-content shreddit-feed+hr{display:none!important}
 :where(:root:not([data-n19-safe])) shreddit-feed>article{margin:0 0 10px!important}
 shreddit-post[view-context="AggregateFeed"],shreddit-post[view-context="SubredditFeed"],shreddit-post[view-context="UserProfileFeed"],shreddit-feed shreddit-post,shreddit-feed shreddit-ad-post{background:var(--n19-card)!important;border:1px solid var(--n19-border)!important;border-radius:4px!important}
 :where(:root:not([data-n19-safe])) shreddit-post[view-context="AggregateFeed"],:where(:root:not([data-n19-safe])) shreddit-post[view-context="SubredditFeed"],:where(:root:not([data-n19-safe])) shreddit-post[view-context="UserProfileFeed"],:where(:root:not([data-n19-safe])) shreddit-feed shreddit-post,:where(:root:not([data-n19-safe])) shreddit-feed shreddit-ad-post{margin:0!important;padding:8px 8px 2px 48px!important;overflow:visible!important}
@@ -80,7 +80,7 @@ shreddit-post[view-context="CommentsPage"]{border:0!important}
 shreddit-post[view-context="CommentsPage"] h1[id^="post-title-"]{font-size:20px!important;line-height:24px!important}
 :where(:root:not([data-n19-safe])) shreddit-post #pdp-credit-bar{padding:0!important;margin:0 0 8px!important}
 :where(:root:not([data-n19-safe])) shreddit-post #pdp-credit-bar>span{gap:4px!important}
-shreddit-post #pdp-credit-bar pdp-back-button{display:none!important}
+:where(:root:not([data-n19-bare])) shreddit-post #pdp-credit-bar pdp-back-button{display:none!important}
 :where(:root:not([data-n19-safe])) shreddit-post #pdp-credit-bar span.avatar,:where(:root:not([data-n19-safe])) shreddit-post #pdp-credit-bar span.avatar :is(div,span[avatar]){width:20px!important;height:20px!important}
 shreddit-post #pdp-credit-bar span.avatar,shreddit-post #pdp-credit-bar span.avatar :is(div,span[avatar]){font-size:20px!important}
 :where(:root:not([data-n19-safe])) shreddit-post #pdp-credit-bar div[role="group"]{flex-direction:row!important;align-items:center!important;gap:4px!important}
@@ -93,12 +93,12 @@ shreddit-post #pdp-credit-bar div[role="group"] [slot="authorName"] [data-n19-po
 :where(:root:not([data-n19-safe])) shreddit-post #pdp-credit-bar div[role="group"] [slot="authorName"] [data-n19-posted]{white-space:pre}
 :where(:root:not([data-n19-safe])) shreddit-post #pdp-credit-bar div[role="group"] faceplate-timeago{order:3}
 :where(:root:not([data-n19-safe])) shreddit-post[view-context="CommentsPage"] [id$="-post-rtjson-content"]{max-height:none!important;overflow:visible!important}
-shreddit-post[view-context="CommentsPage"] :is([id$="-overflow-cover"],.read-more-overflow-cover,button[id$="-read-more-button"]){display:none!important}
+:where(:root:not([data-n19-bare])) shreddit-post[view-context="CommentsPage"] :is([id$="-overflow-cover"],.read-more-overflow-cover,button[id$="-read-more-button"]){display:none!important}
 comment-body-header{background:transparent!important}
 :where(:root:not([data-n19-safe])) comment-body-header{margin-left:48px!important}
 comment-body-header faceplate-textarea-input,shreddit-composer,comment-composer-host{--color-neutral-border:var(--n19-field-border);border-radius:4px!important}
 :where(:root:not([data-n19-safe])) main#main-content>div[id^="comment-tree-content-anchor"]{margin-left:24px!important}
-shreddit-comment [slot="commentAvatar"]{visibility:hidden!important}
+:where(:root:not([data-n19-bare])) shreddit-comment [slot="commentAvatar"]{visibility:hidden!important}
 :where(:root:not([data-n19-safe])) shreddit-comment details>summary{min-height:24px!important}
 shreddit-comment [slot="commentMeta"]{background:transparent!important}
 :where(:root:not([data-n19-safe])) shreddit-comment [slot="commentMeta"]{padding-left:0!important}
@@ -116,7 +116,7 @@ shreddit-comment-action-row :is(button.button,a.button,button[rpl]){background:t
 shreddit-comment-action-row :is(button.button,a.button,button[rpl]):hover{background:var(--n19-hover)!important}
 shreddit-comment-action-row :is(button,a) .rpl-cab--content{color:inherit!important;font-weight:700!important}
 award-button{--color-secondary-plain-weak:var(--n19-action)}
-shreddit-comment-badges :is([data-testid*="achievement"i],[class*="achievement"i],faceplate-hovercard[data-id*="achievement"i]){display:none!important}
+:where(:root:not([data-n19-bare])) shreddit-comment-badges :is([data-testid*="achievement"i],[class*="achievement"i],faceplate-hovercard[data-id*="achievement"i]){display:none!important}
 shreddit-comment faceplate-partial[slot="children"] button,shreddit-comment [slot="more-comments-permalink"] a{color:var(--n19-link)!important;font-weight:700!important;font-size:12px!important}
 #right-sidebar-contents>aside>aside,#right-sidebar-contents>aside>div:is(.bg-neutral-background-weak,.bg-neutral-background),#right-sidebar-container .right-rail-popular-communities{background:var(--n19-card)!important;border:1px solid var(--n19-border)!important;border-radius:4px!important}
 :where(:root:not([data-n19-safe])) #right-sidebar-contents>aside>aside,#right-sidebar-contents:where(:root:not([data-n19-safe]))>aside>aside,:where(:root:not([data-n19-safe])) #right-sidebar-contents>aside>div:is(.bg-neutral-background-weak,.bg-neutral-background),#right-sidebar-contents:where(:root:not([data-n19-safe]))>aside>div:is(.bg-neutral-background-weak,.bg-neutral-background),:where(:root:not([data-n19-safe])) #right-sidebar-container .right-rail-popular-communities,#right-sidebar-container:where(:root:not([data-n19-safe])) .right-rail-popular-communities{overflow:hidden!important}
@@ -152,11 +152,11 @@ reddit-pdp-right-rail-post h3.i18n-list-item-post-title,reddit-pdp-right-rail-po
 #right-sidebar-contents aside.subreddit-right-rail-community-info>div>:is(shreddit-subreddit-header,div.px-md){background:var(--n19-card)!important;border:1px solid var(--n19-border)!important;border-radius:4px!important}
 :where(:root:not([data-n19-safe])) #right-sidebar-contents aside.subreddit-right-rail-community-info>div>:is(shreddit-subreddit-header,div.px-md),#right-sidebar-contents:where(:root:not([data-n19-safe])) aside.subreddit-right-rail-community-info>div>:is(shreddit-subreddit-header,div.px-md){overflow:hidden!important;margin:0 0 16px!important;padding:0 12px 12px!important}
 :where(:root:not([data-n19-safe])) #right-sidebar-contents aside.subreddit-right-rail-community-info>div>shreddit-subreddit-header,#right-sidebar-contents:where(:root:not([data-n19-safe])) aside.subreddit-right-rail-community-info>div>shreddit-subreddit-header{padding:0 0 12px!important}
-#right-sidebar-contents aside.subreddit-right-rail-community-info>div>hr{display:none!important}
+:where(:root:not([data-n19-bare])) #right-sidebar-contents aside.subreddit-right-rail-community-info>div>hr,#right-sidebar-contents:where(:root:not([data-n19-bare])) aside.subreddit-right-rail-community-info>div>hr{display:none!important}
 #right-sidebar-contents aside.subreddit-right-rail-community-info div.px-md>div.mb-sm:has(>h2){background:var(--n19-strip)!important}
 :where(:root:not([data-n19-safe])) #right-sidebar-contents aside.subreddit-right-rail-community-info div.px-md>div.mb-sm:has(>h2),#right-sidebar-contents:where(:root:not([data-n19-safe])) aside.subreddit-right-rail-community-info div.px-md>div.mb-sm:has(>h2){margin:0 -12px 12px!important;padding:0 12px!important;height:34px!important}
 #right-sidebar-contents aside.subreddit-right-rail-community-info div.px-md>div.mb-sm>h2,#right-sidebar-contents aside.subreddit-right-rail-community-info div.px-md>div.mb-sm>h2 *{color:#fff!important;font-size:10px!important;font-weight:700!important;letter-spacing:.5px!important}
-create-post-entry-point-wrapper{display:none!important}
+:where(:root:not([data-n19-bare])) create-post-entry-point-wrapper{display:none!important}
 shreddit-subreddit-header-buttons button,shreddit-join-button button{border-radius:4px!important;text-transform:uppercase!important;font-size:12px!important;font-weight:700!important;letter-spacing:.5px!important}
 .grid-container,shreddit-post,shreddit-ad-post{--ab-award-count:none!important;--ab-repost-display:none!important}
 :where(:root:not([data-n19-safe])) shreddit-post[view-type="cardView"]>a[slot="title"]{margin:0!important;display:inline!important}
@@ -174,11 +174,11 @@ shreddit-post[view-type="cardView"] shreddit-post-flair[slot="post-flair"] a{lin
 :where(:root:not([data-n19-safe])) shreddit-post[view-type="cardView"] shreddit-post-flair[slot="post-flair"] a>span{margin:0!important;top:0!important}
 :where(:root:not([data-n19-safe])) shreddit-post[view-type="cardView"] div:has(>div>a.post-link){margin:8px 0!important}
 :where(:root:not([data-n19-safe])) shreddit-post[view-type="cardView"]{padding-bottom:0!important}
-#answers-suggested-queries-pdp,aside[aria-label="People also ask about section"],#right-rail-experience-root{display:none!important}
-community-highlight-carousel,shreddit-community-highlights,[id="community-highlights"],achievements-progress-toast,[class*="floating-translation"],shreddit-translation-toggle,translation-toggle{display:none!important}
+:where(:root:not([data-n19-bare])) #answers-suggested-queries-pdp,#answers-suggested-queries-pdp:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) aside[aria-label="People also ask about section"],:where(:root:not([data-n19-bare])) #right-rail-experience-root,#right-rail-experience-root:where(:root:not([data-n19-bare])){display:none!important}
+:where(:root:not([data-n19-bare])) community-highlight-carousel,:where(:root:not([data-n19-bare])) shreddit-community-highlights,:where(:root:not([data-n19-bare])) [id="community-highlights"],[id="community-highlights"]:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) achievements-progress-toast,:where(:root:not([data-n19-bare])) [class*="floating-translation"],[class*="floating-translation"]:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) shreddit-translation-toggle,:where(:root:not([data-n19-bare])) translation-toggle{display:none!important}
 html[data-net19-mode="dark"]{--n19-tip:#fff}
 rpl-tooltip>[slot="content"],rpl-tooltip>[slot="shortcut"]{background:var(--n19-tip)!important}
-[data-net19-hidden]{display:none!important}
+:where(:root:not([data-n19-bare])) [data-net19-hidden],[data-net19-hidden]:where(:root:not([data-n19-bare])){display:none!important}
 shreddit-app :is(a,button).button:not(.icon):not([class~="rounded-full"]),shreddit-app :is(a,button)[class~="button"]:not([class~="icon"]){border-radius:4px!important}
 shreddit-app :is([class~="rounded-4"],[class~="xs:rounded-4"],[class~="rounded-2"],[class~="xs:rounded-2"],[class~="rounded-3"]){border-radius:4px!important}
 .community-banner{border-radius:0!important}
@@ -201,7 +201,7 @@ shreddit-app :is(faceplate-tabgroup,[role="tablist"]) :is(a,button)[class~="butt
 :where(:root:not([data-n19-safe])) [data-n19-feeds]>button>[data-n19-feed-label],[data-n19-feeds]:where(:root:not([data-n19-safe]))>button>[data-n19-feed-label]{white-space:nowrap}
 :where(:root:not([data-n19-safe])) [data-n19-feeds]>button>[data-n19-caret],[data-n19-feeds]:where(:root:not([data-n19-safe]))>button>[data-n19-caret]{flex:0 0 20px;display:flex;align-items:center;justify-content:center}
 [data-n19-feeds]>button>[data-n19-caret]{color:var(--n19-action)}
-[data-n19-feeds]>[data-n19-menu]{display:none}
+:where(:root:not([data-n19-bare])) [data-n19-feeds]>[data-n19-menu],[data-n19-feeds]:where(:root:not([data-n19-bare]))>[data-n19-menu]{display:none}
 :where(:root:not([data-n19-safe])) [data-n19-feeds]>[data-n19-menu],[data-n19-feeds]:where(:root:not([data-n19-safe]))>[data-n19-menu]{position:absolute;top:40px;left:0;width:270px;box-sizing:border-box;padding:4px 0 8px}
 [data-n19-feeds]>[data-n19-menu]{background:var(--n19-card);border:1px solid var(--n19-field-border);border-radius:0 0 4px 4px;box-shadow:0 2px 4px rgba(0,0,0,.1)}
 :where(:root:not([data-n19-safe])) [data-n19-feeds]>[data-n19-menu],[data-n19-feeds]:where(:root:not([data-n19-safe]))>[data-n19-menu]{z-index:10}
@@ -243,8 +243,8 @@ shreddit-async-loader[bundlename="shreddit_sort_dropdown"]>div>shreddit-layout-e
 :where(:root:not([data-n19-safe])) shreddit-async-loader[bundlename="shreddit_sort_dropdown"]>div>[data-n19-bar-label="sort"]{order:-1!important}
 :where(:root:not([data-n19-safe])) [data-n19-heading],[data-n19-heading]:where(:root:not([data-n19-safe])){margin:0 0 10px 2px}
 [data-n19-heading]{color:var(--n19-text);font:500 14px/18px var(--n19-font)}
-shreddit-app :is(button[data-testid="community-status-trigger"],rpl-hovercard:has(>button[data-testid="community-status-trigger"])){display:none!important}
-auth-flow-google-one-tap-prompt{display:none!important}
+:where(:root:not([data-n19-bare])) shreddit-app :is(button[data-testid="community-status-trigger"],rpl-hovercard:has(>button[data-testid="community-status-trigger"])){display:none!important}
+:where(:root:not([data-n19-bare])) auth-flow-google-one-tap-prompt{display:none!important}
 :where(:root:not([data-n19-safe])) #right-sidebar-container .legal-links ul,#right-sidebar-container:where(:root:not([data-n19-safe])) .legal-links ul{display:flex!important;flex-wrap:wrap!important;gap:4px 12px!important}
 :where(:root:not([data-n19-safe])) #right-sidebar-container .legal-links li,#right-sidebar-container:where(:root:not([data-n19-safe])) .legal-links li{white-space:nowrap!important}
 #right-sidebar-container .legal-links li :is(a,span){color:var(--n19-text)!important;font:400 12px/16px var(--n19-font)!important}
@@ -313,7 +313,7 @@ shreddit-feed shreddit-profile-comment{background:var(--n19-card)!important;bord
 shreddit-feed shreddit-profile-comment:hover{border-color:var(--n19-border-hover)!important}
 shreddit-feed shreddit-profile-comment>div{border-radius:0!important}
 shreddit-feed shreddit-profile-comment>div:hover{background:transparent!important}
-main#main-content shreddit-feed>hr,main#main-content faceplate-batch>hr,main#main-content>div>div>hr{display:none!important}
+:where(:root:not([data-n19-bare])) main#main-content shreddit-feed>hr,:where(:root:not([data-n19-bare])) main#main-content faceplate-batch>hr,:where(:root:not([data-n19-bare])) main#main-content>div>div>hr{display:none!important}
 :where(:root:not([data-n19-safe])) #right-sidebar-contents aside[aria-label="Profile information"],#right-sidebar-contents:where(:root:not([data-n19-safe])) aside[aria-label="Profile information"]{margin-top:0!important}
 #right-sidebar-contents aside[aria-label="Profile information"]{background:var(--n19-card)!important;border:1px solid var(--n19-border)!important;border-radius:4px!important}
 :where(:root:not([data-n19-safe])) #right-sidebar-contents aside[aria-label="Profile information"],#right-sidebar-contents:where(:root:not([data-n19-safe])) aside[aria-label="Profile information"]{overflow:hidden!important}
@@ -339,7 +339,7 @@ auth-flow-modal [slot="primaryButton"] button[disabled],auth-flow-modal [slot="p
 auth-flow-modal [slot="primaryButton"] button *{color:inherit!important}
 :where(:root:not([data-n19-safe])) [data-testid="search-results-sidebar"] [data-testid="search-subreddit-desc-text"],[data-testid="search-results-sidebar"]:where(:root:not([data-n19-safe])) [data-testid="search-subreddit-desc-text"]{display:block!important;-webkit-line-clamp:none!important;line-clamp:none!important;white-space:nowrap!important;overflow:hidden!important}
 [data-testid="search-results-sidebar"] [data-testid="search-subreddit-desc-text"]{text-overflow:ellipsis!important}
-shreddit-comment .comment-action-row-hl{display:none!important}
+:where(:root:not([data-n19-bare])) shreddit-comment .comment-action-row-hl{display:none!important}
 #subgrid-container main#main-content>div:has(>shreddit-async-loader[bundlename="shreddit_sort_dropdown"])::before,.masthead.search-results-navigation-masthead-desktop::before,search-results-page-tabs div[slot="filters"]::before{content:''}
 :where(:root:not([data-n19-safe])) #subgrid-container main#main-content>div:has(>shreddit-async-loader[bundlename="shreddit_sort_dropdown"])::before,#subgrid-container:where(:root:not([data-n19-safe])) main#main-content>div:has(>shreddit-async-loader[bundlename="shreddit_sort_dropdown"])::before,:where(:root:not([data-n19-safe])) .masthead.search-results-navigation-masthead-desktop::before,.masthead.search-results-navigation-masthead-desktop:where(:root:not([data-n19-safe]))::before,:where(:root:not([data-n19-safe])) search-results-page-tabs div[slot="filters"]::before{position:absolute;top:0;bottom:var(--n19-band-extra, 0px);left:-100vmax;right:-100vmax}
 #subgrid-container main#main-content>div:has(>shreddit-async-loader[bundlename="shreddit_sort_dropdown"])::before,.masthead.search-results-navigation-masthead-desktop::before,search-results-page-tabs div[slot="filters"]::before{background:var(--n19-card)}
@@ -373,23 +373,23 @@ aside.subreddit-right-rail-community-info faceplate-tracker[noun="menu_click"]>a
 [data-n19-premium-button]{border-radius:4px;background:#ff4500;color:#fff;font:700 12px/28px var(--n19-font);letter-spacing:.5px;text-transform:uppercase}
 :where(:root:not([data-n19-safe])) #pdp-right-rail-after-answers,#pdp-right-rail-after-answers:where(:root:not([data-n19-safe])){display:flex!important;flex-direction:column!important}
 :where(:root:not([data-n19-safe])) #pdp-right-rail-after-answers>aside[aria-label="Community information"],#pdp-right-rail-after-answers:where(:root:not([data-n19-safe]))>aside[aria-label="Community information"]{order:-1!important;margin:0 0 16px!important}
-[id^="feed-post-credit-bar"] [slot="authorName"] :is(span[avatar],.snoovatar){display:none!important}
+:where(:root:not([data-n19-bare])) [id^="feed-post-credit-bar"] [slot="authorName"] :is(span[avatar],.snoovatar),[id^="feed-post-credit-bar"]:where(:root:not([data-n19-bare])) [slot="authorName"] :is(span[avatar],.snoovatar){display:none!important}
 [id^="feed-post-credit-bar"] [slot="authorName"] a{font-weight:400!important;color:var(--n19-meta)!important}
-[id^="feed-post-credit-bar"]>[data-n19-posted]+[slot="authorName"]~.created-separator{display:none!important}
+:where(:root:not([data-n19-bare])) [id^="feed-post-credit-bar"]>[data-n19-posted]+[slot="authorName"]~.created-separator,[id^="feed-post-credit-bar"]:where(:root:not([data-n19-bare]))>[data-n19-posted]+[slot="authorName"]~.created-separator{display:none!important}
 :where(:root:not([data-n19-safe])) main#main-content search-telemetry-tracker>div[data-testid^="search-post"] a.absolute.inset-0{z-index:0!important}
 :where(:root:not([data-n19-safe])) main#main-content search-telemetry-tracker>div[data-testid^="search-post"] :is(a[data-testid="post-title-text"],a[id^="search-post-title"]){position:relative!important;z-index:1!important}
 :where(:root:not([data-n19-safe])) :is(shreddit-comments-page-ad,shreddit-ad-post) .promoted-name-container>*,:is(shreddit-comments-page-ad,shreddit-ad-post):where(:root:not([data-n19-safe])) .promoted-name-container>*{flex-shrink:0!important}
 :where(:root:not([data-n19-safe])) reddit-pdp-right-rail-post h3{display:block!important;overflow:visible!important}
 reddit-pdp-right-rail-post h3{font-size:14px!important;line-height:18px!important}
 :where(:root:not([data-n19-safe])) reddit-pdp-right-rail-post h3{max-height:none!important;-webkit-line-clamp:none!important;line-clamp:none!important}
-[data-n19-later]{display:none!important}
+:where(:root:not([data-n19-bare])) [data-n19-later],[data-n19-later]:where(:root:not([data-n19-bare])){display:none!important}
 :where(:root:not([data-n19-safe])) shreddit-feed>article:has(>:is(shreddit-post[view-type="compactView"],shreddit-ad-post[data-n19-classic])),:where(:root:not([data-n19-safe])) shreddit-feed>article:has(>shreddit-ad-post){margin:0!important}
 :where(:root:not([data-n19-safe])) shreddit-feed :is(shreddit-post[view-type="compactView"],shreddit-ad-post[data-n19-classic]){position:relative!important;margin:0 0 -1px!important}
 shreddit-feed :is(shreddit-post[view-type="compactView"],shreddit-ad-post[data-n19-classic]){border-radius:0!important}
 :where(:root:not([data-n19-safe])) shreddit-feed :is(shreddit-post[view-type="compactView"],shreddit-ad-post[data-n19-classic]){padding:8px 8px 0 48px!important}
 :where(:root:not([data-n19-safe])) shreddit-feed :is(shreddit-post[view-type="compactView"],shreddit-ad-post[data-n19-classic]):hover{position:relative!important;z-index:1!important}
 shreddit-feed>article:first-of-type>:is(shreddit-post[view-type="compactView"],shreddit-ad-post[data-n19-classic]){border-radius:4px 4px 0 0!important}
-:is(shreddit-post[view-type="compactView"],shreddit-ad-post[data-n19-classic]) shreddit-join-button{display:none!important}
+:where(:root:not([data-n19-bare])) :is(shreddit-post[view-type="compactView"],shreddit-ad-post[data-n19-classic]) shreddit-join-button,:is(shreddit-post[view-type="compactView"],shreddit-ad-post[data-n19-classic]):where(:root:not([data-n19-bare])) shreddit-join-button{display:none!important}
 :where(:root:not([data-n19-safe])) :is(shreddit-post[view-type="compactView"],shreddit-ad-post[data-n19-classic]) [data-testid="post-thumbnail"],:is(shreddit-post[view-type="compactView"],shreddit-ad-post[data-n19-classic]):where(:root:not([data-n19-safe])) [data-testid="post-thumbnail"]{width:96px!important;height:72px!important}
 :is(shreddit-post[view-type="compactView"],shreddit-ad-post[data-n19-classic]) [data-testid="post-thumbnail"]{border-radius:4px!important}
 :where(:root:not([data-n19-safe])) :is(shreddit-post[view-type="compactView"],shreddit-ad-post[data-n19-classic]) [data-testid="post-thumbnail"],:is(shreddit-post[view-type="compactView"],shreddit-ad-post[data-n19-classic]):where(:root:not([data-n19-safe])) [data-testid="post-thumbnail"]{margin:0!important}
@@ -407,13 +407,13 @@ shreddit-feed>article:first-of-type>:is(shreddit-post[view-type="compactView"],s
 :where(:root:not([data-n19-safe])) :is(shreddit-post,shreddit-ad-post) [slot="credit-bar"] a[data-testid="subreddit-name"] :is(span[avatar],span[avatar]>span,img),:is(shreddit-post,shreddit-ad-post):where(:root:not([data-n19-safe])) [slot="credit-bar"] a[data-testid="subreddit-name"] :is(span[avatar],span[avatar]>span,img){overflow:hidden!important}
 shreddit-feed :is(shreddit-post[view-type="compactView"],shreddit-ad-post[data-n19-classic]),shreddit-feed :is(shreddit-post[view-type="compactView"],shreddit-ad-post[data-n19-classic]):hover{background:var(--n19-card)!important;box-shadow:inset 40px 0 0 var(--n19-vote)!important}
 [id^="feed-post-credit-bar"] [slot="authorName"] a *{font-weight:400!important;color:inherit!important}
-[id^="feed-post-credit-bar"]:not(:has(a[data-testid="subreddit-name"]))>.created-separator{display:none!important}
+:where(:root:not([data-n19-bare])) [id^="feed-post-credit-bar"]:not(:has(a[data-testid="subreddit-name"]))>.created-separator,[id^="feed-post-credit-bar"]:not(:has(a[data-testid="subreddit-name"])):where(:root:not([data-n19-bare]))>.created-separator{display:none!important}
 [id^="feed-post-credit-bar"]>[data-n19-posted]{color:var(--n19-meta)!important;font-size:12px!important}
 shreddit-ad-post[data-n19-classic] [slot="title"] .headline{font-size:16px!important;line-height:20px!important;font-weight:500!important}
 :where(:root:not([data-n19-safe])) shreddit-ad-post[data-n19-classic] [slot="thumbnail"] :is(img,video){width:96px!important;height:72px!important}
 shreddit-ad-post[data-n19-classic] [slot="thumbnail"] :is(img,video){object-fit:cover!important;border-radius:4px!important}
 html[data-net19-mode="dark"]{--n19-tab-text:var(--n19-text);--n19-action-key:var(--n19-blue)}
-.masthead.subreddit-feed-masthead{display:none!important}
+:where(:root:not([data-n19-bare])) .masthead.subreddit-feed-masthead,.masthead.subreddit-feed-masthead:where(:root:not([data-n19-bare])){display:none!important}
 :where(:root:not([data-n19-safe])) #subgrid-container:has(>[data-n19-masthead]),#subgrid-container:has(>[data-n19-masthead]):where(:root:not([data-n19-safe])){padding-top:0!important;gap:0!important}
 :where(:root:not([data-n19-safe])) [data-n19-masthead],[data-n19-masthead]:where(:root:not([data-n19-safe])){display:block;margin:0 calc(50% - 50vw);padding:0!important;height:auto!important}
 :where(:root:not([data-n19-safe])) [data-n19-banner],[data-n19-banner]:where(:root:not([data-n19-safe])){display:flex;align-items:center;height:80px;box-sizing:border-box;padding:0 40px}
@@ -424,7 +424,7 @@ html[data-net19-mode="dark"]{--n19-tab-text:var(--n19-text);--n19-action-key:var
 [data-n19-banner-icon]{border:2px solid #fff;border-radius:50%}
 :where(:root:not([data-n19-safe])) [data-n19-banner-icon],[data-n19-banner-icon]:where(:root:not([data-n19-safe])){overflow:hidden}
 [data-n19-banner-icon]{background:#fff}
-[data-n19-banner-icon][hidden]{display:none}
+:where(:root:not([data-n19-bare])) [data-n19-banner-icon][hidden],[data-n19-banner-icon][hidden]:where(:root:not([data-n19-bare])){display:none}
 :where(:root:not([data-n19-safe])) [data-n19-banner-icon] img,[data-n19-banner-icon]:where(:root:not([data-n19-safe])) img{width:100%;height:100%}
 [data-n19-banner-icon] img{object-fit:cover}
 :where(:root:not([data-n19-safe])) [data-n19-banner-icon] img,[data-n19-banner-icon]:where(:root:not([data-n19-safe])) img{margin:0}
@@ -434,7 +434,7 @@ html[data-net19-mode="dark"] [data-n19-tabs]{background:var(--n19-card);border-b
 :where(:root:not([data-n19-safe])) [data-n19-tab],[data-n19-tab]:where(:root:not([data-n19-safe])){display:block;height:40px;box-sizing:border-box;padding:4px 8px 1px}
 [data-n19-tab]{border-bottom:3px solid var(--n19-tab-text);color:var(--n19-tab-text)!important;font:700 14px/32px var(--n19-font);text-decoration:none!important}
 :where(:root:not([data-n19-safe])) #subgrid-container:has(>[data-n19-masthead]) .main-container:not(:has(>main>div>shreddit-async-loader[bundlename="shreddit_sort_dropdown"])),#subgrid-container:has(>[data-n19-masthead]):where(:root:not([data-n19-safe])) .main-container:not(:has(>main>div>shreddit-async-loader[bundlename="shreddit_sort_dropdown"])){padding-top:20px!important}
-#right-sidebar-contents shreddit-subreddit-header,#right-sidebar-contents shreddit-subreddit-header+hr,#pdp-subreddit-card-upsell-root{display:none!important}
+:where(:root:not([data-n19-bare])) #right-sidebar-contents shreddit-subreddit-header,#right-sidebar-contents:where(:root:not([data-n19-bare])) shreddit-subreddit-header,:where(:root:not([data-n19-bare])) #right-sidebar-contents shreddit-subreddit-header+hr,#right-sidebar-contents:where(:root:not([data-n19-bare])) shreddit-subreddit-header+hr,:where(:root:not([data-n19-bare])) #pdp-subreddit-card-upsell-root,#pdp-subreddit-card-upsell-root:where(:root:not([data-n19-bare])){display:none!important}
 #right-sidebar-contents aside[aria-label="Community information"]:has([data-n19-about]){background:transparent!important;border:0!important}
 :where(:root:not([data-n19-safe])) #right-sidebar-contents aside[aria-label="Community information"]:has([data-n19-about]),#right-sidebar-contents:where(:root:not([data-n19-safe])) aside[aria-label="Community information"]:has([data-n19-about]){padding:0!important;margin:0!important;overflow:visible!important}
 #right-sidebar-contents aside[aria-label="Community information"]:has([data-n19-about]){box-shadow:none!important}
@@ -449,12 +449,12 @@ html[data-net19-mode="dark"] [data-n19-about-strip]{background:var(--n19-card);c
 :where(:root:not([data-n19-safe])) [data-n19-about-icon],[data-n19-about-icon]:where(:root:not([data-n19-safe])){display:flex;flex:0 0 32px;width:32px;height:32px}
 [data-n19-about-icon]{border-radius:50%}
 :where(:root:not([data-n19-safe])) [data-n19-about-icon],[data-n19-about-icon]:where(:root:not([data-n19-safe])){overflow:hidden}
-[data-n19-about-icon][hidden]{display:none}
+:where(:root:not([data-n19-bare])) [data-n19-about-icon][hidden],[data-n19-about-icon][hidden]:where(:root:not([data-n19-bare])){display:none}
 :where(:root:not([data-n19-safe])) [data-n19-about-icon] img,[data-n19-about-icon]:where(:root:not([data-n19-safe])) img{width:100%;height:100%}
 [data-n19-about-icon] img{object-fit:cover}
 :where(:root:not([data-n19-safe])) [data-n19-about-icon] img,[data-n19-about-icon]:where(:root:not([data-n19-safe])) img{margin:0}
 :where(:root:not([data-n19-safe])) [data-n19-about-stats],[data-n19-about-stats]:where(:root:not([data-n19-safe])){display:flex;margin:0 0 8px}
-[data-n19-about-stats]:empty{display:none}
+:where(:root:not([data-n19-bare])) [data-n19-about-stats]:empty,[data-n19-about-stats]:empty:where(:root:not([data-n19-bare])){display:none}
 :where(:root:not([data-n19-safe])) [data-n19-about-stats]>div,[data-n19-about-stats]:where(:root:not([data-n19-safe]))>div{display:flex;flex-direction:column;flex:1 1 50%}
 [data-n19-about-stats]>div{color:var(--n19-text)}
 [data-n19-about-stats] b{font:500 16px/20px var(--n19-font)}
@@ -462,7 +462,7 @@ html[data-net19-mode="dark"] [data-n19-about-strip]{background:var(--n19-card);c
 :where(:root:not([data-n19-safe])) [data-n19-about-text],[data-n19-about-text]:where(:root:not([data-n19-safe])){margin:0 0 12px}
 [data-n19-about-text]{color:var(--n19-text);font:400 14px/21px var(--n19-body-font)}
 :where(:root:not([data-n19-safe])) [data-n19-about-text],[data-n19-about-text]:where(:root:not([data-n19-safe])){overflow-wrap:anywhere}
-[data-n19-about-text]:empty{display:none}
+:where(:root:not([data-n19-bare])) [data-n19-about-text]:empty,[data-n19-about-text]:empty:where(:root:not([data-n19-bare])){display:none}
 :where(:root:not([data-n19-safe])) :is([data-n19-about-subscribe],[data-n19-about-create]),:is([data-n19-about-subscribe],[data-n19-about-create]):where(:root:not([data-n19-safe])){display:flex;align-items:center;justify-content:center;width:100%;height:34px;box-sizing:border-box;margin:0;padding:0 16px}
 :is([data-n19-about-subscribe],[data-n19-about-create]){border:1px solid var(--n19-action-key);border-radius:4px;background:var(--n19-action-key);color:var(--n19-on-blue)!important;font:700 14px/32px var(--n19-font);letter-spacing:.5px;text-transform:uppercase;text-decoration:none!important;cursor:pointer}
 html[data-net19-mode="dark"] :is([data-n19-about-subscribe],[data-n19-about-create]){color:var(--n19-card)!important}
@@ -483,7 +483,7 @@ html[data-net19-mode="dark"] :is([data-n19-about-subscribe],[data-n19-about-crea
 :where(:root:not([data-n19-safe])) shreddit-post[view-type="cardView"]>[slot="credit-bar"]{justify-content:flex-start!important;align-items:center!important;gap:4px!important}
 :where(:root:not([data-n19-safe])) shreddit-post[view-type="cardView"]>[slot="credit-bar"]>:last-child:not(:first-child){margin-left:auto!important}
 :where(:root:not([data-n19-safe])) #pdp-right-rail-after-answers,#pdp-right-rail-after-answers:where(:root:not([data-n19-safe])){margin:0!important}
-shreddit-post[view-context="CommentsPage"][subreddit-prefixed-name^="r/"] #pdp-credit-bar :is(span.avatar,.subreddit-name,.subreddit-name+span[aria-hidden="true"]){display:none!important}
+:where(:root:not([data-n19-bare])) shreddit-post[view-context="CommentsPage"][subreddit-prefixed-name^="r/"] #pdp-credit-bar :is(span.avatar,.subreddit-name,.subreddit-name+span[aria-hidden="true"]){display:none!important}
 :where(:root:not([data-n19-safe])) [data-n19-card],[data-n19-card]:where(:root:not([data-n19-safe])){display:block!important;overflow:hidden!important;margin:0 0 16px!important;padding:0 12px 8px!important}
 [data-n19-card]{background:var(--n19-card)!important;border:0!important;border-radius:4px!important}
 :where(:root:not([data-n19-safe])) [data-n19-card],[data-n19-card]:where(:root:not([data-n19-safe])){box-sizing:border-box!important;max-width:100%!important}
@@ -505,7 +505,7 @@ shreddit-post[view-context="CommentsPage"][subreddit-prefixed-name^="r/"] #pdp-c
 :where(:root:not([data-n19-safe])) [data-n19-search-head]>h1,[data-n19-search-head]:where(:root:not([data-n19-safe]))>h1{margin:0 0 4px!important}
 [data-n19-search-head]>h1{color:var(--n19-text);font:500 24px/28px var(--n19-font)}
 :where(:root:not([data-n19-safe])) [data-n19-search-head]>h1,[data-n19-search-head]:where(:root:not([data-n19-safe]))>h1{min-height:0}
-[data-n19-search-head]>h1:empty{display:none}
+:where(:root:not([data-n19-bare])) [data-n19-search-head]>h1:empty,[data-n19-search-head]:where(:root:not([data-n19-bare]))>h1:empty{display:none}
 :where(:root:not([data-n19-safe])) [data-n19-search-head]>p,[data-n19-search-head]:where(:root:not([data-n19-safe]))>p{margin:0}
 [data-n19-search-head]>p{color:var(--n19-meta);font:400 12px/16px var(--n19-font)}
 :where(:root:not([data-n19-safe])) search-results-page-tabs div[slot="tabs"]>div{padding-top:0!important}
@@ -528,7 +528,7 @@ search-sort-dropdown-menu [slot="trigger-content"]{color:var(--n19-text)!importa
 :where(:root:not([data-n19-safe])) [data-testid="search-results-sidebar"] :is([data-testid="search-community"],[data-testid="search-author"],[data-testid^="search-"]) :is(div,p,span),[data-testid="search-results-sidebar"]:where(:root:not([data-n19-safe])) :is([data-testid="search-community"],[data-testid="search-author"],[data-testid^="search-"]) :is(div,p,span){min-width:0!important}
 :where(:root:not([data-n19-safe])) [data-testid="search-results-sidebar"] :is(p,span,div):not(:has(*)),[data-testid="search-results-sidebar"]:where(:root:not([data-n19-safe])) :is(p,span,div):not(:has(*)){overflow:hidden!important}
 [data-testid="search-results-sidebar"] :is(p,span,div):not(:has(*)){text-overflow:ellipsis!important}
-main#main-content div:has(>[data-testid="profile-main"]){display:none!important}
+:where(:root:not([data-n19-bare])) main#main-content div:has(>[data-testid="profile-main"]){display:none!important}
 :where(:root:not([data-n19-safe])) #subgrid-container:has(#profile-feed-tabgroup),#subgrid-container:has(#profile-feed-tabgroup):where(:root:not([data-n19-safe])){padding-top:0!important}
 :where(:root:not([data-n19-safe])) #subgrid-container .main-container:has(#profile-feed-tabgroup),#subgrid-container:where(:root:not([data-n19-safe])) .main-container:has(#profile-feed-tabgroup){position:relative!important;padding-top:100px!important}
 :where(:root:not([data-n19-safe])) main#main-content div:has(>#profile-feed-tabgroup){position:absolute!important;top:0!important;left:0!important;right:0!important;height:40px!important;margin:0!important;padding:0!important;display:flex!important;align-items:stretch!important}
@@ -544,11 +544,11 @@ main#main-content div:has(>#profile-feed-tabgroup)::before{border-bottom:1px sol
 :where(:root:not([data-n19-safe])) #profile-feed-tabgroup>a[class~="button"],#profile-feed-tabgroup:where(:root:not([data-n19-safe]))>a[class~="button"]{height:40px!important;padding:0 8px!important;margin:0 8px 0 0!important}
 #profile-feed-tabgroup>a[class~="button"]{border-radius:0!important;background:transparent!important;color:var(--n19-text)!important;font:500 14px/40px var(--n19-font)!important;text-transform:uppercase!important;letter-spacing:0!important;box-shadow:none!important}
 #profile-feed-tabgroup>a[class~="button"]:is([faceplate-tab-selected],[aria-selected="true"]){color:var(--n19-link)!important;box-shadow:inset 0 -2px 0 var(--n19-link)!important}
-#profile-feed-tabgroup>button[slot$="-button"]{display:none!important}
+:where(:root:not([data-n19-bare])) #profile-feed-tabgroup>button[slot$="-button"],#profile-feed-tabgroup:where(:root:not([data-n19-bare]))>button[slot$="-button"]{display:none!important}
 :where(:root:not([data-n19-safe])) main#main-content div:has(>#profile-feed-tabgroup)~div>div.my-xs:has(shreddit-layout-event-setter){position:absolute!important;top:40px!important;left:0!important;right:0!important;height:40px!important;margin:0!important;display:flex!important;align-items:center!important;z-index:2!important}
 :where(:root:not([data-n19-safe])) main#main-content div:has(>#profile-feed-tabgroup)~div>div.my-xs:has(shreddit-layout-event-setter)>div{margin:0!important;padding:0 16px!important;overflow:visible!important}
-main#main-content div:has(>#profile-feed-tabgroup)~div>hr{display:none!important}
-#right-sidebar-contents aside[aria-label="Profile information"] :is(h2[data-testid="profile-display-name"],[data-testid="profile-about-heading"],follow-button){display:none!important}
+:where(:root:not([data-n19-bare])) main#main-content div:has(>#profile-feed-tabgroup)~div>hr{display:none!important}
+:where(:root:not([data-n19-bare])) #right-sidebar-contents aside[aria-label="Profile information"] :is(h2[data-testid="profile-display-name"],[data-testid="profile-about-heading"],follow-button),#right-sidebar-contents:where(:root:not([data-n19-bare])) aside[aria-label="Profile information"] :is(h2[data-testid="profile-display-name"],[data-testid="profile-about-heading"],follow-button){display:none!important}
 :where(:root:not([data-n19-safe])) [data-n19-profile-head],[data-n19-profile-head]:where(:root:not([data-n19-safe])){display:flex;flex-direction:column;align-items:flex-start;margin:0 0 8px}
 :where(:root:not([data-n19-safe])) [data-n19-profile-head]>img,[data-n19-profile-head]:where(:root:not([data-n19-safe]))>img{width:80px;height:80px;margin:0 0 8px}
 [data-n19-profile-head]>img{border-radius:4px;object-fit:cover}
@@ -573,12 +573,12 @@ button[data-n19-sort-button]:hover{background:var(--n19-hover)!important}
 #right-sidebar-contents aside[aria-label="Profile information"] faceplate-partial>button *{color:inherit!important;font:inherit!important}
 :where(:root:not([data-n19-safe])) #right-sidebar-contents aside[aria-label="Profile information"],#right-sidebar-contents:where(:root:not([data-n19-safe])) aside[aria-label="Profile information"]{position:relative!important}
 :where(:root:not([data-n19-safe])) #right-sidebar-contents aside[aria-label="Profile information"] div.p-md>div.flex.items-center.justify-between:not([data-testid]),#right-sidebar-contents:where(:root:not([data-n19-safe])) aside[aria-label="Profile information"] div.p-md>div.flex.items-center.justify-between:not([data-testid]){position:absolute!important;top:12px!important;right:12px!important;margin:0!important}
-button[data-n19-sort-button] svg{display:none!important}
-pdp-comment-search-input,faceplate-tracker:has(>pdp-comment-search-input){display:none!important}
+:where(:root:not([data-n19-bare])) button[data-n19-sort-button] svg{display:none!important}
+:where(:root:not([data-n19-bare])) pdp-comment-search-input,:where(:root:not([data-n19-bare])) faceplate-tracker:has(>pdp-comment-search-input){display:none!important}
 search-results-page-tabs div[slot="tabs"]{border-bottom:0!important}
 search-results-page-tabs div[slot="tabs"]::before{border-bottom:1px solid var(--n19-line)}
-#search-results-page-tabgroup>button[slot$="-button"]{display:none!important}
-reddit-header-large rpl-tooltip>:is([slot="content"],[slot="shortcut"]){display:none!important}
+:where(:root:not([data-n19-bare])) #search-results-page-tabgroup>button[slot$="-button"],#search-results-page-tabgroup:where(:root:not([data-n19-bare]))>button[slot$="-button"]{display:none!important}
+:where(:root:not([data-n19-bare])) reddit-header-large rpl-tooltip>:is([slot="content"],[slot="shortcut"]){display:none!important}
 :where(:root:not([data-n19-safe])) aside.subreddit-right-rail-community-info div.px-md faceplate-tracker>a[class~="button"]{display:flex!important;align-items:center!important;justify-content:center!important;height:32px!important}
 aside.subreddit-right-rail-community-info div.px-md faceplate-tracker>a[class~="button"]{background:transparent!important;border:1px solid var(--n19-action-key)!important;border-radius:4px!important;color:var(--n19-action-key)!important;font:700 12px/16px var(--n19-font)!important;letter-spacing:.5px!important;text-transform:uppercase!important}
 aside.subreddit-right-rail-community-info div.px-md faceplate-tracker>a[class~="button"] *{color:inherit!important;font:inherit!important}
@@ -598,7 +598,7 @@ main#main-content [data-testid="sdui-post-unit"] .post-credit-row search-telemet
 :where(:root:not([data-n19-safe])) reddit-pdp-right-rail-post a:has(>.ms-xs.truncate),:where(:root:not([data-n19-safe])) reddit-pdp-right-rail-post a>.ms-xs.truncate{flex-shrink:0!important;max-width:none!important;overflow:visible!important}
 reddit-pdp-right-rail-post a:has(>.ms-xs.truncate),reddit-pdp-right-rail-post a>.ms-xs.truncate{text-overflow:clip!important}
 :where(:root:not([data-n19-safe])) main#main-content search-telemetry-tracker>div[data-testid^="search-post"]:is(:hover,:focus-within){z-index:2!important}
-svg[data-testid="verification-icon"],svg[icon-name="verified-fill"][aria-label*="verification"i]{display:none!important}
+:where(:root:not([data-n19-bare])) svg[data-testid="verification-icon"],:where(:root:not([data-n19-bare])) svg[icon-name="verified-fill"][aria-label*="verification"i]{display:none!important}
 :where(:root:not([data-n19-safe])) [data-n19-pinned],[data-n19-pinned]:where(:root:not([data-n19-safe])){display:block;margin:0 0 10px}
 :where(:root:not([data-n19-safe])) [data-n19-pin],[data-n19-pin]:where(:root:not([data-n19-safe])){display:flex!important}
 [data-n19-pin]{background:var(--n19-card)!important;border:1px solid var(--n19-border)!important;border-radius:4px!important}

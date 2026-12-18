@@ -39,3 +39,4 @@ main [data-testid^="prism-"], main [data-testid^="prism-"] > :is(div, a, picture
 a[href*="tiktok.com"], a[href*="snapchat.com"], li:has(> a[href*="tiktok.com"]), li:has(> a[href*="snapchat.com"]) { display: none !important; }
 a.ext--hulu, a[aria-label="try hulu" i] { display: none !important; }
 a[href*="disneyplus.com"], a[href*="hulu.com"]:not([href*="abcnews"]) { display: none !important; }
+html[data-net19-mode="dark"] nav.navigation .navLogo__icon { filter: brightness(0) invert(1) !important; }

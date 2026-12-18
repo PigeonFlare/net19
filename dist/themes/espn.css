@@ -4,7 +4,8 @@ html[data-net19-mode="dark"]{--n19-page:#121213;--n19-card:#1d1e1f;--n19-rail:#1
 #global-nav>ul>li>a,#global-nav>ul>li>a span,#global-nav>ul>li>a .link-text{font-family:-apple-system, BlinkMacSystemFont, Roboto, Arial, "Helvetica Neue", Helvetica, sans-serif!important;font-size:14px!important;font-weight:400!important;letter-spacing:0!important;color:var(--n19-bar-text)!important;text-transform:none!important}
 :where(:root:not([data-n19-safe])) #global-nav>ul>li>a,#global-nav:where(:root:not([data-n19-safe]))>ul>li>a{padding:0 10px!important}
 #global-nav>ul>li>a:hover{background:var(--n19-red)!important}
-#global-nav li.where-to-watch{visibility:hidden!important;pointer-events:none!important}
+:where(:root:not([data-n19-bare])) #global-nav li.where-to-watch,#global-nav:where(:root:not([data-n19-bare])) li.where-to-watch{visibility:hidden!important}
+#global-nav li.where-to-watch{pointer-events:none!important}
 :where(:root:not([data-n19-safe])) #global-nav li.where-to-watch~li.pillar,#global-nav:where(:root:not([data-n19-safe])) li.where-to-watch~li.pillar{transform:translateX(var(--n19-wtw, 0px))}
 body,#global-viewport,#pane-main,.main-content{background-color:var(--n19-page)!important}
 .contentItem,.headlineStack,.sub-module:not(.quicklinks){background-color:var(--n19-card)!important;border-radius:10px!important;box-shadow:var(--n19-card-shadow)!important}
@@ -18,8 +19,8 @@ body,#global-viewport,#pane-main,.main-content{background-color:var(--n19-page)!
 .quicklinks_list__item{border:0!important}
 :where(:root:not([data-n19-safe])) .quicklinks_list__link,.quicklinks_list__link:where(:root:not([data-n19-safe])){height:40px!important;min-height:40px!important}
 .quicklinks_list__name{color:var(--n19-text)!important;font-size:12px!important}
-.sub-module.dtc-upsell,.quicklinks_list__item--eplus-paywall,.quicklinks_list__item:has(a[href*="/betting"i]),.quicklinks_list__item:has(a[href*="odds"i]),.quicklinks_list__item:has(a[href*="/where-to-watch"i]){display:none!important}
-.headlineStack__header .module__header::before{display:none!important}
+:where(:root:not([data-n19-bare])) .sub-module.dtc-upsell,.sub-module.dtc-upsell:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) .quicklinks_list__item--eplus-paywall,.quicklinks_list__item--eplus-paywall:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) .quicklinks_list__item:has(a[href*="/betting"i]),.quicklinks_list__item:has(a[href*="/betting"i]):where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) .quicklinks_list__item:has(a[href*="odds"i]),.quicklinks_list__item:has(a[href*="odds"i]):where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) .quicklinks_list__item:has(a[href*="/where-to-watch"i]),.quicklinks_list__item:has(a[href*="/where-to-watch"i]):where(:root:not([data-n19-bare])){display:none!important}
+:where(:root:not([data-n19-bare])) .headlineStack__header .module__header::before,.headlineStack__header:where(:root:not([data-n19-bare])) .module__header::before{display:none!important}
 :where(:root:not([data-n19-safe])) .headlineStack__header .module__header,.headlineStack__header:where(:root:not([data-n19-safe])) .module__header{padding-left:0!important}
 .headlineStack__list>li{border:0!important}
 :where(:root:not([data-n19-safe])) .headlineStack__list>li,.headlineStack__list:where(:root:not([data-n19-safe]))>li{padding:0!important}
@@ -32,14 +33,14 @@ body,#global-viewport,#pane-main,.main-content{background-color:var(--n19-page)!
 .headlineStack__list>li>a::before{border-radius:50%!important;background:var(--n19-bullet)!important}
 .headlineStack__listContainer{border:0!important}
 .sub-module .button:not(.button-alt):not([class*="outline"]){background-color:var(--n19-button)!important;background-image:linear-gradient(124deg, transparent 24%, rgba(0,0,0,.25) 76%)!important;border-color:transparent!important;color:#fff!important;font-size:12px!important;font-weight:600!important}
-#global-nav .submenu-wrapper li:has(>a[href*="/odds"i]),#global-nav .submenu-wrapper li:has(>a[href*="where-to-watch"i]){display:none!important}
-[class*="Odds"],[class*="odds__"],.betting,[data-testid*="odds"],a[href*="espnbet"]{display:none!important}
+:where(:root:not([data-n19-bare])) #global-nav .submenu-wrapper li:has(>a[href*="/odds"i]),#global-nav:where(:root:not([data-n19-bare])) .submenu-wrapper li:has(>a[href*="/odds"i]),:where(:root:not([data-n19-bare])) #global-nav .submenu-wrapper li:has(>a[href*="where-to-watch"i]),#global-nav:where(:root:not([data-n19-bare])) .submenu-wrapper li:has(>a[href*="where-to-watch"i]){display:none!important}
+:where(:root:not([data-n19-bare])) [class*="Odds"],[class*="Odds"]:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) [class*="odds__"],[class*="odds__"]:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) .betting,.betting:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) [data-testid*="odds"],[data-testid*="odds"]:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) a[href*="espnbet"]{display:none!important}
 .sideLogin{background-color:var(--n19-card)!important}
 .sideLogin .sideLogin__headline{color:var(--n19-text)!important}
-#global-nav-secondary li.sub:has(>a[href*="/odds"i]),#global-nav-secondary li.sub:has(>a[href*="where-to-watch"i]){display:none!important}
+:where(:root:not([data-n19-bare])) #global-nav-secondary li.sub:has(>a[href*="/odds"i]),#global-nav-secondary:where(:root:not([data-n19-bare])) li.sub:has(>a[href*="/odds"i]),:where(:root:not([data-n19-bare])) #global-nav-secondary li.sub:has(>a[href*="where-to-watch"i]),#global-nav-secondary:where(:root:not([data-n19-bare])) li.sub:has(>a[href*="where-to-watch"i]){display:none!important}
 @media (max-width:1180px){:where(:root:not([data-n19-safe])) #global-nav li.where-to-watch~li.pillar,#global-nav:where(:root:not([data-n19-safe])) li.where-to-watch~li.pillar{transform:none!important}}
-[data-n19-later],[id^="taboola"]{display:none!important}
-#global-nav li.pillar:is(.watch,.fantasy,.listen) .nav-logo-wrap{display:none!important}
-.Card__Header__SubLink--presby:has(img[alt*="draft"i],a[href*="draftkings"i],a[href*="espnbet"i]),.Card__Header__SubLink--presby:has(.Card__Presby__Logo){display:none!important}
+:where(:root:not([data-n19-bare])) [data-n19-later],[data-n19-later]:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) [id^="taboola"],[id^="taboola"]:where(:root:not([data-n19-bare])){display:none!important}
+:where(:root:not([data-n19-bare])) #global-nav li.pillar:is(.watch,.fantasy,.listen) .nav-logo-wrap,#global-nav:where(:root:not([data-n19-bare])) li.pillar:is(.watch,.fantasy,.listen) .nav-logo-wrap{display:none!important}
+:where(:root:not([data-n19-bare])) .Card__Header__SubLink--presby:has(img[alt*="draft"i],a[href*="draftkings"i],a[href*="espnbet"i]),.Card__Header__SubLink--presby:has(img[alt*="draft"i],a[href*="draftkings"i],a[href*="espnbet"i]):where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) .Card__Header__SubLink--presby:has(.Card__Presby__Logo),.Card__Header__SubLink--presby:has(.Card__Presby__Logo):where(:root:not([data-n19-bare])){display:none!important}
 html[data-net19-mode="dark"] .cscore_notes{color:var(--n19-text-2)!important}
 html[data-net19-mode="dark"] .cscore_name{color:var(--n19-text)!important}
