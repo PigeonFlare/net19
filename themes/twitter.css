@@ -92,14 +92,14 @@ article .size-10:has(> img[alt^="@"]):not(article article *) { width: 49px !impo
 article:not(article article) > div > .flex.gap-2:has(> .w-10 img[alt^="@"]), article:not(article article) > .flex.gap-2:has(> .w-10 img[alt^="@"]) { gap: 10px !important; }
 article .w-10:has(> div > .size-10):not(article article *) { width: 49px !important; }
 article:not(article article) .flex.gap-2:has(> .w-10 > div > .size-10) { gap: 10px !important; }
-article:not(article article) [class~="-ms-12"]:has(> div .x-avatar):not(article article *) { margin-inline-start: -59px !important; gap: 10px !important; }
+article:not(article article) [class~="-ms-12"]:has(> div .x-avatar):not(article article *) { margin-inline-start: -59px !important; margin-bottom: -29px !important; gap: 10px !important; }
 [data-testid="tweet"] [data-testid="Tweet-User-Avatar"]:not([role="link"] *) { width: 49px !important; flex-basis: 49px !important; }
 [data-testid="tweet"] [data-testid="Tweet-User-Avatar"]:not([role="link"] *) [data-testid^="UserAvatar-Container"] { width: 49px !important; height: 49px !important; }
 [data-testid="tweet"] div:has(> [data-testid="Tweet-User-Avatar"]):not(:has([data-testid="User-Name"]), [role="link"] *) { flex-basis: 49px !important; width: 49px !important; margin-right: 10px !important; }
 main a[href$="/photo"] > div.rounded-xs { border-radius: 9999px !important; }
 
 [data-testid="tweetText"], article div[dir="auto"].text-body { font-size: 15px !important; line-height: 1.3125 !important; }
-[data-testid="User-Name"] a:first-child span, article .text-body.font-bold.text-primary { font-weight: 700 !important; }
+[data-testid="User-Name"] a:first-child span, article .text-body:is(.font-bold, .font-semibold).text-primary { font-weight: 700 !important; }
 [data-testid="tweet"] [role="group"][id], article div:has(> [data-engagement-action="reply"]) { max-width: 425px !important; }
 :is([data-engagement-action], [data-testid="tweet"] [role="group"]) :is(svg, span) { color: inherit; }
 article div:has(> [data-engagement-action="reply"]) :is(a, button):not(:hover) { color: var(--n19-text-2) !important; }
@@ -252,10 +252,10 @@ html[data-n19-tp] [data-n19-tl="gate"] a { font-size: 14px !important; font-weig
 html[data-n19-tp] article div:has(> [data-engagement-action="reply"]) { justify-content: flex-start !important; max-width: 440px !important; }
 html[data-n19-tp] article div:has(> [data-engagement-action="reply"]) > :is([data-engagement-action], div.shrink-0) { flex: 0 0 auto !important; min-width: 80px !important; }
 html[data-n19-tp] article .font-chirp.text-text { font-size: 14px !important; line-height: 20px !important; }
-html[data-n19-tp] article .text-body:is(.font-bold, .text-secondary), html[data-n19-tp] article .text-body a { font-size: 14px !important; }
+html[data-n19-tp] article .text-body:is(.font-bold, .font-semibold, .text-secondary), html[data-n19-tp] article .text-body a { font-size: 14px !important; }
 html[data-n19-tp] article [data-engagement-action] .text-subtext2 { font-size: 12px !important; font-weight: 700 !important; }
 html[data-n19-tp] [data-timeline-entry]:not([role="link"]) > article .font-chirp.text-text:not(article article *) { font-size: 27px !important; line-height: 32px !important; }
-html[data-n19-tp] [data-timeline-entry]:not([role="link"]) > article .text-body.font-bold:not(article article *) { font-size: 16px !important; }
+html[data-n19-tp] [data-timeline-entry]:not([role="link"]) > article .text-body:is(.font-bold, .font-semibold):not(article article *) { font-size: 16px !important; }
 html[data-n19-tp] [data-timeline-entry]:not([role="link"]) > article .text-gray-700:not(article article *) { font-size: 14px !important; color: var(--n19-text-2) !important; }
 
 @media (min-width: 1020px) {
@@ -325,6 +325,7 @@ html[data-n19-tp] [data-timeline-entry]:not([role="link"]) > article .text-gray-
     &[data-n19-tp="status"] [data-n19-tl="gate"] { z-index: 72 !important; }
     &[data-n19-tp="status"] [data-n19-tl="mhead"], &[data-n19-tp="status"] [data-n19-tl="mhead"] > div:not([class*="narrow:hidden"]):has(button[aria-label="Back"]), &[data-n19-tp="status"] [data-n19-tl="mhead"] > div:not([class*="narrow:hidden"]) > div:has(> button[aria-label="Back"]) { display: contents !important; }
     &[data-n19-tp="status"] [data-n19-tl="mhead"] > :is([class*="narrow:hidden"], :not(:has(button[aria-label="Back"]))), &[data-n19-tp="status"] [data-n19-tl="mhead"] > div > :not(:has(button[aria-label="Back"])), &[data-n19-tp="status"] [data-n19-tl="mhead"] > div > div > :not(button[aria-label="Back"]) { display: none !important; }
+    &[data-n19-tp="status"] [data-n19-tl="tweetbtn"] { visibility: hidden !important; }
     &[data-n19-tp="status"] [data-n19-tl="mhead"] button[aria-label="Back"] { position: fixed !important; top: 8px !important; right: 16px !important; z-index: 72 !important; width: 32px !important; height: 32px !important; }
 
     &[data-n19-tp="profile"] [data-n19-tl="cols"] { padding-top: calc(var(--n19-canopy) + 70px) !important; }
