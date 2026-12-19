@@ -250,7 +250,7 @@ shreddit-async-loader[bundlename="shreddit_sort_dropdown"]>div>shreddit-layout-e
 #right-sidebar-container .legal-links li :is(a,span){color:var(--n19-text)!important;font:400 12px/16px var(--n19-font)!important}
 :where(:root:not([data-n19-safe])) #right-sidebar-container .legal-links li:last-child,#right-sidebar-container:where(:root:not([data-n19-safe])) .legal-links li:last-child{grid-column:1 / -1!important;margin-top:12px!important}
 :where(:root:not([data-n19-safe])) shreddit-comment>details>.comment-main-grid>div.col-start-2.relative:is([data-n19-h~="155o91b"],.n19-never:not(n19-never):not(*)){position:static!important}
-:where(:root:not([data-n19-safe])) shreddit-comment>details>.comment-main-grid>.ssr-thread-line{top:20px!important}
+:where(:root:not([data-n19-safe])) shreddit-comment>details>.comment-main-grid>.ssr-thread-line{top:max(20px, calc(52px + var(--n19-vote-top, -32px)))!important}
 :where(:root:not([data-n19-safe])) shreddit-comment [slot="commentAvatar"]{height:0!important;overflow:hidden!important}
 :where(:root:not([data-n19-safe])) shreddit-comment [slot="comment"]>div{margin-left:0!important;margin-right:0!important}
 :where(:root:not([data-n19-safe])) shreddit-comment [slot="comment"] p{margin:0 0 7px!important}

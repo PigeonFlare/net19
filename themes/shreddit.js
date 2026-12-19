@@ -84,8 +84,8 @@ globalThis.net19Theme = {
   `;
   const PDP = `[data-testid="action-row"] > span:has(shreddit-vote-animations) { top: 8px !important; }`;
   const TREE_VOTES = `
-    shreddit-vote-animations { position: absolute !important; left: 4px !important; top: -24px !important; z-index: 1 !important; }
-    .rpl-vote-button-group { flex-direction: column !important; height: auto !important; width: 24px !important; gap: 0 !important; padding: 0 !important; }
+    shreddit-vote-animations { position: absolute !important; left: 0 !important; top: var(--n19-vote-top, -24px) !important; z-index: 1 !important; }
+    .rpl-vote-button-group { font-size: 0 !important; line-height: 0 !important; flex-direction: column !important; height: auto !important; width: 24px !important; gap: 0 !important; padding: 0 !important; }
     .rpl-vote-button-group > span { display: none !important; }
     .rpl-vote-button-group button { width: 24px !important; height: 24px !important; min-height: 0 !important; }
     .rpl-vote-button-group button > span { margin: 0 !important; }
@@ -724,6 +724,8 @@ globalThis.net19Theme = {
       const trigger = meta?.closest('span.author-hovercard-trigger');
       if (!trigger) continue;
       const row = [...comment.querySelectorAll('shreddit-comment-action-row')].find(r => r.closest('shreddit-comment') === comment);
+      const head = comment.querySelector(':scope > details > summary');
+      if (head) { const top = `${-head.offsetHeight}px`; if (comment.style.getPropertyValue('--n19-vote-top') !== top) comment.style.setProperty('--n19-vote-top', top); }
       const live = row?.shadowRoot?.querySelector('.rpl-vote-button-group > span faceplate-number')?.getAttribute('number');
       const n = live != null && live !== '' ? +live : +(row?.getAttribute('score') ?? comment.getAttribute('score'));
       if (!Number.isFinite(n)) continue;

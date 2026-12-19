@@ -257,7 +257,7 @@ auth-flow-google-one-tap-prompt { display: none !important; }
 #right-sidebar-container .legal-links li :is(a, span) { color: var(--n19-text) !important; font: 400 12px/16px var(--n19-font) !important; }
 #right-sidebar-container .legal-links li:last-child { grid-column: 1 / -1 !important; margin-top: 12px !important; }
 shreddit-comment > details > .comment-main-grid > div.col-start-2.relative:has(> div[slot="actionRow"]) { position: static !important; }
-shreddit-comment > details > .comment-main-grid > .ssr-thread-line { top: 20px !important; }
+shreddit-comment > details > .comment-main-grid > .ssr-thread-line { top: max(20px, calc(52px + var(--n19-vote-top, -32px))) !important; }
 shreddit-comment [slot="commentAvatar"] { height: 0 !important; overflow: hidden !important; }
 shreddit-comment [slot="comment"] > div { margin-left: 0 !important; margin-right: 0 !important; }
 shreddit-comment [slot="comment"] p { margin: 0 0 7px !important; }
