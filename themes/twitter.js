@@ -297,24 +297,36 @@ globalThis.net19Theme = {
     }
     const search = header && header.querySelector('button[aria-label="Search"], a[aria-label="Search"]');
     if (search) { mark(search, 'searchbtn'); setAttr(search, 'data-n19-label', 'Search Twitter'); }
-    for (const child of main.children) {
-      if (child === header) continue;
-      if (child.querySelector(':scope > a[href$="/header_photo"]') || (/\bh-\[200px\]/.test(child.className) && !child.querySelector('article'))) mark(child, 'banner');
-      else if (child.querySelector('[role="tablist"]') && child.querySelector('h1')) {
-        mark(child, 'pinfo');
-        for (const part of child.children) {
-          if (part.querySelector('h1')) {
-            mark(part, 'pcard');
-            const stats = part.querySelector('a[href$="/following"]')?.parentElement;
-            if (stats && part.contains(stats) && stats !== part) mark(stats, 'pstats');
-            const avatar = part.querySelector('a[href$="/photo"]');
-            if (avatar) mark(avatar, 'pavatar');
-          } else if (part.querySelector('[role="tablist"]')) mark(part, 'ptabs');
-          else if (part.querySelector('button, a')) mark(part, 'pbuttons');
-        }
-      } else if (child.querySelector('ul, [id^="urt:"], [role="status"]')) mark(child, 'feed');
-      else if (child.tagName === 'ASIDE') mark(child, 'gate');
+    const PARTS = ['banner', 'pinfo', 'pcard', 'pavatar', 'pstats', 'ptabs', 'pbuttons', 'feed'];
+    const outside = el => el && !(header && header.contains(el)) ? el : null;
+    const hp = outside(main.querySelector('a[href$="/header_photo"]'));
+    const h1 = [...main.querySelectorAll('h1')].find(outside);
+    const tabs = [...main.querySelectorAll('[role="tablist"]')].find(outside);
+    const anchors = [hp, h1, tabs].filter(Boolean);
+    const list = [...main.querySelectorAll('section, [id^="urt:"], ul')].find(el => outside(el) && !anchors.some(a => a.contains(el) || el.contains(a)));
+    if (list) anchors.push(list);
+    const lift = el => {
+      if (!el) return null;
+      while (el.parentElement && el.parentElement !== main && !anchors.some(a => a !== el && !el.contains(a) && el.parentElement.contains(a))) el = el.parentElement;
+      return el;
+    };
+    const keep = new Set();
+    const put = (el, name) => { if (el) { mark(el, name); keep.add(el); } };
+    const banner = lift(hp), card = lift(h1), tabbar = lift(tabs), feed = lift(list);
+    const parts = [banner, card, tabbar, feed].filter(Boolean);
+    put(banner, 'banner'); put(card, 'pcard'); put(tabbar, 'ptabs'); put(feed, 'feed');
+    for (const part of parts) for (let up = part.parentElement; up && up !== main; up = up.parentElement) if (!keep.has(up)) put(up, 'pinfo');
+    if (card) {
+      const avatar = card.querySelector('a[href$="/photo"]');
+      put(avatar, 'pavatar');
+      const stats = card.querySelector('a[href$="/following"]')?.parentElement;
+      if (stats && stats !== card) put(stats, 'pstats');
+      const box = card.parentElement !== main ? card.parentElement : null;
+      const row = box && [...box.children].find(el => !keep.has(el) && !parts.some(p => el.contains(p)) && el.querySelector('button, a[href*="/intent/follow"]') && !el.matches('[role="status"]'));
+      put(row, 'pbuttons');
     }
+    for (const el of main.querySelectorAll('[data-n19-tl]')) if (PARTS.includes(el.getAttribute('data-n19-tl')) && !keep.has(el)) el.removeAttribute('data-n19-tl');
+    for (const child of main.children) if (child.tagName === 'ASIDE') mark(child, 'gate');
   };
   const layout = () => {
     if (document.getElementById('react-root')) return;
@@ -325,13 +337,17 @@ globalThis.net19Theme = {
     const kind = pageKind(main);
     setAttr(root, 'data-n19-tp', kind);
     mark(shell, 'shell'); mark(cols, 'cols');
-    const rail = shell.querySelector(':scope > div > aside, :scope > aside');
+    if (shell.parentElement !== document.body) mark(shell.parentElement, 'frame');
+    const sides = [...shell.children].filter(child => child !== cols);
+    const side = sides.find(child => child.querySelector('nav, a[aria-label="X"]')) || sides.find(child => child.matches('aside') || child.querySelector(':scope > aside'));
+    const rail = side && !side.matches('aside') && side.children.length === 1 ? side.firstElementChild : side;
+    for (const stale of shell.querySelectorAll('[data-n19-tl="rail"], [data-n19-tl="railwrap"]')) if (stale !== rail && stale !== rail?.parentElement) stale.removeAttribute('data-n19-tl');
     if (rail) {
       mark(rail, 'rail');
       if (rail.parentElement !== shell) mark(rail.parentElement, 'railwrap');
       const signedIn = !!rail.querySelector('a[href="/home"], a[href="/notifications"], a[href="/compose/post"]');
       setAttr(root, 'data-n19-ts', signedIn ? 'in' : 'out');
-      const logo = rail.querySelector('a[aria-label="X"][href="/"], a[href="/home"]:has(svg[data-icon="icon-logo-x"])');
+      const logo = rail.querySelector('a[aria-label="X"], a[href="/home"]:has(svg[data-icon="icon-logo-x"])');
       if (logo) { mark(logo, 'logo'); setAttr(logo, 'data-n19-label', 'Home'); }
       if (signedIn) for (const a of rail.querySelectorAll('a[href], button')) {
         if (a.querySelector('img[alt^="@"], img[alt="Avatar"]') && !a.closest('nav')) mark(a, 'me');
@@ -357,7 +373,10 @@ globalThis.net19Theme = {
     }
     if (kind === 'profile') profileParts(main);
     else {
-      for (const child of main.children) {
+      const only = main.children.length === 1 ? main.firstElementChild : null;
+      const parts = only?.querySelector(':scope > header, :scope > [class~="sticky"]') ? only.children : main.children;
+      if (parts !== main.children && only.getAttribute('data-n19-tl') === 'feed') only.removeAttribute('data-n19-tl');
+      for (const child of parts) {
         if (/\bsticky\b/.test(child.className) && !/(?:^|\s)sm:hidden(?:\s|$)/.test(child.className) && !child.querySelector('article')) mark(child, 'mhead');
         else if (child.tagName === 'ASIDE') mark(child, 'gate');
         else if (child.querySelector('ul, [id^="urt:"], [role="status"], article')) mark(child, 'feed');
