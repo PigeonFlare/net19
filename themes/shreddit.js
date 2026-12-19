@@ -84,10 +84,10 @@ globalThis.net19Theme = {
   `;
   const PDP = `[data-testid="action-row"] > span:has(shreddit-vote-animations) { top: 8px !important; }`;
   const TREE_VOTES = `
-    shreddit-vote-animations { position: absolute !important; left: 0 !important; top: var(--n19-vote-top, -24px) !important; z-index: 1 !important; }
-    .rpl-vote-button-group { font-size: 0 !important; line-height: 0 !important; flex-direction: column !important; height: auto !important; width: 24px !important; gap: 0 !important; padding: 0 !important; }
+    shreddit-vote-animations { position: absolute !important; left: 8px !important; top: var(--n19-vote-top, -24px) !important; z-index: 1 !important; }
+    .rpl-vote-button-group { font-size: 0 !important; line-height: 0 !important; flex-direction: column !important; height: auto !important; width: 16px !important; gap: 0 !important; padding: 0 !important; }
     .rpl-vote-button-group > span { display: none !important; }
-    .rpl-vote-button-group button { width: 24px !important; height: 24px !important; min-height: 0 !important; }
+    .rpl-vote-button-group button { width: 16px !important; height: 24px !important; min-height: 0 !important; padding: 0 !important; }
     .rpl-vote-button-group button > span { margin: 0 !important; }
   `;
   const COMMENT = `

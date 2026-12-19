@@ -366,6 +366,7 @@ aside.subreddit-right-rail-community-info faceplate-tracker[noun="menu_click"] >
 [id^="feed-post-credit-bar"] > [data-n19-posted] + [slot="authorName"] ~ .created-separator { display: none !important; }
 main#main-content search-telemetry-tracker > div[data-testid^="search-post"] a.absolute.inset-0 { z-index: 0 !important; }
 main#main-content search-telemetry-tracker > div[data-testid^="search-post"] :is(a[data-testid="post-title-text"], a[id^="search-post-title"]) { position: relative !important; z-index: 1 !important; }
+main#main-content > shreddit-comments-page-ad { margin: 12px 0 0 48px !important; }
 :is(shreddit-comments-page-ad, shreddit-ad-post) .promoted-name-container > * { flex-shrink: 0 !important; }
 reddit-pdp-right-rail-post h3 { display: block !important; overflow: visible !important; font-size: 14px !important; line-height: 18px !important; max-height: none !important; -webkit-line-clamp: none !important; line-clamp: none !important; }
 [data-n19-later] { display: none !important; }

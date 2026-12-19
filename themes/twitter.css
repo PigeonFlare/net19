@@ -285,6 +285,9 @@ html[data-n19-tp] [data-timeline-entry]:not([role="link"]) > article .text-gray-
     & [data-n19-tl="searchbtn"]::before { content: attr(data-n19-label); font-size: 12px; color: var(--n19-text-2); }
     & [data-n19-tl="searchbtn"] svg { width: 16px !important; height: 16px !important; color: var(--n19-text-2) !important; }
     & [data-n19-tl="searchform"] { position: fixed !important; top: 7px !important; right: max(250px, calc(50% - var(--n19-half) + 170px)) !important; z-index: 61 !important; width: 220px !important; }
+    & [data-n19-tl="searchwrap"] { position: static !important; z-index: auto !important; }
+    & [data-n19-tl="searchwrap"]::before { content: none !important; }
+    & [data-n19-tl="searchform"] > div { height: 32px !important; min-height: 0 !important; padding: 0 12px !important; box-sizing: border-box !important; }
     & [data-n19-tl="searchform"] :is(label, input) { height: 32px !important; min-height: 0 !important; font-size: 12px !important; }
     & [data-n19-tl="tweetbtn"] { position: fixed !important; top: 6px !important; right: max(10px, calc(50% - var(--n19-half))) !important; z-index: 61 !important; width: auto !important; height: 34px !important; min-height: 0 !important; padding: 0 16px !important; margin: 0 !important; }
     & [data-n19-tl="me"] { position: fixed !important; top: 56px !important; left: max(10px, calc(50% - var(--n19-half))) !important; z-index: 5 !important; width: var(--n19-side) !important; height: auto !important; padding: 15px !important; margin: 0 !important; border-radius: 0 !important; background-color: var(--n19-card) !important; border: 1px solid var(--n19-card-rule) !important; }
@@ -296,6 +299,7 @@ html[data-n19-tp] [data-timeline-entry]:not([role="link"]) > article .text-gray-
     & [data-n19-tl="rail"] nav a :is(span, div):not(:has(svg)):not(svg *) { font-size: 13px !important; font-weight: 700 !important; }
     & [data-n19-tl="rail"] nav a:not([href="/home"], [href="/notifications"], [href^="/messages"], [href^="/i/chat"]) :is(span, div):not(:has(svg)):not(svg *) { display: none !important; }
     & [data-n19-tl="rail"] nav a:is([href^="/i/connect_people"], [href^="/i/calls"], [href="/i/grok"], [href^="/i/history"], [href^="/i/jf/creators"]) { display: none !important; }
+    & [data-n19-tl="rail"] nav button :is(span, div):not(:has(svg)):not(svg *) { display: none !important; }
     & [data-n19-tl="rail"] nav a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--n19-blue) !important; }
 
     & [data-n19-tl="cols"] { position: relative !important; display: flex !important; justify-content: center !important; align-items: flex-start !important; gap: 10px !important; width: 100% !important; max-width: none !important; padding: 10px 0 60px !important; box-sizing: border-box !important; }
@@ -304,7 +308,8 @@ html[data-n19-tp] [data-timeline-entry]:not([role="link"]) > article .text-gray-
     & [data-n19-tl="right"] > div { position: static !important; }
     & [data-n19-tl="right"] > div > div { position: static !important; padding: 0 !important; gap: 10px !important; }
     & [data-n19-tl="right"] nav[aria-label="Footer"] { padding: 5px 15px !important; }
-    & [data-n19-tl="mhead"] { position: static !important; }
+    & [data-n19-tl="mhead"] { position: relative !important; top: auto !important; }
+    &[data-n19-tp="status"] [data-n19-tl="mhead"]::before, &[data-n19-tp="profile"] [data-n19-tl="phead"]::before { content: none !important; }
     & [data-n19-tl="gate"] { position: fixed !important; left: 0 !important; right: 0 !important; bottom: 0 !important; width: auto !important; flex-direction: row !important; align-items: center !important; justify-content: center !important; gap: 24px !important; padding: 12px 20px !important; }
     & [data-n19-tl="gate"] > div { padding: 0 !important; }
     & [data-n19-tl="gate"] a { height: 36px !important; min-height: 0 !important; padding: 0 24px !important; width: auto !important; }

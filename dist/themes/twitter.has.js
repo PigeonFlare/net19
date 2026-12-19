@@ -35,6 +35,7 @@
 ["10ydjvl",":is(a,div):has(>svg path[d^=\"M21.742 21.75l-7.563\"])",":is(a,div)","subtree",["d"],[]],
 ["13xsvd8","[data-testid=\"tweet\"] div:has(>[data-testid=\"Tweet-User-Avatar\"])","[data-testid=\"tweet\"] div","subtree",["data-testid"],["data-testid"]],
 ["14pji9k",":is(html[data-n19-tp])[data-n19-tp=\"status\"] [data-n19-tl=\"mhead\"]>div:has(button[aria-label=\"Back\"])",":is(html[data-n19-tp])[data-n19-tp=\"status\"] [data-n19-tl=\"mhead\"]>div","subtree",["aria-label","data-n19-tl","data-n19-tp"],["data-n19-tl","data-n19-tp"]],
+["176g5m0",":is(html[data-n19-tp]) [data-n19-tl=\"rail\"] nav button :is(span,div):has(svg)",":is(html[data-n19-tp]) [data-n19-tl=\"rail\"] nav button :is(span,div)","subtree",["data-n19-tl","data-n19-tp"],["data-n19-tl","data-n19-tp"]],
 ["17c4wcg","span[aria-label=\"Verified account\"]:has(>svg:is([data-icon*=\"government\"],[data-icon*=\"business\"],[data-icon*=\"gold\"],[data-icon*=\"gray\"],[data-icon*=\"affiliate\"]))","span[aria-label=\"Verified account\"]","subtree",["aria-label","data-icon"],[]],
 ["1a9t0vw","[data-testid=\"tweet\"] [role=\"group\"]>div:has(>a[href$=\"/analytics\"])","[data-testid=\"tweet\"] [role=\"group\"]>div","subtree",["data-testid","href","role"],["data-testid","role"]],
 ["1ak75ro","svg[data-testid=\"icon-verified\"]:has(linearGradient)","svg[data-testid=\"icon-verified\"]","subtree",["data-testid"],[]],

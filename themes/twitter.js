@@ -362,10 +362,15 @@ globalThis.net19Theme = {
       for (const el of right.querySelectorAll('div, span')) if (el.textContent.trim() === 'or' && !el.querySelector('a, button') && el.children.length) { mark(el, 'or'); break; }
       const form = right.querySelector('form[role="search"], [role="search"]');
       if (form) mark(form, 'searchform');
+      if (form && !right.querySelector('[data-n19-tl="searchwrap"]')) for (let up = form.parentElement; up && up !== right; up = up.parentElement) if (getComputedStyle(up).zIndex !== 'auto') mark(up, 'searchwrap');
       for (const h of right.querySelectorAll('h2, [role="heading"]')) {
         const kindOf = HEADINGS.find(([test]) => test.test(h.textContent.trim()));
-        const section = h.closest('section, [role="region"]');
-        if (kindOf && section) mark(section, kindOf[1]);
+        let section = h.closest('section, [role="region"]');
+        for (let outer; (outer = section?.parentElement?.closest('section, [role="region"]')) && right.contains(outer);) section = outer;
+        if (kindOf && section) {
+          if (!section.hasAttribute('data-n19-tl')) mark(section, kindOf[1]);
+          for (const inner of section.querySelectorAll('[data-n19-tl="trends"], [data-n19-tl="wtf"]')) inner.removeAttribute('data-n19-tl');
+        }
         if (kindOf?.[1] === 'trends') {
           net19.rename(h, /^(?:what’s happening|what's happening|trending now)$/i, 'Trends for you');
         }
