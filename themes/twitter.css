@@ -320,6 +320,7 @@ html[data-n19-tp] [data-timeline-entry]:not([role="link"]) > article .text-gray-
     &[data-n19-ts="in"]:not([data-n19-tp="profile"]) [data-n19-tl="trends"] { position: absolute !important; top: 150px !important; left: max(10px, calc(50% - var(--n19-half))) !important; width: var(--n19-side) !important; box-sizing: border-box !important; }
     &[data-n19-tp="status"] main { flex-basis: 640px !important; width: 640px !important; border-radius: 6px !important; }
     &[data-n19-tp="status"][data-n19-ts="out"] [data-n19-tl="cols"] { padding-right: calc(var(--n19-side) - 40px) !important; gap: 10px !important; }
+    & body > div:not(:has(main)) > * { z-index: 80 !important; }
     &[data-n19-tp="status"] [data-n19-tl="cols"]::before { content: ""; position: fixed; inset: 0; z-index: 70; background: rgba(0,0,0,.5); pointer-events: none; }
     &[data-n19-tp="status"] main { position: relative !important; z-index: 71 !important; }
     &[data-n19-tp="status"] [data-n19-tl="gate"] { z-index: 72 !important; }

@@ -57,7 +57,14 @@
   const buriedAt = (el, box, width, height) => {
     const x = Math.min(width - 1, Math.max(0, box.left + box.width / 2)), y = Math.min(height - 1, Math.max(0, box.top + box.height / 2));
     const top = document.elementFromPoint(x, y);
-    return !!top && top !== el && !el.contains(top) && !top.contains(el);
+    if (!top || top === el || el.contains(top) || top.contains(el)) return false;
+    const cover = top.closest(PROBE);
+    if (cover) {
+      const over = cover.getBoundingClientRect();
+      return !(over.left >= box.left - 1 && over.right <= box.right + 1 && over.top >= box.top - 1 && over.bottom <= box.bottom + 1);
+    }
+    const near = el.parentElement?.parentElement?.parentElement;
+    return !(near && near !== document.body && near !== root && near.contains(top));
   };
   const measure = (hitTest = false) => {
     const width = innerWidth, height = innerHeight;

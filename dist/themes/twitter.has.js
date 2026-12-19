@@ -30,6 +30,7 @@
 ["0vr6tjo","article .w-10:has(img[alt^=\"@\"])","article .w-10","subtree",["alt","class"],[]],
 ["0xj0as6","article [class~=\"-ms-12\"]:has(>div .x-avatar)","article [class~=\"-ms-12\"]","subtree",["class"],[]],
 ["0yroemu",":is(html[data-n19-tp])[data-n19-tp=\"profile\"] [data-n19-tl=\"pcard\"] div:has(>svg[data-icon=\"icon-link\"])",":is(html[data-n19-tp])[data-n19-tp=\"profile\"] [data-n19-tl=\"pcard\"] div","subtree",["data-icon","data-n19-tl","data-n19-tp"],["data-n19-tl","data-n19-tp"]],
+["0zw6p6y",":is(html[data-n19-tp]) body>div:has(main)",":is(html[data-n19-tp]) body>div","subtree",["data-n19-tp"],["data-n19-tp"]],
 ["10g3iwq","html[data-n19-tp] [data-n19-tl=\"right\"] section :is(button,div):has(a,h2)","html[data-n19-tp] [data-n19-tl=\"right\"] section :is(button,div)","subtree",["data-n19-tl","data-n19-tp"],["data-n19-tl","data-n19-tp"]],
 ["10hjir9",":is(html[data-n19-tp]) [data-n19-tl=\"rail\"] nav a :is(span,div):has(svg)",":is(html[data-n19-tp]) [data-n19-tl=\"rail\"] nav a :is(span,div)","subtree",["data-n19-tl","data-n19-tp"],["data-n19-tl","data-n19-tp"]],
 ["10ydjvl",":is(a,div):has(>svg path[d^=\"M21.742 21.75l-7.563\"])",":is(a,div)","subtree",["d"],[]],
