@@ -165,3 +165,5 @@ div[role="navigation"] .R1QWuf{font-size:13px!important}
 :where(:root:not([data-n19-bare])) form[role="search"]~* [role="button"][aria-label="Share"i][data-dt],:where(:root:not([data-n19-bare])) form[role="search"]+div>[role="button"][aria-label="Share"i]{display:none!important}
 #rso :is(a.DHZ0Bd,.D33W6b a[href],a.Gwptse),#rso :is(a.DHZ0Bd,.D33W6b a[href],a.Gwptse) :is(span,div){color:var(--n19-link)!important;-webkit-text-fill-color:var(--n19-link)!important}
 #rso :is(a.DHZ0Bd,.D33W6b a[href],a.Gwptse):visited,#rso :is(a.DHZ0Bd,.D33W6b a[href],a.Gwptse):visited :is(span,div){color:var(--n19-visited)!important;-webkit-text-fill-color:var(--n19-visited)!important}
+:where(:root:not([data-n19-bare])) [jsname="LNItVb"],[jsname="LNItVb"]:where(:root:not([data-n19-bare])){display:none!important}
+:where(:root:not([data-n19-safe])) [jsname="dtlGSb"],[jsname="dtlGSb"]:where(:root:not([data-n19-safe])){margin-left:0!important}

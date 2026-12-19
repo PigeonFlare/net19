@@ -110,7 +110,7 @@ chrome.runtime.onMessage.addListener((message, sender, respond) => {
   return true;
 });
 chrome.runtime.onInstalled.addListener(({ reason }) => {
-  const tidy = reason === 'install' || reason === 'update' ? cleanUp().catch(() => undefined) : Promise.resolve();
+  const tidy = reason === 'install' || reason === 'update' ? cleanUp().then(() => chrome.storage.local.remove(FIT_KEY)).catch(() => undefined) : Promise.resolve();
   void tidy.then(syncScripts).catch(() => undefined);
 });
 chrome.storage.onChanged.addListener((changes, area) => { if (area === 'local' && changes[FIT_KEY]) void syncFit().catch(() => undefined); });

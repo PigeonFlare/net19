@@ -19,7 +19,7 @@ globalThis.net19Theme = {
       let block = anchor;
       const others = el => [...el.querySelectorAll(result)].some(h => !block.contains(h));
       const adds = el => (el.innerText || '').length - (block.innerText || '').length > 300;
-      while (block.parentElement && block.parentElement !== document.body && !['rso', 'center_col', 'search', 'rcnt', 'main'].includes(block.parentElement.id) && !others(block.parentElement) && !adds(block.parentElement)) block = block.parentElement;
+      while (block.parentElement && block.parentElement !== document.body && !['rso', 'center_col', 'search', 'rcnt', 'main'].includes(block.parentElement.id) && block.parentElement.getAttribute('role') !== 'main' && !block.parentElement.querySelector('#center_col') && !others(block.parentElement) && !adds(block.parentElement)) block = block.parentElement;
       if (!((block !== anchor || anchor.matches('[data-subtree]')) && block.querySelectorAll(result).length <= own)) continue;
       if (!block.querySelector(ANSWER_2019)) { hideBlock(block); continue; }
       pruneAround(block);
@@ -44,7 +44,7 @@ globalThis.net19Theme = {
     }
   };
   const RESULT = 'a[href] h3, h3 a[href]';
-  const hideBlock = el => { el.setAttribute('data-net19-hidden', ''); el.setAttribute('data-net19-ai', ''); el.style.setProperty('display', 'none', 'important'); };
+  const hideBlock = el => { el.setAttribute('data-net19-hidden', ''); el.setAttribute('data-net19-ai', ''); if (!el.hasAttribute('data-net19-was')) el.setAttribute('data-net19-was', el.style.getPropertyValue('display')); el.style.setProperty('display', 'none', 'important'); };
   net19.watch(hide);
 })();
 (() => {
@@ -126,7 +126,7 @@ globalThis.net19Theme = {
   const WEB_RESULT = 'a[href] h3.LC20lb, a.zReHs h3';
   const QUESTION = '.related-question-pair, [jscontroller][data-q][data-lk], [data-initq]';
   const text = el => (el.textContent || '').replace(/\s+/g, ' ').trim();
-  const hide = el => { el.setAttribute('data-net19-hidden', ''); el.style.setProperty('display', 'none', 'important'); };
+  const hide = el => { el.setAttribute('data-net19-hidden', ''); if (!el.hasAttribute('data-net19-was')) el.setAttribute('data-net19-was', el.style.getPropertyValue('display')); el.style.setProperty('display', 'none', 'important'); };
   const widen = anchor => {
     let block = anchor;
     while (block.parentElement && !STOP.includes(block.parentElement.id) && block.parentElement !== document.body) {

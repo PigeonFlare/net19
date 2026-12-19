@@ -557,7 +557,7 @@ globalThis.net19Theme = {
   const LEGAL_WORDS = new Map([['Reddit Rules', 'Content Policy']]);
   const STAT_LATER = /^Contributions$/;
   const hide = el => { if (el && !el.hasAttribute('data-n19-later')) el.setAttribute('data-n19-later', ''); };
-  const gone = el => { hide(el); if (el.getRootNode() !== document) el.style.setProperty('display', 'none', 'important'); };
+  const gone = el => { hide(el); if (el.getRootNode() !== document) (el.hasAttribute('data-net19-was') || el.setAttribute('data-net19-was', el.style.getPropertyValue('display')), el.style.setProperty('display', 'none', 'important')); };
   const boxOf = (el, depth) => { for (let e = el, i = 0; e && i <= depth; e = e.parentElement, i++) if (parseFloat(getComputedStyle(e).borderTopWidth) > 0) return e; return null; };
   const rowWith = (el, pattern) => { for (let e = el.parentElement, i = 0; e && i < 4; e = e.parentElement, i++) if ([...e.querySelectorAll('span, div, p')].some(x => !x.children.length && pattern.test(x.textContent.trim()))) return e.textContent.length < 120 ? e : null; return null; };
   const after2019 = () => {

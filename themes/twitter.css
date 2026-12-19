@@ -267,7 +267,8 @@ html[data-n19-tp] [data-timeline-entry]:not([role="link"]) > article .text-gray-
     & [data-n19-tl="frame"] { width: 100% !important; max-width: none !important; padding-left: 0 !important; padding-right: 0 !important; }
     & [data-n19-tl="shell"] { display: block !important; padding-top: 46px !important; min-height: 100vh !important; }
     & [data-n19-tl="railwrap"] { display: block !important; position: fixed !important; top: 0 !important; left: 0 !important; right: 0 !important; height: 46px !important; z-index: 60 !important; }
-    & [data-n19-tl="rail"] { --x-sidebar-expanded: 1 !important; position: relative !important; display: flex !important; flex-direction: row !important; align-items: center !important; width: auto !important; max-width: calc(2 * var(--n19-half)) !important; height: 46px !important; margin: 0 auto !important; padding: 0 !important; overflow: visible !important; }
+    &:not([data-n19-safe]) [data-n19-tl="rail"] { --x-sidebar-expanded: 1 !important; }
+    & [data-n19-tl="rail"] { position: relative !important; display: flex !important; flex-direction: row !important; align-items: center !important; width: auto !important; max-width: calc(2 * var(--n19-half)) !important; height: 46px !important; margin: 0 auto !important; padding: 0 !important; overflow: visible !important; }
     & [data-n19-tl="rail"] > div:has([data-n19-tl="logo"]) { width: auto !important; height: 46px !important; justify-content: flex-start !important; }
     & a[data-n19-tl="logo"][href] { display: flex !important; align-items: center !important; width: auto !important; height: 46px !important; padding: 0 12px 0 30px !important; border-radius: 0 !important; background-size: 22px 22px !important; background-position: 0 center !important; }
     & [data-n19-tl="logo"] > svg { display: none !important; }

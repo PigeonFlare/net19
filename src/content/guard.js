@@ -385,8 +385,10 @@ import { rgba } from './color.js';
     for (const [el, count] of hiders) {
       if (count < 3) continue;
       protectedBlocks.add(el);
+      const was = el.getAttribute('data-net19-was');
       for (const a of marks(el)) el.removeAttribute(a.name);
-      if (el.style.display === 'none') el.style.removeProperty('display');
+      el.removeAttribute('data-net19-was');
+      if (el.style.display === 'none') { if (was) el.style.setProperty('display', was); else el.style.removeProperty('display'); }
       if (getComputedStyle(el).display === 'none') el.style.setProperty('display', 'block', 'important');
     }
   };

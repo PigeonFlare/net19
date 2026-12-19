@@ -1,10 +1,10 @@
-html { --n19-page: #faf9fa; --n19-surface: #fff; --n19-rail: #19171c; --n19-rail-hover: #232127; --n19-side-head: #dad8de; --n19-text: #19171c; --n19-text-alt: #322f37; --n19-text-2: #6e6779;
+html { --n19-page: #faf9fa; --n19-surface: #fff; --n19-rail: #efeef1; --n19-rail-hover: #dad8de; --n19-side-head: #322f37; --n19-text: #19171c; --n19-text-alt: #322f37; --n19-text-2: #6e6779;
   --n19-border: #dad8de; --n19-purple: #6441a4; --n19-purple-hover: #7d5bbe; --n19-purple-dark: #4b367c; --n19-link: #6441a4;
   --n19-bar: #6441a4; --n19-bar-border: #6441a4; --n19-bar-link: #fff; --n19-bar-link-hover: #fff; --n19-bar-active: #4b367c; --n19-bar-icon: #fff; --n19-logo: #fff;
   --n19-field: #4b367c; --n19-field-border: #4b367c; --n19-field-text: #fff; --n19-placeholder: #dad8de; --n19-field-button: #4b367c; --n19-field-icon: #dad8de;
   --n19-button-2: #e5e3e8; --n19-button-2-hover: #dad8de; --n19-button-2-text: #19171c;
   --n19-chat-field: #fff; --n19-chat-field-border: #dad8de; --n19-chat-field-text: #19171c; --n19-chat-placeholder: #898395;
-  --n19-tag: #efeef1; --n19-tag-text: #322f37; --n19-side-name: #faf9fa; --n19-side-meta: #898395; --n19-live: #e91916; --n19-shade: rgba(0,0,0,.6); --n19-card-shadow: 0 1px 2px rgba(0,0,0,.1); }
+  --n19-tag: #efeef1; --n19-tag-text: #322f37; --n19-side-name: #19171c; --n19-side-meta: #6e6779; --n19-live: #e91916; --n19-shade: rgba(0,0,0,.6); --n19-card-shadow: 0 1px 2px rgba(0,0,0,.1); }
 html[data-net19-mode="dark"] { --n19-page: #0e0c13; --n19-surface: #19171c; --n19-rail: #19171c; --n19-rail-hover: #232127; --n19-side-head: #dad8de; --n19-text: #dad8de; --n19-text-alt: #b8b5c0; --n19-text-2: #898395;
   --n19-border: #2c2833; --n19-purple: #6441a4; --n19-purple-hover: #7d5bbe; --n19-purple-dark: #4b367c; --n19-link: #a991d4;
   --n19-bar: #6441a4; --n19-bar-border: #6441a4; --n19-bar-link: #fff; --n19-bar-link-hover: #fff; --n19-bar-active: #4b367c; --n19-bar-icon: #fff; --n19-logo: #fff;
@@ -166,6 +166,10 @@ nav.top-nav, #side-nav, .side-nav { --color-text-base: #efeff1 !important; --col
   --color-background-button-secondary-default: rgba(255,255,255,.15) !important; --color-background-button-secondary-hover: rgba(255,255,255,.22) !important; --color-text-button-secondary: #fff !important; }
 nav.top-nav { --color-background-base: var(--n19-bar) !important; --color-background-alt: var(--n19-bar) !important; }
 #side-nav, .side-nav { --color-background-base: var(--n19-rail) !important; --color-background-alt: var(--n19-rail) !important; color: #efeff1 !important; }
+html:not([data-net19-mode="dark"]) :is(#side-nav, .side-nav) { color: var(--n19-text) !important; --color-text-base: var(--n19-text) !important; --color-text-alt: var(--n19-text-alt) !important; --color-text-alt-2: var(--n19-text-2) !important; --color-text-label: var(--n19-text-alt) !important;
+  --color-text-button-text: var(--n19-text) !important; --color-text-button-text-hover: var(--n19-text) !important; --color-text-interactable: var(--n19-text) !important; --color-text-interactable-hover: var(--n19-text) !important; --color-text-hint: var(--n19-text-2) !important;
+  --color-text-tab: var(--n19-text-alt) !important; --color-fill-base: var(--n19-text) !important; --color-fill-alt: var(--n19-text-alt) !important; --color-fill-alt-2: var(--n19-text-2) !important; --color-fill-button-icon: var(--n19-text-alt) !important; --color-fill-button-icon-hover: var(--n19-text) !important;
+  --color-background-button-text-hover: rgba(0,0,0,.08) !important; --color-background-button-text-active: rgba(0,0,0,.12) !important; --color-background-interactable-hover: rgba(0,0,0,.06) !important; --color-background-interactable-active: rgba(0,0,0,.1) !important; --color-background-hover: rgba(0,0,0,.06) !important; }
 :is(nav.top-nav, #side-nav, .side-nav) :is([role="dialog"], [role="menu"], [role="tooltip"], .tw-balloon, [class*="ScBalloon"]) {
   --color-text-base: var(--n19-text) !important; --color-text-alt: var(--n19-text-alt) !important; --color-text-alt-2: var(--n19-text-2) !important; --color-text-label: var(--n19-text) !important;
   --color-text-button-text: var(--n19-text) !important; --color-text-interactable: var(--n19-text) !important; --color-text-hint: var(--n19-text-2) !important; --color-text-link: var(--n19-link) !important; --color-text-tab: var(--n19-text) !important;
