@@ -1,6 +1,6 @@
 {
   "theme": "twitter",
-  "era": "Legacy twitter.com layout (Jan to mid-July 2019), the default for every desktop user until the React redesign reached everyone on 2019-07-15; later-2019 React features (Share, Relevant people, Explore) are kept only where the legacy page had an equivalent",
+  "era": "The twitter.com redesign that rolled out to every desktop user on 2019-07-15: a left navigation column (bird, Home, Explore, Notifications, Messages, Bookmarks, Lists, Profile, More, Tweet button), a 600px timeline column and a right column with Search Twitter, Trends for you and Who to follow; the theme restyles X's own three-column layout in place rather than rebuilding the earlier top-bar layout",
   "sources": [
     {
       "id": "s1",
