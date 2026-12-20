@@ -1,5 +1,6 @@
 (globalThis.net19Has ??= []).push(
 ["000wxf4",".u01b__logo:has(>svg.u01b__icon-home)",".u01b__logo","subtree",["class"],[]],
+["00c3te1","html article [data-engagement-action=\"like\"]:has(svg[data-icon=\"icon-heart-fill\"])","html article [data-engagement-action=\"like\"]","subtree",["data-engagement-action","data-icon"],[]],
 ["01ckh02","[aria-modal=\"true\"] [role=\"group\"]>div:has(>a[href$=\"/analytics\"])","[aria-modal=\"true\"] [role=\"group\"]>div","subtree",["aria-modal","href","role"],["aria-modal","role"]],
 ["01eqbp4","button:has(>span>svg[data-icon^=\"icon-grok\"])","button","subtree",["data-icon"],[]],
 ["01he0k6","svg:has(>g>path[d^=\"M21.742 21.75l-7.563\"])","svg","subtree",["d"],[]],

@@ -92,7 +92,7 @@ globalThis.net19Theme = {
       const labels = [...list.querySelectorAll('[role="tab"]')].map(t => t.textContent.trim());
       if (labels.includes('For you') && labels.includes('Following')) { list.setAttribute('data-n19-tw', 'hometabs'); walk(list); }
     }
-    const profile = document.querySelector('header nav a[data-testid="AppTabBar_Profile_Link"]');
+    const profile = document.querySelector('header nav a[data-testid="AppTabBar_Profile_Link"], nav[aria-label="Primary"] a:has(svg[data-icon="icon-person"])');
     if (profile && !profile.parentElement.querySelector('a[data-net19-nav]')) {
       const user = profile.getAttribute('href') || '';
       for (const [label, href, d] of [['Bookmarks', '/i/bookmarks', 'M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2zm0 15-5-2.18L7 18V5h10v13z'], ['Lists', `${user}/lists`, 'M3 5h2v2H3zm4 0h14v2H7zM3 11h2v2H3zm4 0h14v2H7zm-4 6h2v2H3zm4 0h14v2H7z']]) {
@@ -103,12 +103,14 @@ globalThis.net19Theme = {
         copy.setAttribute('aria-label', text);
         copy.setAttribute('data-net19-nav', '');
         copy.removeAttribute('data-testid');
+        copy.removeAttribute('id');
+        copy.querySelector('svg')?.removeAttribute('data-icon');
         copy.removeAttribute('aria-current');
         const group = copy.querySelector('svg g') || copy.querySelector('svg');
         const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
         path.setAttribute('d', d);
         group?.replaceChildren(path);
-        const span = copy.querySelector('div[dir] span');
+        const span = copy.querySelector('div[dir] span') || [...copy.querySelectorAll('span, div')].find(el => !el.children.length && el.textContent.trim());
         if (span) span.textContent = text;
         profile.before(copy);
       }
@@ -304,6 +306,7 @@ globalThis.net19Theme = {
     for (const stale of shell.querySelectorAll('[data-n19-tl="rail"]')) if (stale !== rail) stale.removeAttribute('data-n19-tl');
     if (rail) {
       mark(rail, 'rail');
+      if (shell.parentElement && shell.parentElement !== document.body) mark(shell.parentElement, 'frame');
       const signedIn = !!rail.querySelector('a[href="/home"], a[href="/notifications"], a[href="/compose/post"]');
       setAttr(root, 'data-n19-ts', signedIn ? 'in' : 'out');
       const logo = rail.querySelector('a[aria-label="X"], a[href="/home"]:has(svg[data-icon="icon-logo-x"])');
