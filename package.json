@@ -20,7 +20,8 @@
     "audit:words": "node scripts/audit/words.mjs",
     "audit:rhythm": "node scripts/audit/rhythm.mjs",
     "audit:churn": "node scripts/audit/churn.mjs",
-    "audit:has": "node --import tsx scripts/audit/has.mjs"
+    "audit:has": "node --import tsx scripts/audit/has.mjs",
+    "audit:gate": "node scripts/audit/gate.mjs"
   },
   "engines": {
     "node": ">=22"

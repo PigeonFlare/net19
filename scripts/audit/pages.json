@@ -1,0 +1,82 @@
+{
+  "twitch": [
+    {
+      "type": "channel",
+      "from": "https://www.twitch.tv/directory/all",
+      "pick": "twitchLive"
+    }
+  ],
+  "reddit": [
+    {
+      "type": "post",
+      "from": "https://www.reddit.com/r/AskReddit/top/?t=day",
+      "pick": "redditPost"
+    }
+  ],
+  "shreddit": [
+    {
+      "type": "post",
+      "from": "https://www.reddit.com/r/AskReddit/top/?t=day",
+      "pick": "redditPost"
+    }
+  ],
+  "cnn": [
+    {
+      "type": "article",
+      "from": "https://www.cnn.com/politics",
+      "pick": "cnnArticle"
+    }
+  ],
+  "twitter": [
+    {
+      "type": "profile",
+      "url": "https://x.com/NASA"
+    },
+    {
+      "type": "tweet",
+      "from": "https://x.com/NASA",
+      "pick": "tweet"
+    },
+    {
+      "type": "photo",
+      "from": "@tweet",
+      "pick": "photo"
+    }
+  ],
+  "youtube": [
+    {
+      "type": "watch",
+      "url": "https://www.youtube.com/watch?v=jNQXAC9IVRw"
+    }
+  ],
+  "wikipedia": [
+    {
+      "type": "article",
+      "url": "https://en.wikipedia.org/wiki/Albert_Einstein"
+    }
+  ],
+  "github": [
+    {
+      "type": "repository",
+      "url": "https://github.com/microsoft/vscode"
+    }
+  ],
+  "amazon": [
+    {
+      "type": "search",
+      "url": "https://www.amazon.com/s?k=headphones"
+    }
+  ],
+  "google": [
+    {
+      "type": "search",
+      "url": "https://www.google.com/search?q=weather+tomorrow"
+    }
+  ],
+  "bing": [
+    {
+      "type": "search",
+      "url": "https://www.bing.com/search?q=weather+tomorrow"
+    }
+  ]
+}
