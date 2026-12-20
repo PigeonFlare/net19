@@ -126,7 +126,7 @@ body:has(#app-header) [data-e2e="recommend-list-item-container"] { height: calc(
 [class*="--DivMainNavContainer"] > :is(div, h2):has(a:is([data-e2e="nav-shop"], [data-e2e="nav-explore"], [data-e2e="nav-short-drama"], [data-e2e="nav-live"], [data-e2e="nav-upload"], [data-e2e="nav-friends"], [data-e2e="nav-activity"], [data-e2e="nav-messages"], [data-e2e="nav-effects"], [data-e2e="nav-studio"])):not(:has(:is([data-e2e="nav-foryou"], [data-e2e="nav-following"], [data-e2e="nav-profile"], [data-e2e="nav-more-menu"]))),
 [class*="--DivMainNavContainer"] > :is(div, h2):has(button:is([aria-label="Shop"], [aria-label="Explore"], [aria-label="Friends"], [aria-label="LIVE"], [aria-label="Short dramas"], [aria-label="Activity"], [aria-label="Messages"], [aria-label="Upload"])):not(:has(a:is([data-e2e="nav-foryou"], [data-e2e="nav-following"], [data-e2e="nav-profile"]))),
 [class*="--DivLiveNavWrapper"], [data-e2e="nav-shop"], [data-e2e="nav-short-drama"], [data-e2e="nav-live"], [data-e2e="nav-explore"], [data-e2e="nav-friends"],
-[data-e2e="top-right-action-bar-get-coin"],
+[data-e2e="top-right-action-bar-get-coin"], [data-e2e="side-nav-utilities"],
 li[data-sonner-toast]:has([class*="--DivShopIconContainer"]), [data-e2e="notice-list-item"]:has([class*="--DivShopIconContainer"]),
 [data-e2e="recommend-list-item-container"] [class*="--DivOverlayBottomLeadingTagsContainer"], [data-e2e="poi-tag"],
 :is([data-e2e="recommend-list-item-container"], [class*="--DivVideoDetailContainer"]) a:is([href*="/effect/"], [href*="/sticker/"]),

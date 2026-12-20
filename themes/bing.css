@@ -35,6 +35,7 @@ html[data-net19-mode="dark"] { --n19-title: #8ab4f8; --n19-url: #81c995; --n19-f
 #aitools, .aitools, #sb_form a[href*="copilot" i], #sb_form [aria-label*="Copilot" i], [id*="copilot" i]:not(body):not(html),
 #b_sydConvCont, .b_hpcopilot, .hp_copilot, #codex, .cib-serp-main, #hp_app #vs_cont > .vs { display: none !important; }
 #hp_app .dimmer.hp_focus_overlay { display: none !important; }
+.hp_body_ssrshell ~ #hp_app, .hp_body_ssrshell ~ #hp_app > .hp_body { height: 0 !important; min-height: 0 !important; }
 .mc_caro, #vs_cont .mc_vtvc, #vs_cont .mc_vtvc_con { border-radius: 0 !important; }
 
 #b_header .b_logoArea { position: absolute !important; left: 58px !important; top: 24px !important; width: 28px !important; height: 36px !important; margin: 0 !important; }

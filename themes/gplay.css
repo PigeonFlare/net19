@@ -40,6 +40,7 @@ html[data-n19-g="play"] {
 
   & :is([role="dialog"], [role="alertdialog"], .VfPpkd-P5QLlc) { border-radius: 2px !important; }
   & [role="list"]:has(> [role="listitem"] > a[href*="?device="]) { display: none !important; }
+  & c-wiz:has(> div > div > div > [role="list"] > [role="listitem"] > a[href*="?device="]) + div { padding-top: 0 !important; }
   & [role="list"]:has(> [role="listitem"] > [role="button"][data-single-select]:is([aria-label="Phone"], [aria-label="Tablet"], [aria-label="Desktop"], [aria-label="Chromebook"], [aria-label="Watch"], [aria-label="TV"], [aria-label="Car"])) { display: none !important; }
   & button[data-video-url][aria-label^="Play "] { display: none !important; }
   & [data-is-touch-wrapper]:has(> button[disabled]):has(+ [data-is-touch-wrapper]) { display: none !important; }

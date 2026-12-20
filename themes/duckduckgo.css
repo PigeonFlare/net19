@@ -56,6 +56,7 @@ body.body--serp [data-testid="duckbar"] nav a[href*="assist=true"], body.body--s
 body.body--serp [data-testid="duckbar"] :is(div, section, nav, ul, li) { background: transparent !important; box-shadow: none !important; }
 body.body--serp [data-testid="duckbar"] :is(div, section, nav, ul, li)::before, body.body--serp [data-testid="duckbar"] :is(div, section, nav, ul, li)::after { background: none !important; box-shadow: none !important; }
 body.body--serp :is([data-testid="serp-popover-promo"], [data-testid="privacy-reminder"]) { display: none !important; }
+body.body--serp .footer section:has(> div > :is(a, svg)) { display: none !important; }
 
 body.body--serp article[data-testid="result"] { display: flex !important; flex-direction: column !important; padding-top: 8px !important; padding-bottom: 8px !important; border: 0 !important; }
 body.body--serp article[data-testid="result"] > * { order: 3; }

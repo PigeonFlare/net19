@@ -60,6 +60,7 @@ body.body--serp [data-testid="duckbar"] nav a[data-n19-ddg="tab-on"]{color:var(-
 body.body--serp [data-testid="duckbar"] :is(div,section,nav,ul,li){background:transparent!important;box-shadow:none!important}
 body.body--serp [data-testid="duckbar"] :is(div,section,nav,ul,li)::before,body.body--serp [data-testid="duckbar"] :is(div,section,nav,ul,li)::after{background:none!important;box-shadow:none!important}
 :where(:root:not([data-n19-bare])) body.body--serp :is([data-testid="serp-popover-promo"],[data-testid="privacy-reminder"]){display:none!important}
+:where(:root:not([data-n19-bare])) body.body--serp .footer section:is(:where([data-n19-h~="0myec8e"]),:not(n19-never):not(n19-never):not(*)){display:none!important}
 :where(:root:not([data-n19-safe])) body.body--serp article[data-testid="result"],body.body--serp article[data-testid="result"]:where([data-n19-made],[data-n19-made] *){display:flex!important;flex-direction:column!important;padding-top:8px!important;padding-bottom:8px!important}
 body.body--serp article[data-testid="result"]{border:0!important}
 :where(:root:not([data-n19-safe])) body.body--serp article[data-testid="result"]>*,body.body--serp article[data-testid="result"]>*:where([data-n19-made],[data-n19-made] *){order:3}

@@ -157,6 +157,7 @@ html body :is(.vertical-selector-card__container, [class*="vertical-selector__wr
 html [data-net19-hidden][data-net19-hidden] { display: none !important; }
 main [role="tablist"] [role="tab"] :is(p, span) { font-size: 14px !important; font-weight: 400 !important; }
 main [role="tablist"] a[role="tab"][href$="/schedule"] { display: none !important; }
+.channel-panels:empty { display: none !important; }
 nav.top-nav, #side-nav, .side-nav { --color-text-base: #efeff1 !important; --color-text-alt: #dad8de !important; --color-text-alt-2: #adadb8 !important; --color-text-label: #dad8de !important;
   --color-text-button-text: #efeff1 !important; --color-text-button-text-hover: #fff !important; --color-text-interactable: #efeff1 !important; --color-text-interactable-hover: #fff !important; --color-text-hint: #adadb8 !important;
   --color-text-link: #bfabff !important; --color-text-link-hover: #fff !important; --color-text-tab: #dad8de !important; --color-text-tag: #dad8de !important; --color-background-tag-default: #322f37 !important;

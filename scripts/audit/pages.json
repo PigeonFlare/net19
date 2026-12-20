@@ -78,5 +78,11 @@
       "type": "search",
       "url": "https://www.bing.com/search?q=weather+tomorrow"
     }
+  ],
+  "tiktok": [
+    {
+      "type": "explore",
+      "url": "https://www.tiktok.com/explore"
+    }
   ]
 }

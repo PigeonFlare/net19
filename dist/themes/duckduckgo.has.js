@@ -3,6 +3,7 @@
 ["0hi6rc7","body.body--serp article[data-testid=\"result\"]>div:has(>button[type=\"button\"])","body.body--serp article[data-testid=\"result\"]>div","subtree",["class","data-testid","type"],["class","data-testid"]],
 ["0hmmtrm","body.body--serp article[data-testid=\"result\"]>div:has([data-testid=\"result-extras-url-link\"])","body.body--serp article[data-testid=\"result\"]>div","subtree",["class","data-testid"],["class","data-testid"]],
 ["0k90359","body.body--serp article[data-testid=\"result\"] div:has(>div>span>a[data-testid=\"result-extras-site-search-link\"])","body.body--serp article[data-testid=\"result\"] div","subtree",["class","data-testid"],["class","data-testid"]],
+["0myec8e","body.body--serp .footer section:has(>div>:is(a,svg))","body.body--serp .footer section","subtree",["class"],["class"]],
 ["0psqiqc","body.body--serp article[data-testid=\"result\"]>div:has([data-testid^=\"result-extras\"])","body.body--serp article[data-testid=\"result\"]>div","subtree",["class","data-testid"],["class","data-testid"]],
 ["0sg0o22","body.body--serp [data-testid=\"search-form-input-wrapper\"]:has([data-testid=\"search-autocomplete-menu\"] [role=\"option\"])","body.body--serp [data-testid=\"search-form-input-wrapper\"]","subtree",["class","data-testid","role"],["class"]],
 ["0u41l6p","body.body--serp article[data-testid=\"result\"] div:has(>a[data-testid=\"result-extras-url-link\"])","body.body--serp article[data-testid=\"result\"] div","subtree",["class","data-testid"],["class","data-testid"]],

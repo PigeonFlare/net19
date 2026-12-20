@@ -8,4 +8,5 @@
 ["0y4rsfq","section:has(>div [data-testid=\"rich-title-row-shelf-header\"] a[href$=\"/audiobooks\"])","section","subtree",["data-testid","href"],[]],
 ["13amf3s","[data-testid=\"global-nav-bar\"] form[role=\"search\"] span:has(>kbd)","[data-testid=\"global-nav-bar\"] form[role=\"search\"] span","subtree",["data-testid","role"],["data-testid","role"]],
 ["1gepn46","[data-testid=\"action-bar-row\"] [data-testid=\"play-button\"]:has(.n19-play)","[data-testid=\"action-bar-row\"] [data-testid=\"play-button\"]","subtree",["class","data-testid"],["data-testid"]],
-["1ialdf3","[data-testid=\"action-bar-row\"] div:has(>button[aria-label$=\"view\"i])","[data-testid=\"action-bar-row\"] div","subtree",["aria-label","data-testid"],["data-testid"]]);
+["1ialdf3","[data-testid=\"action-bar-row\"] div:has(>button[aria-label$=\"view\"i])","[data-testid=\"action-bar-row\"] div","subtree",["aria-label","data-testid"],["data-testid"]],
+["1qmeta5","[data-testid=\"root\"]>div>div:has(aside[aria-label=\"Now playing view\"])","[data-testid=\"root\"]>div>div","subtree",["aria-label","data-testid"],["data-testid"]]);
