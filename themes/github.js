@@ -73,7 +73,7 @@ globalThis.net19Theme = {
   const globalNav = () => {
     const header = document.querySelector('header.GlobalNav');
     if (!header) return;
-    const left = header.querySelector('[class*="styles-module__left__"]'), mid = header.querySelector('[class*="styles-module__center__"]'), right = header.querySelector('[class*="styles-module__right__"]');
+    const left = header.querySelector('[data-testid="top-nav-left"], [class*="styles-module__left__"]'), mid = header.querySelector('[data-testid="top-nav-center"], [class*="styles-module__center__"]'), right = header.querySelector('[data-testid="top-nav-right"], [class*="styles-module__right__"]');
     if (!left || !mid || !right) return;
     if (!mid.querySelector(':scope > [data-n19-links]')) {
       const nav = document.createElement('nav'); nav.setAttribute('data-n19-links', '');
@@ -88,7 +88,7 @@ globalThis.net19Theme = {
       const text = net19.say('Search or jump to…');
       if (text) { const label = document.createElement('span'); label.setAttribute('data-net19-label', ''); label.textContent = text; search.append(label); }
     }
-    const plus = right.querySelector('button[class*="GlobalCreateMenu"]');
+    const plus = right.querySelector('button[class*="GlobalCreateMenu"], button[aria-labelledby^="global-create-menu"]');
     if (plus && !right.querySelector('[data-n19-bell]')) {
       const bell = document.createElement('a'); bell.href = '/notifications'; bell.setAttribute('data-n19-bell', ''); bell.setAttribute('aria-label', 'Notifications'); bell.append(icon(BELL));
       plus.before(bell);

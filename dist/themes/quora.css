@@ -6,12 +6,12 @@ body :is(.qu-bg--gray_ultralight,.qu-bg--gray_ultralight_wash){background-color:
 .dom_annotate_site_header,.spacing_log_header_main{background:var(--n19-header)!important;border-bottom:1px solid var(--n19-line)!important;box-shadow:0 1px 2px rgba(0,0,0,.04)!important}
 .dom_annotate_site_header svg[class*="Logo"i],.dom_annotate_site_header a[href="/"] svg{color:var(--n19-red)!important}
 .spacing_log_header_nav{background:transparent!important;box-shadow:none!important;border:0!important}
-:where(:root:not([data-n19-safe])) .spacing_log_header_nav,.spacing_log_header_nav:where(:root:not([data-n19-safe])){justify-content:flex-start!important}
+:where(:root:not([data-n19-safe])) .spacing_log_header_nav,.spacing_log_header_nav:where(:root:not([data-n19-safe])),.spacing_log_header_nav:where([data-n19-made],[data-n19-made] *){justify-content:flex-start!important}
 .spacing_log_header_nav a[href]{color:var(--n19-text-2)!important;border-radius:0!important}
 .spacing_log_header_nav a[href]:hover{background:transparent!important;color:var(--n19-red)!important}
-:where(:root:not([data-n19-safe])) .spacing_log_header_nav [data-n19-label],.spacing_log_header_nav:where(:root:not([data-n19-safe])) [data-n19-label]{margin-left:6px}
+:where(:root:not([data-n19-safe])) .spacing_log_header_nav [data-n19-label],.spacing_log_header_nav:where(:root:not([data-n19-safe])) [data-n19-label],.spacing_log_header_nav [data-n19-label]:where([data-n19-made],[data-n19-made] *){margin-left:6px}
 .spacing_log_header_nav [data-n19-label]{font-size:13px;font-weight:500}
-:where(:root:not([data-n19-safe])) .spacing_log_header_nav [data-n19-label],.spacing_log_header_nav:where(:root:not([data-n19-safe])) [data-n19-label]{white-space:nowrap}
+:where(:root:not([data-n19-safe])) .spacing_log_header_nav [data-n19-label],.spacing_log_header_nav:where(:root:not([data-n19-safe])) [data-n19-label],.spacing_log_header_nav [data-n19-label]:where([data-n19-made],[data-n19-made] *){white-space:nowrap}
 :where(:root:not([data-n19-bare])) .spacing_log_header_nav a[href="/following"],.spacing_log_header_nav:where(:root:not([data-n19-bare])) a[href="/following"],:where(:root:not([data-n19-bare])) .spacing_log_header_nav a[href$="quora.com/following"],.spacing_log_header_nav:where(:root:not([data-n19-bare])) a[href$="quora.com/following"]{display:none!important}
 .dom_annotate_site_header input{background:var(--n19-field)!important;border:1px solid var(--n19-field-border)!important;border-radius:3px!important;box-shadow:none!important}
 .puppeteer_test_add_question_button,.puppeteer_test_search_add_question{background:var(--n19-red)!important;border-color:var(--n19-red)!important;color:#fff!important;border-radius:3px!important}
@@ -20,7 +20,7 @@ body :is(.qu-bg--gray_ultralight,.qu-bg--gray_ultralight_wash){background-color:
 .dom_annotate_question_header .puppeteer_test_question_title,.dom_annotate_question_header .puppeteer_test_question_title span{font-size:24px!important;line-height:1.25!important}
 .dom_annotate_question_header{background:var(--n19-page)!important;border-radius:0!important;box-shadow:none!important}
 :is([class*="dom_annotate_question_answer_item"],[class*="dom_annotate_multifeed_bundle"],[class*="dom_annotate_multifeed_home_feed"]>div){background:var(--n19-card)!important;border:0!important;border-bottom:1px solid var(--n19-line)!important;border-radius:0!important;box-shadow:none!important}
-:where(:root:not([data-n19-safe])) :is([class*="dom_annotate_question_answer_item"],[class*="dom_annotate_multifeed_bundle"],[class*="dom_annotate_multifeed_home_feed"]>div),:is([class*="dom_annotate_question_answer_item"],[class*="dom_annotate_multifeed_bundle"],[class*="dom_annotate_multifeed_home_feed"]>div):where(:root:not([data-n19-safe])){margin-bottom:0!important}
+:where(:root:not([data-n19-safe])) :is([class*="dom_annotate_question_answer_item"],[class*="dom_annotate_multifeed_bundle"],[class*="dom_annotate_multifeed_home_feed"]>div),:is([class*="dom_annotate_question_answer_item"],[class*="dom_annotate_multifeed_bundle"],[class*="dom_annotate_multifeed_home_feed"]>div):where(:root:not([data-n19-safe])),:is([class*="dom_annotate_question_answer_item"],[class*="dom_annotate_multifeed_bundle"],[class*="dom_annotate_multifeed_home_feed"]>div):where([data-n19-made],[data-n19-made] *){margin-bottom:0!important}
 :is([class*="dom_annotate_question_answer_item"],[class*="dom_annotate_multifeed_bundle"]) .q-text:not(.puppeteer_test_question_title) p,:is([class*="dom_annotate_question_answer_item"],[class*="dom_annotate_multifeed_bundle"]) .q-text .q-relative>span{font-family:var(--n19-serif)!important;font-size:15px!important;line-height:1.6!important}
 .spacing_log_answer_header a,.spacing_log_answer_header .q-text{font-size:13px!important}
 .spacing_log_answer_header a[href*="/profile/"]{color:var(--n19-text)!important;font-weight:700!important}

@@ -320,3 +320,5 @@ html[data-net19-mode="dark"] #gb form button[aria-label="Advanced search" i] { b
 #gb span[data-is-tooltip-wrapper]:has(> button[aria-label="AI Overview search" i]), #gb button[aria-label="AI Overview search" i] { display: none !important; }
 html[data-net19-mode="dark"] body.docs-gm :is(#docs-titlebar-container, #docs-toolbar-wrapper, #docs-toolbar, .docs-titlebar-buttons, #docs-header) .docs-icon-img { filter: invert(1) hue-rotate(180deg) !important; }
 html[data-net19-mode="dark"] body.docs-gm #docs-revisions-appbarbutton::after, html[data-net19-mode="dark"] body.docs-gm :is(.docs-save-indicator-badge, .docs-titlebar-badge .docs-save-indicator-text) { color: #bdc1c6 !important; }
+#drive-main-page :is(div:has(> [data-test-id="help-me-organize-chip-container"]), div:has(> * > * > [data-test-id="help-me-organize-chip-container"]), div:has(> * > * > * > [data-test-id="help-me-organize-chip-container"])) { min-height: 0 !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+#drive-main-page [data-test-id="help-me-organize-chip-container"] ~ div:has(> drive-collection) { height: auto !important; min-height: 0 !important; }

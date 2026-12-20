@@ -3,16 +3,16 @@ html[data-net19-mode="dark"]{--n19-page:#f6f6f6;--n19-content:#fff}
 body.skin-vector-legacy{background-color:var(--n19-page)}
 body.skin-vector-legacy .mw-body{background-color:var(--n19-content)}
 html[lang="en"] body.skin-vector-legacy #p-logo a.mw-wiki-logo{background-image:image-set(url("https://en.wiktionary.org/static/images/project-logos/enwiktionary.png") 1x, url("https://en.wiktionary.org/static/images/project-logos/enwiktionary-2x.png") 2x)!important;background-size:136px 165px!important;background-position:center center!important;background-repeat:no-repeat!important}
-:where(:root:not([data-n19-safe])) body.skin-vector-legacy .vector-menu-tabs-legacy li a{padding-top:calc(1.25em - 5px)!important}
+:where(:root:not([data-n19-safe])) body.skin-vector-legacy .vector-menu-tabs-legacy li a,body.skin-vector-legacy .vector-menu-tabs-legacy li a:where([data-n19-made],[data-n19-made] *){padding-top:calc(1.25em - 5px)!important}
 :where(:root:not([data-n19-bare])) body.skin-vector-legacy #simpleSearch #mw-searchButton.mw-fallbackSearchButton{visibility:hidden!important}
 :where(:root:not([data-n19-bare])) body.skin-vector-legacy :is(#t-urlshortener,#t-urlshortener-qrcode,#t-parsermigration,#parsermigration-switch-to-legacy,#t-collapsible-toggle-all,#t-expand-all,.wb-otherproject-abstract,.wb-otherproject-wikifunctions,#footer-places-legal-safety-contacts,#footer-places-wm-codeofconduct,#footer-info-renderedwith,#p-dock-bottom),:where(:root:not([data-n19-bare])) body.skin-vector-legacy #mw-panel li:is([data-n19-h~="0veo3kg"],.n19-never:not(n19-never):not(*)),:where(:root:not([data-n19-bare])) body.skin-vector-legacy :is(.ve-init-mw-diffPage-diffMode,.mw-diffPage-inlineToggle-container),:where(:root:not([data-n19-bare])) body.skin-vector-legacy :is(#vector-sticky-header,.vector-sticky-header,#vector-appearance,#vector-appearance-pinned-container,.vector-appearance-landmark,.vector-client-prefs-landmark,.vector-page-toolbar,.vector-column-end){display:none!important}
 html[data-net19-reskin]:where(:root:not([data-n19-bare])) body{visibility:hidden!important}
 :where(:root:not([data-n19-bare])) body.skin-vector-legacy :is(.ext-discussiontools-init-pageframe-latestcomment,.ext-discussiontools-init-section-metadata,.ext-discussiontools-init-replylink-buttons,.ext-discussiontools-init-section-overflowMenuButton,.ext-discussiontools-init-section-subscribe,nav[data-n19-empty]){display:none!important}
 :where(:root:not([data-n19-bare])) body.skin-vector-legacy :is(.mw-advancedSearch-container,#mw-interwiki-results,.mw-search-pager-top,.mw-search-result-ns-0 .searchResultImage-thumbnail){display:none!important}
-:where(:root:not([data-n19-safe])) body.skin-vector-legacy .mw-search-profile-tabs{display:block!important}
-:where(:root:not([data-n19-safe])) body.skin-vector-legacy #p-lang li.interlanguage-link{display:list-item!important}
+:where(:root:not([data-n19-safe])) body.skin-vector-legacy .mw-search-profile-tabs,body.skin-vector-legacy .mw-search-profile-tabs:where([data-n19-made],[data-n19-made] *){display:block!important}
+:where(:root:not([data-n19-safe])) body.skin-vector-legacy #p-lang li.interlanguage-link,body.skin-vector-legacy #p-lang li.interlanguage-link:where([data-n19-made],[data-n19-made] *){display:list-item!important}
 :where(:root:not([data-n19-bare])) body.skin-vector-legacy #p-lang :is(.mw-interlanguage-selector,.uls-settings-trigger){display:none!important}
 :where(:root:not([data-n19-bare])) body.skin-vector-legacy #p-wikibase-otherprojects li:is([data-n19-h~="0r2g58o"],.n19-never:not(n19-never):not(*)){display:none!important}
 :where(:root:not([data-n19-bare])) body.skin-vector-legacy #p-wikibase-otherprojects{display:none!important}
-:where(:root:not([data-n19-safe])) body.skin-vector-legacy.page-Wiktionary_Main_Page #firstHeading{display:block!important}
+:where(:root:not([data-n19-safe])) body.skin-vector-legacy.page-Wiktionary_Main_Page #firstHeading,body.skin-vector-legacy.page-Wiktionary_Main_Page #firstHeading:where([data-n19-made],[data-n19-made] *){display:block!important}
 :where(:root:not([data-n19-bare])) body.skin-vector-legacy .wikt-page-preview{display:none!important}

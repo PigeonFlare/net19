@@ -336,6 +336,21 @@ test('a page the theme script squeezes in every layer is left native from the ne
   await expect(other.locator('html')).toHaveAttribute('data-net19-mode', /^(light|dark)$/);
 });
 
+test('what the theme builds is tagged and keeps its layout in the fallback layer', async () => {
+  const body = `<!doctype html><html><head><meta charset="utf-8"><title>Home</title></head><body><ytd-browse page-subtype="home"><ytd-feed-nudge-renderer><div id="content-wrapper"><p>Your watch history is off</p></div></ytd-feed-nudge-renderer></ytd-browse></body></html>`;
+  await context.route('https://www.youtube.com/', route => route.fulfill({ contentType: 'text/html', body }));
+  const page = await open('https://www.youtube.com/');
+  const circle = page.locator('.n19-best-row a span').first();
+  await expect(circle).toBeVisible();
+  expect(await page.locator('.n19-best').getAttribute('data-n19-made')).toBe('');
+  expect(await page.evaluate(() => document.createElement('i').hasAttribute('data-n19-made'))).toBe(false);
+  const size = () => circle.evaluate(el => { const box = el.getBoundingClientRect(); return [Math.round(box.width), Math.round(box.height)]; });
+  expect(await size()).toEqual([64, 64]);
+  await page.evaluate(() => document.documentElement.setAttribute('data-n19-safe', ''));
+  expect(await size()).toEqual([64, 64]);
+  expect(await page.locator('.n19-best-row').evaluate(el => getComputedStyle(el).display)).toBe('flex');
+});
+
 test('long paragraphs in a normal column, and narrow native text such as table cells, are never taken for damage', async () => {
   await context.route('https://www.youtube.com/article', route => route.fulfill({ contentType: 'text/html', body: ARTICLE(Array.from({ length: 20 }, (_, i) => `<p>${LONG(i)}</p>`).join('')) }));
   await context.route('https://www.youtube.com/table', route => route.fulfill({ contentType: 'text/html', body: TABLE }));

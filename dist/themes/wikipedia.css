@@ -1,6 +1,6 @@
 html[lang="en"] body.skin-vector-legacy #p-logo a.mw-wiki-logo{background-image:image-set(url("https://en.wikipedia.org/static/images/project-logos/enwiki.png") 1x, url("https://en.wikipedia.org/static/images/project-logos/enwiki-2x.png") 2x)!important;background-size:135px 155px!important;background-position:center center!important;background-repeat:no-repeat!important}
-html[lang="en"]:where(:root:not([data-n19-safe])) body.skin-vector-legacy #p-logo a.mw-wiki-logo{width:160px!important;height:160px!important}
-:where(:root:not([data-n19-safe])) body .central-textlogo{margin-top:26px!important;margin-bottom:-4px!important}
+html[lang="en"]:where(:root:not([data-n19-safe])) body.skin-vector-legacy #p-logo a.mw-wiki-logo,html[lang="en"] body.skin-vector-legacy #p-logo a.mw-wiki-logo:where([data-n19-made],[data-n19-made] *){width:160px!important;height:160px!important}
+:where(:root:not([data-n19-safe])) body .central-textlogo,body .central-textlogo:where([data-n19-made],[data-n19-made] *){margin-top:26px!important;margin-bottom:-4px!important}
 body .lang-list-button{font-weight:400!important;font-size:13px!important}
 html[data-net19-mode="dark"] body.skin-vector-legacy{--n19-page:#101418;--n19-content:#202122;--n19-text:#eaecf0;--n19-text-2:#a2a9b1;--n19-link:#88a3e8;--n19-link-visited:#a799cd;--n19-new:#fd7865;--n19-border:#54595d;--n19-box:#27292d;--n19-box-2:#33363b;background:var(--n19-page)!important;color:var(--n19-text)!important}
 html[data-net19-mode="dark"] body.skin-vector-legacy #content,html[data-net19-mode="dark"] body.skin-vector-legacy .mw-body{background:var(--n19-content)!important;color:var(--n19-text)!important;border-color:var(--n19-border)!important}
@@ -29,12 +29,12 @@ html[data-net19-mode="dark"] body.skin-vector-legacy figure[typeof]{background:v
 :where(:root:not([data-n19-bare])) body.skin-vector-legacy :is(#t-urlshortener,#t-urlshortener-qrcode,#t-parsermigration,#t-expand-all,li:is([data-n19-h~="1sox922"],.n19-never:not(n19-never):not(*))),:where(:root:not([data-n19-bare])) body.skin-vector-legacy #p-tb li:is([data-n19-h~="0quc91p"],.n19-never:not(n19-never):not(*)){display:none!important}
 html[data-net19-reskin]:where(:root:not([data-n19-bare])) body{visibility:hidden!important}
 html[data-net19-mode="dark"] body.skin-vector-legacy #p-logo a.mw-wiki-logo{filter:invert(.9) hue-rotate(180deg)!important}
-:where(:root:not([data-n19-safe])) body.skin-vector-legacy .vector-menu-tabs-legacy li a{padding-top:calc(1.25em - 5px)!important}
+:where(:root:not([data-n19-safe])) body.skin-vector-legacy .vector-menu-tabs-legacy li a,body.skin-vector-legacy .vector-menu-tabs-legacy li a:where([data-n19-made],[data-n19-made] *){padding-top:calc(1.25em - 5px)!important}
 :where(:root:not([data-n19-bare])) body.skin-vector-legacy #simpleSearch #mw-searchButton.mw-fallbackSearchButton{visibility:hidden!important}
 :where(:root:not([data-n19-bare])) body.skin-vector-legacy :is(#n-introduction,#n-upload,#footer-places-wm-codeofconduct,#footer-info-renderedwith,nav[data-n19-empty]){display:none!important}
 :where(:root:not([data-n19-bare])) body.skin-vector-legacy :is(.ext-discussiontools-init-pageframe-latestcomment,.ext-discussiontools-init-section-metadata,.ext-discussiontools-init-replylink-buttons,.ext-discussiontools-init-section-overflowMenuButton,.ext-discussiontools-init-section-subscribe,#t-collapsible-toggle-all){display:none!important}
 :where(:root:not([data-n19-bare])) body.skin-vector-legacy #p-wikibase-otherprojects li:is([data-n19-h~="1axj6ok"],.n19-never:not(n19-never):not(*)){display:none!important}
 :where(:root:not([data-n19-bare])) body.skin-vector-legacy :is(.mw-advancedSearch-container,#mw-interwiki-results,.mw-search-pager-top,.mw-search-result-ns-0 .searchResultImage-thumbnail){display:none!important}
-:where(:root:not([data-n19-safe])) body.skin-vector-legacy .mw-search-profile-tabs{display:block!important}
-:where(:root:not([data-n19-safe])) body.skin-vector-legacy #p-lang li.interlanguage-link{display:list-item!important}
+:where(:root:not([data-n19-safe])) body.skin-vector-legacy .mw-search-profile-tabs,body.skin-vector-legacy .mw-search-profile-tabs:where([data-n19-made],[data-n19-made] *){display:block!important}
+:where(:root:not([data-n19-safe])) body.skin-vector-legacy #p-lang li.interlanguage-link,body.skin-vector-legacy #p-lang li.interlanguage-link:where([data-n19-made],[data-n19-made] *){display:list-item!important}
 :where(:root:not([data-n19-bare])) body.skin-vector-legacy #p-lang :is(.mw-interlanguage-selector,.uls-settings-trigger){display:none!important}

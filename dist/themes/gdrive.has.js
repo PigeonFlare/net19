@@ -1,8 +1,12 @@
 (globalThis.net19Has ??= []).push(
 ["00k6uxa","body.docs-gm .docs-branding-icon:has(>[class*=\"docs-icon-slides-\"])","body.docs-gm .docs-branding-icon","subtree",["class"],["class"]],
+["00mhh10","#drive-main-page div:has(>*>*>[data-test-id=\"help-me-organize-chip-container\"])","#drive-main-page div","subtree",["data-test-id","id"],["id"]],
+["01malwc","#drive-main-page div:has(>[data-test-id=\"help-me-organize-chip-container\"])","#drive-main-page div","subtree",["data-test-id","id"],["id"]],
 ["06iod4k","body.docs-gm .kixWizBarkickWrapper:has(button[aria-label*=\"Gemini\"i])","body.docs-gm .kixWizBarkickWrapper","subtree",["aria-label","class"],["class"]],
 ["0a9070d","#gb:has(input[placeholder*=\"Drive\"i])","#gb","subtree",["id","placeholder"],[]],
+["0kcykum","#drive-main-page div:has(>*>*>*>[data-test-id=\"help-me-organize-chip-container\"])","#drive-main-page div","subtree",["data-test-id","id"],["id"]],
 ["0nd7ai6","#drive-main-page [role=\"toolbar\"]:has(#askGemini)","#drive-main-page [role=\"toolbar\"]","subtree",["id","role"],["id"]],
+["0p223z9","div:has(>drive-collection)","div","subtree",[],[]],
 ["0rcr3y1","#gb .e5IPTd:has(button[aria-label^=\"Ask Gemini\"i])","#gb .e5IPTd","subtree",["aria-label","class","id"],["id"]],
 ["0szm1o1","#gb span[data-is-tooltip-wrapper]:has(>button[aria-label=\"AI Overview search\"i])","#gb span[data-is-tooltip-wrapper]","subtree",["aria-label","data-is-tooltip-wrapper","id"],["id"]],
 ["0x01vm6","#drive-main-page [role=\"radiogroup\"]:has(>*>[role=\"radio\"])","#drive-main-page [role=\"radiogroup\"]","subtree",["id","role"],["id"]],

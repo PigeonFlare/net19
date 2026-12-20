@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { settingsFrom } from '../src/settings';
-import { compileHas, compileTheme, hasScript, inlineFonts, neverMatching, newHasRecord, rootHasSelectors, specificity } from '../scripts/styles.mjs';
+import { compileHas, compileTheme, hasScript, inlineFonts, makesElements, neverMatching, newHasRecord, rootHasSelectors, specificity } from '../scripts/styles.mjs';
 import { pathToFileURL } from 'node:url';
 import { OFF_MS, THEMES, THEMED_DOMAINS, offSections, offStale, siteKey, themeExcludes, themeCover, themeFiles, themeFor, themeMatches, themePaused } from '../src/themes';
 
@@ -161,6 +161,21 @@ test('compiled :has() markers keep gating and nesting, and list their conditions
   assert.equal(hasScript(newHasRecord()), '');
 });
 
+test('what a theme script builds keeps its layout in the fallback layer, where nothing else would lay it out', () => {
+  assert.equal(makesElements("const a = document.createElement('a')"), true);
+  assert.equal(makesElements("el.textContent = 'x'"), false);
+  const css = compileTheme('.n19-row a { color: red; display: flex; width: 9px } html[data-x] .bar::before { top: 0 } html[data-x], body { margin: 0 } ::selection { width: 0 } .gone { display: none }', newHasRecord(), true);
+  assert.equal(css, [
+    '.n19-row a{color:red}',
+    ':where(:root:not([data-n19-safe])) .n19-row a,.n19-row:where(:root:not([data-n19-safe])) a,.n19-row a:where([data-n19-made],[data-n19-made] *){display:flex;width:9px}',
+    'html[data-x]:where(:root:not([data-n19-safe])) .bar::before,html[data-x] .bar:where([data-n19-made],[data-n19-made] *)::before{top:0}',
+    compileTheme('html[data-x], body { margin: 0 }').trim(),
+    compileTheme('::selection { width: 0 }').trim(),
+    compileTheme('.gone { display: none }').trim(),
+    '',
+  ].join('\n'));
+});
+
 test('theme geometry and hidden features are gated so a theme can step back to its colors and fonts, then to the whole page', () => {
   const css = compileTheme('html { --n19-a: 1px; } .card { color: red; display: none; background: url(x.png); width: 2px; background-color: blue } html[data-x] .bar { margin: 0 } [data-y] { display: flex }');
   assert.equal(css, [
@@ -195,7 +210,7 @@ test('compiled stylesheets and :has() conditions in dist/themes are up to date w
   const expected: string[] = [], withConditions: string[] = [];
   for (const file of readdirSync('themes').filter(name => name.endsWith('.css')).sort()) {
     const id = file.replace(/\.css$/, ''), record = newHasRecord();
-    assert.equal(readFileSync(`dist/themes/${file}`, 'utf8'), compileTheme(await inlineFonts(readFileSync(`themes/${file}`, 'utf8'), root), record), `dist/themes/${file} is stale: run npm run build`);
+    assert.equal(readFileSync(`dist/themes/${file}`, 'utf8'), compileTheme(await inlineFonts(readFileSync(`themes/${file}`, 'utf8'), root), record, makesElements(existsSync(`themes/${id}.js`) ? readFileSync(`themes/${id}.js`, 'utf8') : '')), `dist/themes/${file} is stale: run npm run build`);
     expected.push(file);
     if (!record.conditions.size) continue;
     assert.equal(readFileSync(`dist/themes/${id}.has.js`, 'utf8'), hasScript(record), `dist/themes/${id}.has.js is stale: run npm run build`);

@@ -5,53 +5,53 @@ html.night{--primary-color-rgb:43,82,120!important}
 html:where(:root:not([data-n19-bare])) body>div:first-child[data-n19-h~="07efapp"] [class*="_Layer_"],html:where(:root:not([data-n19-bare])) body [class*="_Layer_"][data-n19-h~="01iiuyo"]{display:none!important}
 html #page-chats{background:var(--n19-page)!important;font-family:var(--n19-font)!important}
 html:where(:root:not([data-n19-bare])) #page-chats .chat-background,html:where(:root:not([data-n19-bare])) #page-chats .chat-background-item{display:none!important}
-@media only screen and (min-width:926px){html:where(:root:not([data-n19-safe])) #main-columns{max-width:1010px!important;min-width:0!important;margin:0 auto!important;position:relative!important}html #main-columns{background:var(--n19-window)!important;border-left:1px solid var(--n19-window-border)!important;border-right:1px solid var(--n19-window-border)!important}html:where(:root:not([data-n19-safe])) #main-columns{box-sizing:border-box!important}html:where(:root:not([data-n19-safe])) #column-left{flex:0 0 31%!important;width:31%!important;min-width:280px!important;max-width:none!important;margin:0!important}html #column-left{border-radius:0!important;box-shadow:none!important;border-right:1px solid var(--n19-divider)!important}html:where(:root:not([data-n19-safe])) #column-center{inset:0 0 0 max(31%, 280px)!important;transform:none!important}html #column-center{background:var(--n19-window)!important}html:where(:root:not([data-n19-safe])) #column-center .bubbles{inset-inline:0!important}}
-@media only screen and (max-width:925px){html:where(:root:not([data-n19-safe])) #column-center{inset:0!important}html:where(:root:not([data-n19-safe])) #column-left{margin:0!important}html #column-left{border-radius:0!important}}
-html:where(:root:not([data-n19-safe])) #column-left .item-main>.sidebar-header.main-search-sidebar-header{flex-wrap:wrap!important;align-items:flex-start!important;padding:0!important;min-height:0!important;height:auto!important}
+@media only screen and (min-width:926px){html:where(:root:not([data-n19-safe])) #main-columns,html #main-columns:where([data-n19-made],[data-n19-made] *){max-width:1010px!important;min-width:0!important;margin:0 auto!important;position:relative!important}html #main-columns{background:var(--n19-window)!important;border-left:1px solid var(--n19-window-border)!important;border-right:1px solid var(--n19-window-border)!important}html:where(:root:not([data-n19-safe])) #main-columns,html #main-columns:where([data-n19-made],[data-n19-made] *){box-sizing:border-box!important}html:where(:root:not([data-n19-safe])) #column-left,html #column-left:where([data-n19-made],[data-n19-made] *){flex:0 0 31%!important;width:31%!important;min-width:280px!important;max-width:none!important;margin:0!important}html #column-left{border-radius:0!important;box-shadow:none!important;border-right:1px solid var(--n19-divider)!important}html:where(:root:not([data-n19-safe])) #column-center,html #column-center:where([data-n19-made],[data-n19-made] *){inset:0 0 0 max(31%, 280px)!important;transform:none!important}html #column-center{background:var(--n19-window)!important}html:where(:root:not([data-n19-safe])) #column-center .bubbles,html #column-center .bubbles:where([data-n19-made],[data-n19-made] *){inset-inline:0!important}}
+@media only screen and (max-width:925px){html:where(:root:not([data-n19-safe])) #column-center,html #column-center:where([data-n19-made],[data-n19-made] *){inset:0!important}html:where(:root:not([data-n19-safe])) #column-left,html #column-left:where([data-n19-made],[data-n19-made] *){margin:0!important}html #column-left{border-radius:0!important}}
+html:where(:root:not([data-n19-safe])) #column-left .item-main>.sidebar-header.main-search-sidebar-header,html #column-left .item-main>.sidebar-header.main-search-sidebar-header:where([data-n19-made],[data-n19-made] *){flex-wrap:wrap!important;align-items:flex-start!important;padding:0!important;min-height:0!important;height:auto!important}
 html #column-left .item-main>.sidebar-header.main-search-sidebar-header{background:linear-gradient(var(--n19-head) 0 48px, var(--n19-window) 48px)!important}
-html:where(:root:not([data-n19-safe])) #column-left .main-search-sidebar-header .left-sidebar-burger{height:48px!important;width:auto!important;min-width:56px!important;padding-inline-start:6px!important;position:relative!important;display:flex!important;align-items:center!important;flex:0 0 auto!important}
+html:where(:root:not([data-n19-safe])) #column-left .main-search-sidebar-header .left-sidebar-burger,html #column-left .main-search-sidebar-header .left-sidebar-burger:where([data-n19-made],[data-n19-made] *){height:48px!important;width:auto!important;min-width:56px!important;padding-inline-start:6px!important;position:relative!important;display:flex!important;align-items:center!important;flex:0 0 auto!important}
 html #column-left .main-search-sidebar-header .left-sidebar-burger::after{content:""!important}
-html:where(:root:not([data-n19-safe])) #column-left .main-search-sidebar-header .left-sidebar-burger::after{position:absolute;left:56px;top:15px;width:76px;height:18px}
+html:where(:root:not([data-n19-safe])) #column-left .main-search-sidebar-header .left-sidebar-burger::after,html #column-left .main-search-sidebar-header .left-sidebar-burger:where([data-n19-made],[data-n19-made] *)::after{position:absolute;left:56px;top:15px;width:76px;height:18px}
 html #column-left .main-search-sidebar-header .left-sidebar-burger::after{background:var(--n19-title) no-repeat;pointer-events:none}
 html #column-left .main-search-sidebar-header .left-sidebar-burger .btn-icon,html #column-left .main-search-sidebar-header .left-sidebar-burger .animated-menu-icon{color:var(--n19-head-text)!important}
 html #column-left .main-search-sidebar-header .left-sidebar-burger .animated-menu-icon,html #column-left .main-search-sidebar-header .left-sidebar-burger .animated-menu-icon::before,html #column-left .main-search-sidebar-header .left-sidebar-burger .animated-menu-icon::after{background-color:var(--n19-head-text)!important}
 html #column-left .main-search-sidebar-header .left-sidebar-burger .btn-icon:hover{background:var(--n19-head-hover)!important;border-radius:0!important}
 html:where(:root:not([data-n19-bare])) #column-left .main-search-sidebar-header .sidebar-emoji-status{display:none!important}
-html:where(:root:not([data-n19-safe])) #column-left .main-search-sidebar-header .input-search{flex:1 0 calc(100% - 24px)!important;margin:12px 12px 8px!important;height:30px!important;max-width:none!important;order:5}
-html:where(:root:not([data-n19-safe])) #column-left .main-search-sidebar-header .sidebar-header-search-trigger.is-visible{margin:12px 0 0 8px!important}
-html:where(:root:not([data-n19-safe])) #column-left .input-search .input-search-input{height:30px!important;min-height:30px!important}
+html:where(:root:not([data-n19-safe])) #column-left .main-search-sidebar-header .input-search,html #column-left .main-search-sidebar-header .input-search:where([data-n19-made],[data-n19-made] *){flex:1 0 calc(100% - 24px)!important;margin:12px 12px 8px!important;height:30px!important;max-width:none!important;order:5}
+html:where(:root:not([data-n19-safe])) #column-left .main-search-sidebar-header .sidebar-header-search-trigger.is-visible,html #column-left .main-search-sidebar-header .sidebar-header-search-trigger.is-visible:where([data-n19-made],[data-n19-made] *){margin:12px 0 0 8px!important}
+html:where(:root:not([data-n19-safe])) #column-left .input-search .input-search-input,html #column-left .input-search .input-search-input:where([data-n19-made],[data-n19-made] *){height:30px!important;min-height:30px!important}
 html #column-left .input-search .input-search-input{border-radius:2px!important;border:1px solid var(--n19-field)!important;background:var(--n19-field)!important;font-size:12px!important}
-html:where(:root:not([data-n19-safe])) #column-left .input-search .input-search-input{padding-inline-start:30px!important}
+html:where(:root:not([data-n19-safe])) #column-left .input-search .input-search-input,html #column-left .input-search .input-search-input:where([data-n19-made],[data-n19-made] *){padding-inline-start:30px!important}
 html #column-left .input-search .input-search-input{color:var(--n19-text)!important;box-shadow:none!important}
 html #column-left .input-search .input-search-input:focus{background:var(--n19-field-focus)!important;border-color:var(--n19-field-border)!important}
 html #column-left .input-search .input-search-icon{font-size:16px!important}
-html:where(:root:not([data-n19-safe])) #column-left .input-search .input-search-icon{inset-inline-start:8px!important;top:7px!important}
+html:where(:root:not([data-n19-safe])) #column-left .input-search .input-search-icon,html #column-left .input-search .input-search-icon:where([data-n19-made],[data-n19-made] *){inset-inline-start:8px!important;top:7px!important}
 html #column-left .input-search .input-search-icon{color:var(--n19-icon)!important}
 html #column-left .input-search .input-search-placeholder{font-size:12px!important}
-html:where(:root:not([data-n19-safe])) #column-left .input-search .input-search-placeholder{inset-inline-start:30px!important;top:7px!important}
+html:where(:root:not([data-n19-safe])) #column-left .input-search .input-search-placeholder,html #column-left .input-search .input-search-placeholder:where([data-n19-made],[data-n19-made] *){inset-inline-start:30px!important;top:7px!important}
 html #column-left .input-search .input-search-placeholder{line-height:16px!important;color:#9aa2ab!important}
-html:where(:root:not([data-n19-safe])) #column-left .input-search .input-search-clear{top:0!important;height:30px!important;width:30px!important}
+html:where(:root:not([data-n19-safe])) #column-left .input-search .input-search-clear,html #column-left .input-search .input-search-clear:where([data-n19-made],[data-n19-made] *){top:0!important;height:30px!important;width:30px!important}
 html:where(:root:not([data-n19-bare])) #column-left .folders-tabs-scrollable,html:where(:root:not([data-n19-bare])) #column-left .chatlist-overlay .menu-horizontal-scrollable,html:where(:root:not([data-n19-bare])) .folders-sidebar,html:where(:root:not([data-n19-bare])) #column-left .stories-list,html:where(:root:not([data-n19-bare])) #column-left [class*="_ListContainer_"]{display:none!important}
 html:where(:root:not([data-n19-bare])) #column-left .chatlist-overlay .folders-tabs-gradient-container{display:none!important}
-html:where(:root:not([data-n19-safe])) #column-left #folders-container .folders-scrollable{padding-top:0!important}
+html:where(:root:not([data-n19-safe])) #column-left #folders-container .folders-scrollable,html #column-left #folders-container .folders-scrollable:where([data-n19-made],[data-n19-made] *){padding-top:0!important}
 html body.has-folders-sidebar{--folders-sidebar-offset:0px!important}
-html:where(:root:not([data-n19-safe])) #column-left ul.chatlist{padding:0!important;margin:0!important}
+html:where(:root:not([data-n19-safe])) #column-left ul.chatlist,html #column-left ul.chatlist:where([data-n19-made],[data-n19-made] *){padding:0!important;margin:0!important}
 html #column-left ul.chatlist{background:var(--n19-window)!important}
 html #column-left .chatlist-chat{border-radius:0!important}
-html:where(:root:not([data-n19-safe])) #column-left .chatlist-chat{min-height:72px!important;height:72px!important;padding-block:12px!important;padding-inline:76px 16px!important;margin:0!important}
-html:where(:root:not([data-n19-safe])) #column-left .chatlist-chat .row-media-bigger,html:where(:root:not([data-n19-safe])) #column-left .chatlist-chat .dialog-avatar{width:48px!important;height:48px!important;inset-inline-start:16px!important;top:12px!important}
+html:where(:root:not([data-n19-safe])) #column-left .chatlist-chat,html #column-left .chatlist-chat:where([data-n19-made],[data-n19-made] *){min-height:72px!important;height:72px!important;padding-block:12px!important;padding-inline:76px 16px!important;margin:0!important}
+html:where(:root:not([data-n19-safe])) #column-left .chatlist-chat .row-media-bigger,html:where(:root:not([data-n19-safe])) #column-left .chatlist-chat .dialog-avatar,html #column-left .chatlist-chat .row-media-bigger:where([data-n19-made],[data-n19-made] *),html #column-left .chatlist-chat .dialog-avatar:where([data-n19-made],[data-n19-made] *){width:48px!important;height:48px!important;inset-inline-start:16px!important;top:12px!important}
 html #column-left .chatlist-chat .row-media-bigger,html #column-left .chatlist-chat .dialog-avatar{font-size:18px!important;--size:48px}
-html:where(:root:not([data-n19-safe])) #column-left .chatlist-chat .row-title-row{height:18px!important;margin-top:3px!important}
+html:where(:root:not([data-n19-safe])) #column-left .chatlist-chat .row-title-row,html #column-left .chatlist-chat .row-title-row:where([data-n19-made],[data-n19-made] *){height:18px!important;margin-top:3px!important}
 html #column-left .chatlist-chat .row-title,html #column-left .chatlist-chat .peer-title{font-size:13px!important;line-height:18px!important;font-weight:700!important;color:var(--n19-name)!important}
 html #column-left .chatlist-chat .row-title-right,html #column-left .chatlist-chat .message-time{font-size:11px!important;font-weight:400!important;color:var(--n19-date)!important}
-html:where(:root:not([data-n19-safe])) #column-left .chatlist-chat .row-title-right,html:where(:root:not([data-n19-safe])) #column-left .chatlist-chat .message-time{margin-top:0!important}
-html:where(:root:not([data-n19-safe])) #column-left .chatlist-chat .row-subtitle-row{height:18px!important;margin-top:5px!important}
+html:where(:root:not([data-n19-safe])) #column-left .chatlist-chat .row-title-right,html:where(:root:not([data-n19-safe])) #column-left .chatlist-chat .message-time,html #column-left .chatlist-chat .row-title-right:where([data-n19-made],[data-n19-made] *),html #column-left .chatlist-chat .message-time:where([data-n19-made],[data-n19-made] *){margin-top:0!important}
+html:where(:root:not([data-n19-safe])) #column-left .chatlist-chat .row-subtitle-row,html #column-left .chatlist-chat .row-subtitle-row:where([data-n19-made],[data-n19-made] *){height:18px!important;margin-top:5px!important}
 html #column-left .chatlist-chat .row-subtitle{font-size:13px!important;line-height:18px!important;color:var(--n19-muted)!important}
 html #column-left .chatlist-chat .row-subtitle .primary-text,html #column-left .chatlist-chat .row-subtitle .primary-text .peer-title{color:var(--n19-author)!important;font-weight:400!important;font-size:13px!important}
 html #column-left .chatlist-chat .badge.unread,html #column-left .chatlist-chat .dialog-subtitle-badge-unread,html #column-left .chatlist-chat .mention{background-color:var(--n19-badge)!important;color:#fff!important;font-size:11px!important;font-weight:400!important}
-html:where(:root:not([data-n19-safe])) #column-left .chatlist-chat .badge.unread,html:where(:root:not([data-n19-safe])) #column-left .chatlist-chat .dialog-subtitle-badge-unread,html:where(:root:not([data-n19-safe])) #column-left .chatlist-chat .mention{height:21px!important;min-width:21px!important}
+html:where(:root:not([data-n19-safe])) #column-left .chatlist-chat .badge.unread,html:where(:root:not([data-n19-safe])) #column-left .chatlist-chat .dialog-subtitle-badge-unread,html:where(:root:not([data-n19-safe])) #column-left .chatlist-chat .mention,html #column-left .chatlist-chat .badge.unread:where([data-n19-made],[data-n19-made] *),html #column-left .chatlist-chat .dialog-subtitle-badge-unread:where([data-n19-made],[data-n19-made] *),html #column-left .chatlist-chat .mention:where([data-n19-made],[data-n19-made] *){height:21px!important;min-width:21px!important}
 html #column-left .chatlist-chat .badge.unread,html #column-left .chatlist-chat .dialog-subtitle-badge-unread,html #column-left .chatlist-chat .mention{line-height:21px!important;border-radius:11px!important}
-html:where(:root:not([data-n19-safe])) #column-left .chatlist-chat .badge.unread,html:where(:root:not([data-n19-safe])) #column-left .chatlist-chat .dialog-subtitle-badge-unread,html:where(:root:not([data-n19-safe])) #column-left .chatlist-chat .mention{padding:0 6px!important}
+html:where(:root:not([data-n19-safe])) #column-left .chatlist-chat .badge.unread,html:where(:root:not([data-n19-safe])) #column-left .chatlist-chat .dialog-subtitle-badge-unread,html:where(:root:not([data-n19-safe])) #column-left .chatlist-chat .mention,html #column-left .chatlist-chat .badge.unread:where([data-n19-made],[data-n19-made] *),html #column-left .chatlist-chat .dialog-subtitle-badge-unread:where([data-n19-made],[data-n19-made] *),html #column-left .chatlist-chat .mention:where([data-n19-made],[data-n19-made] *){padding:0 6px!important}
 html #column-left .chatlist-chat.is-muted .badge.unread,html #column-left .chatlist .is-muted .unread{background-color:var(--n19-badge-muted)!important}
 html #column-left .chatlist-chat .dialog-subtitle-badge-pinned{background:transparent!important;color:var(--n19-icon)!important}
 html.no-touch #column-left .chatlist-chat:hover{--background:var(--n19-hover)!important}
@@ -63,92 +63,92 @@ html:where(:root:not([data-n19-bare])) #column-left .chatlist-chat :is(.avatar-s
 html #column-left .chatlist-chat .avatar-stories-simple{--stories-width:0px}
 html:where(:root:not([data-n19-bare])) .avatar :is(.avatar-stories-svg,.avatar-stories-simple-svg){display:none!important}
 html .chat{--chat-topbar-height:48px!important}
-html:where(:root:not([data-n19-safe])) .chat .sidebar-header.topbar{max-width:none!important}
+html:where(:root:not([data-n19-safe])) .chat .sidebar-header.topbar,html .chat .sidebar-header.topbar:where([data-n19-made],[data-n19-made] *){max-width:none!important}
 html .chat .sidebar-header.topbar{border-radius:0!important;box-shadow:none!important}
-html:where(:root:not([data-n19-safe])) .chat .sidebar-header.topbar{margin:0!important;transform:none!important}
+html:where(:root:not([data-n19-safe])) .chat .sidebar-header.topbar,html .chat .sidebar-header.topbar:where([data-n19-made],[data-n19-made] *){margin:0!important;transform:none!important}
 html .chat .sidebar-header.topbar{background-color:var(--n19-head)!important}
-html:where(:root:not([data-n19-safe])) .chat .sidebar-header.topbar{padding-inline:8px 4px!important}
+html:where(:root:not([data-n19-safe])) .chat .sidebar-header.topbar,html .chat .sidebar-header.topbar:where([data-n19-made],[data-n19-made] *){padding-inline:8px 4px!important}
 html:where(:root:not([data-n19-bare])) .chat .topbar .person-avatar,html:where(:root:not([data-n19-bare])) .chat .topbar .avatar-stories-svg,html:where(:root:not([data-n19-bare])) .chat .topbar .premium-icon,html:where(:root:not([data-n19-bare])) .chat .topbar .emoji-status{display:none!important}
-html:where(:root:not([data-n19-safe])) .chat .topbar .chat-info .person{gap:0!important}
-html:where(:root:not([data-n19-safe])) .chat .topbar .chat-info .content{display:flex!important;flex-direction:row!important;align-items:baseline!important;gap:8px!important;margin-inline-start:8px!important}
-html:where(:root:not([data-n19-safe])) .chat .topbar .chat-info .content :is(.top,.user-title){flex:0 0 auto!important;max-width:none!important;width:auto!important}
+html:where(:root:not([data-n19-safe])) .chat .topbar .chat-info .person,html .chat .topbar .chat-info .person:where([data-n19-made],[data-n19-made] *){gap:0!important}
+html:where(:root:not([data-n19-safe])) .chat .topbar .chat-info .content,html .chat .topbar .chat-info .content:where([data-n19-made],[data-n19-made] *){display:flex!important;flex-direction:row!important;align-items:baseline!important;gap:8px!important;margin-inline-start:8px!important}
+html:where(:root:not([data-n19-safe])) .chat .topbar .chat-info .content :is(.top,.user-title),html .chat .topbar .chat-info .content :is(.top,.user-title):where([data-n19-made],[data-n19-made] *){flex:0 0 auto!important;max-width:none!important;width:auto!important}
 html .chat .topbar :is(.peer-title,.user-title,.top){color:var(--n19-head-text)!important;font-size:13px!important;font-weight:700!important}
 html .chat .topbar .bottom,html .chat .topbar .bottom .info,html .chat .topbar .bottom :is(.online,.i18n){color:var(--n19-head-muted)!important;font-size:13px!important;font-weight:400!important}
 html .chat .topbar .chat-utils .btn-icon,html .chat .topbar .sidebar-close-button{color:var(--n19-head-muted)!important;border-radius:0!important}
 html .chat .topbar .chat-utils .btn-icon:hover{color:var(--n19-head-text)!important;background:var(--n19-head-hover)!important}
 html:where(:root:not([data-n19-bare])) .chat .pinned-translation{display:none!important}
 html .chat .topbar-floating-plates .pinned-container{border-radius:0!important;box-shadow:0 1px 0 var(--n19-divider)!important}
-html:where(:root:not([data-n19-safe])) .chat .topbar-floating-plates .pinned-container{max-width:none!important}
+html:where(:root:not([data-n19-safe])) .chat .topbar-floating-plates .pinned-container,html .chat .topbar-floating-plates .pinned-container:where([data-n19-made],[data-n19-made] *){max-width:none!important}
 html #column-center .bubbles{background:var(--n19-window)!important}
-html:where(:root:not([data-n19-safe])) .chat .bubbles-inner{max-width:590px!important}
+html:where(:root:not([data-n19-safe])) .chat .bubbles-inner,html .chat .bubbles-inner:where([data-n19-made],[data-n19-made] *){max-width:590px!important}
 html .chat .bubble:not(.service){--border-start-start-radius:0!important;--border-start-end-radius:0!important;--border-end-end-radius:0!important;--border-end-start-radius:0!important}
-html:where(:root:not([data-n19-safe])) .chat .bubble:not(.service){flex-direction:row!important;margin-bottom:0!important}
-html:where(:root:not([data-n19-safe])) .chat .bubble:not(.service) .bubble-content-wrapper{margin-inline-start:57px!important;width:calc(100% - 57px)!important;max-width:none!important;align-items:flex-start!important}
+html:where(:root:not([data-n19-safe])) .chat .bubble:not(.service),html .chat .bubble:not(.service):where([data-n19-made],[data-n19-made] *){flex-direction:row!important;margin-bottom:0!important}
+html:where(:root:not([data-n19-safe])) .chat .bubble:not(.service) .bubble-content-wrapper,html .chat .bubble:not(.service) .bubble-content-wrapper:where([data-n19-made],[data-n19-made] *){margin-inline-start:57px!important;width:calc(100% - 57px)!important;max-width:none!important;align-items:flex-start!important}
 html .chat .bubble:not(.service) .bubble-content{background:transparent!important;box-shadow:none!important;border-radius:0!important}
-html:where(:root:not([data-n19-safe])) .chat .bubble:not(.service) .bubble-content{margin:0!important;max-width:100%!important;width:100%!important}
-html:where(:root:not([data-n19-safe])) .chat .bubble.is-out .bubble-content{margin-left:0!important}
+html:where(:root:not([data-n19-safe])) .chat .bubble:not(.service) .bubble-content,html .chat .bubble:not(.service) .bubble-content:where([data-n19-made],[data-n19-made] *){margin:0!important;max-width:100%!important;width:100%!important}
+html:where(:root:not([data-n19-safe])) .chat .bubble.is-out .bubble-content,html .chat .bubble.is-out .bubble-content:where([data-n19-made],[data-n19-made] *){margin-left:0!important}
 html:where(:root:not([data-n19-bare])) .chat .bubble .bubble-tail{display:none!important}
 html .chat .bubble:not(.service) .message{font-size:13px!important;line-height:1.5!important;color:var(--n19-text)!important}
-html:where(:root:not([data-n19-safe])) .chat .bubble:not(.service) .message{margin:2px 60px 2px 0!important}
-html:where(:root:not([data-n19-safe])) .chat .bubble.is-group-first:not(.service){margin-top:8px!important}
+html:where(:root:not([data-n19-safe])) .chat .bubble:not(.service) .message,html .chat .bubble:not(.service) .message:where([data-n19-made],[data-n19-made] *){margin:2px 60px 2px 0!important}
+html:where(:root:not([data-n19-safe])) .chat .bubble.is-group-first:not(.service),html .chat .bubble.is-group-first:not(.service):where([data-n19-made],[data-n19-made] *){margin-top:8px!important}
 html .chat .bubble .name{color:var(--n19-author)!important;font-size:13px!important;font-weight:700!important}
-html:where(:root:not([data-n19-safe])) .chat .bubble .name{margin:0!important;padding:0!important}
+html:where(:root:not([data-n19-safe])) .chat .bubble .name,html .chat .bubble .name:where([data-n19-made],[data-n19-made] *){margin:0!important;padding:0!important}
 html .chat .bubble .name .peer-title{color:var(--n19-author)!important}
 html:where(:root:not([data-n19-bare])) .chat .bubble .time{visibility:hidden!important}
-html:where(:root:not([data-n19-safe])) .chat .bubble .time .time-inner{position:fixed!important}
+html:where(:root:not([data-n19-safe])) .chat .bubble .time .time-inner,html .chat .bubble .time .time-inner:where([data-n19-made],[data-n19-made] *){position:fixed!important}
 html:where(:root:not([data-n19-bare])) .chat .bubble .time .time-inner{visibility:hidden!important}
-html:where(:root:not([data-n19-safe])) .chat .bubble:not(.service) .bubble-content>.message>.time,html:where(:root:not([data-n19-safe])) .chat .bubble:not(.service) .time{float:none!important;position:static!important}
+html:where(:root:not([data-n19-safe])) .chat .bubble:not(.service) .bubble-content>.message>.time,html:where(:root:not([data-n19-safe])) .chat .bubble:not(.service) .time,html .chat .bubble:not(.service) .bubble-content>.message>.time:where([data-n19-made],[data-n19-made] *),html .chat .bubble:not(.service) .time:where([data-n19-made],[data-n19-made] *){float:none!important;position:static!important}
 html .chat .bubble:not(.service) .message .time-inner{visibility:visible!important}
-html:where(:root:not([data-n19-safe])) .chat .bubble:not(.service) .message .time-inner{position:absolute!important;top:3px!important;bottom:auto!important;inset-inline-end:-60px!important}
+html:where(:root:not([data-n19-safe])) .chat .bubble:not(.service) .message .time-inner,html .chat .bubble:not(.service) .message .time-inner:where([data-n19-made],[data-n19-made] *){position:absolute!important;top:3px!important;bottom:auto!important;inset-inline-end:-60px!important}
 html .chat .bubble:not(.service) .message .time-inner{background:none!important;color:var(--n19-time)!important;font-size:11px!important}
 html .chat .bubble.is-out .time-sending-status{color:var(--n19-send)!important}
-html:where(:root:not([data-n19-safe])) .chat .bubbles-group-avatar-container{position:absolute!important;top:0!important;bottom:0!important;left:0!important}
-html:where(:root:not([data-n19-safe])) .chat .bubbles-group .bubbles-group-avatar{width:42px!important;height:42px!important;top:8px!important;bottom:auto!important;position:sticky!important}
+html:where(:root:not([data-n19-safe])) .chat .bubbles-group-avatar-container,html .chat .bubbles-group-avatar-container:where([data-n19-made],[data-n19-made] *){position:absolute!important;top:0!important;bottom:0!important;left:0!important}
+html:where(:root:not([data-n19-safe])) .chat .bubbles-group .bubbles-group-avatar,html .chat .bubbles-group .bubbles-group-avatar:where([data-n19-made],[data-n19-made] *){width:42px!important;height:42px!important;top:8px!important;bottom:auto!important;position:sticky!important}
 html .chat .bubbles-group .bubbles-group-avatar{font-size:16px!important}
 html .chat .bubble.service .bubble-content,html .chat .bubble.service .service-msg{background:var(--n19-service)!important;color:var(--n19-service-text)!important;border-radius:0!important;font-size:12px!important;font-weight:400!important}
 html .chat .bubble.is-date .bubble-content{background:transparent!important}
 html .chat .bubble.is-date .service-msg{background:transparent!important;color:var(--n19-muted)!important;font-weight:700!important}
 html:where(:root:not([data-n19-bare])) .chat .bubble :is(.reactions,reactions-element,.reaction,.bubble-hover-reaction),html:where(:root:not([data-n19-bare])) .btn-menu-reactions,html:where(:root:not([data-n19-bare])) .btn-menu-reactions-container,html:where(:root:not([data-n19-bare])) .chat .bubble .bubble-beside-button.with-hover:not(.forward){display:none!important}
 html .chat .chat-input{background:var(--n19-window)!important;border-top:1px solid var(--n19-divider)!important}
-html:where(:root:not([data-n19-safe])) .chat .chat-input{padding:12px 0 14px!important}
-html:where(:root:not([data-n19-safe])) .chat .chat-input-container{max-width:590px!important;padding:0 16px!important}
+html:where(:root:not([data-n19-safe])) .chat .chat-input,html .chat .chat-input:where([data-n19-made],[data-n19-made] *){padding:12px 0 14px!important}
+html:where(:root:not([data-n19-safe])) .chat .chat-input-container,html .chat .chat-input-container:where([data-n19-made],[data-n19-made] *){max-width:590px!important;padding:0 16px!important}
 html .chat .chat-input .rows-wrapper{border-radius:2px!important;box-shadow:none!important;background:var(--n19-window)!important;border:1px solid var(--n19-field-border)!important}
 html:where(:root:not([data-n19-bare])) .chat .chat-input .rows-wrapper::before,html:where(:root:not([data-n19-bare])) .chat .chat-input .rows-wrapper::after,html:where(:root:not([data-n19-bare])) .chat .chat-input .bubble-tail{display:none!important}
 html .chat .chat-input .input-message-input{font-size:13px!important;line-height:18px!important;color:var(--n19-text)!important}
 html .chat .chat-input .input-field-placeholder{font-size:13px!important;color:#9aa2ab!important}
 html .chat .chat-input :is(.attach-file,.toggle-emoticons,.btn-icon){color:var(--n19-icon)!important;border-radius:0!important}
 html .chat .chat-input :is(.attach-file,.toggle-emoticons):hover{color:var(--n19-send)!important;background:transparent!important}
-html:where(:root:not([data-n19-safe])) .chat .chat-input .btn-send-container{margin-inline-start:8px!important}
-html:where(:root:not([data-n19-safe])) .chat .chat-input .btn-send{width:56px!important}
+html:where(:root:not([data-n19-safe])) .chat .chat-input .btn-send-container,html .chat .chat-input .btn-send-container:where([data-n19-made],[data-n19-made] *){margin-inline-start:8px!important}
+html:where(:root:not([data-n19-safe])) .chat .chat-input .btn-send,html .chat .chat-input .btn-send:where([data-n19-made],[data-n19-made] *){width:56px!important}
 html .chat .chat-input .btn-send{background:var(--n19-send-label) center / 44px 18px no-repeat!important;box-shadow:none!important;border-radius:0!important;color:transparent!important}
 html:where(:root:not([data-n19-bare])) .chat .chat-input .btn-send :is(.tgico,.btn-send-effect-container,.c-ripple,.btn-send-stars-badge){visibility:hidden!important}
 html .chat .chat-input .btn-send:hover{opacity:.8}
 html:where(:root:not([data-n19-bare])) .chat .chat-input :is(.new-message-bot-commands,.btn-send-stars-badge){display:none!important}
 html:where(:root:not([data-n19-bare])) #column-left .chatlist-chat .dialog-stars-badge,html:where(:root:not([data-n19-bare])) .profile-pinned-gifts,html:where(:root:not([data-n19-bare])) .search-super-pinned-gifts-wrap{display:none!important}
 html .btn-menu{border-radius:0 0 2px 2px!important;background:var(--n19-menu)!important;box-shadow:0 1px 2px rgba(0,0,0,.2)!important;border:1px solid var(--n19-menu-border)!important;backdrop-filter:none!important}
-html:where(:root:not([data-n19-safe])) .btn-menu{padding:9px 0 7px!important}
+html:where(:root:not([data-n19-safe])) .btn-menu,html .btn-menu:where([data-n19-made],[data-n19-made] *){padding:9px 0 7px!important}
 html .btn-menu .btn-menu-item{font-size:13px!important;color:var(--n19-menu-text)!important;border-radius:0!important}
-html:where(:root:not([data-n19-safe])) .btn-menu .btn-menu-item{margin:0!important;height:auto!important;padding:8px 20px 8px 16px!important}
+html:where(:root:not([data-n19-safe])) .btn-menu .btn-menu-item,html .btn-menu .btn-menu-item:where([data-n19-made],[data-n19-made] *){margin:0!important;height:auto!important;padding:8px 20px 8px 16px!important}
 html .btn-menu .btn-menu-item .tgico,html .btn-menu .btn-menu-item-icon{color:var(--n19-icon)!important}
 html.no-touch .btn-menu .btn-menu-item:hover{background:var(--n19-menu-hover)!important}
 html .btn-menu .btn-menu-item.danger{color:#c05f5a!important}
 html #auth-pages{background:var(--n19-page)!important;box-shadow:inset 0 226px 0 var(--n19-head)!important;font-family:var(--n19-font)!important}
 html #auth-pages::before{content:""}
-html:where(:root:not([data-n19-safe])) #auth-pages::before{position:absolute;top:24px;left:50%;margin-left:-202px;width:76px;height:18px}
+html:where(:root:not([data-n19-safe])) #auth-pages::before,html #auth-pages:where([data-n19-made],[data-n19-made] *)::before{position:absolute;top:24px;left:50%;margin-left:-202px;width:76px;height:18px}
 html #auth-pages::before{background:var(--n19-title) no-repeat;pointer-events:none}
-html:where(:root:not([data-n19-safe])) #auth-pages::before{z-index:1}
+html:where(:root:not([data-n19-safe])) #auth-pages::before,html #auth-pages:where([data-n19-made],[data-n19-made] *)::before{z-index:1}
 html:where(:root:not([data-n19-bare])) #auth-pages>button[class*="_themeButton_"]{display:none!important}
-html:where(:root:not([data-n19-safe])) #auth-pages [class*="_card_"]{max-width:404px!important;width:100%!important}
+html:where(:root:not([data-n19-safe])) #auth-pages [class*="_card_"],html #auth-pages [class*="_card_"]:where([data-n19-made],[data-n19-made] *){max-width:404px!important;width:100%!important}
 html #auth-pages [class*="_card_"]{border-radius:2px!important;background:var(--n19-window)!important;box-shadow:var(--n19-card-shadow)!important}
-html:where(:root:not([data-n19-safe])) #auth-pages [class*="_card_"]{padding:44px 65px!important;box-sizing:border-box!important}
-html:where(:root:not([data-n19-safe])) #auth-pages [class*="_cardsContainer_"]{gap:12px!important}
-html:where(:root:not([data-n19-safe])) #auth-pages [class*="_placeholderTop_"]{max-height:64px!important;min-height:64px!important;flex:0 0 64px!important}
+html:where(:root:not([data-n19-safe])) #auth-pages [class*="_card_"],html #auth-pages [class*="_card_"]:where([data-n19-made],[data-n19-made] *){padding:44px 65px!important;box-sizing:border-box!important}
+html:where(:root:not([data-n19-safe])) #auth-pages [class*="_cardsContainer_"],html #auth-pages [class*="_cardsContainer_"]:where([data-n19-made],[data-n19-made] *){gap:12px!important}
+html:where(:root:not([data-n19-safe])) #auth-pages [class*="_placeholderTop_"],html #auth-pages [class*="_placeholderTop_"]:where([data-n19-made],[data-n19-made] *){max-height:64px!important;min-height:64px!important;flex:0 0 64px!important}
 html #auth-pages [class*="_title_"]{font-size:15px!important;font-weight:700!important;color:var(--n19-name)!important}
 html #auth-pages [class*="_subtitle_"],html #auth-pages [class*="_qrDescription_"]{font-size:13px!important;color:#999!important;line-height:1.6!important}
 html #auth-pages [class*="_qrDescriptionMarker_"]{background:transparent!important;color:#999!important}
 html #auth-pages [class*="_qrContainer_"]{border-radius:2px!important;background:#fff!important}
 html #auth-pages .btn-primary{text-transform:none!important;font-size:13px!important;font-weight:700!important;border-radius:2px!important}
-html:where(:root:not([data-n19-safe])) #auth-pages .btn-primary{height:36px!important}
+html:where(:root:not([data-n19-safe])) #auth-pages .btn-primary,html #auth-pages .btn-primary:where([data-n19-made],[data-n19-made] *){height:36px!important}
 html #auth-pages .btn-primary.btn-primary-transparent{color:var(--n19-link)!important;background:transparent!important}
 html #auth-pages .btn-primary:not(.btn-primary-transparent){background:var(--n19-head)!important;color:#fff!important}
 html #auth-pages .input-field-input{font-size:13px!important}
@@ -157,52 +157,52 @@ html:root,html.theme-light,html.theme-dark,html body#root{--color-primary:var(--
 html body#root{font-family:var(--n19-font)!important}
 html:where(:root:not([data-n19-bare])) #Main>div:not([id]):is([data-n19-h~="0z1kogn"],.n19-never:not(n19-never):not(*)){display:none!important}
 html #MiddleColumn .MessageList.with-default-bg,html #MiddleColumn .MessageList{background:var(--n19-window)!important}
-@media (min-width:926px){html:where(:root:not([data-n19-safe])) #Main{max-width:1010px!important;margin:0 auto!important}html #Main{background:var(--n19-window)!important;border-left:1px solid var(--n19-window-border)!important;border-right:1px solid var(--n19-window-border)!important}html:where(:root:not([data-n19-safe])) #Main{box-sizing:border-box!important;grid-template-columns:minmax(280px, 31%) minmax(0, 1fr)!important}html:where(:root:not([data-n19-safe])) #Main.folders-sidebar-visible{grid-template-columns:auto minmax(280px, 31%) minmax(0, 1fr)!important}html:where(:root:not([data-n19-safe])) #LeftColumn{width:auto!important;min-width:0!important;max-width:none!important;margin:0!important}html #LeftColumn{border-radius:0!important;box-shadow:none!important;border-right:1px solid var(--n19-divider)!important}html:where(:root:not([data-n19-safe])) #LeftColumn{top:0!important;height:100%!important}}
+@media (min-width:926px){html:where(:root:not([data-n19-safe])) #Main,html #Main:where([data-n19-made],[data-n19-made] *){max-width:1010px!important;margin:0 auto!important}html #Main{background:var(--n19-window)!important;border-left:1px solid var(--n19-window-border)!important;border-right:1px solid var(--n19-window-border)!important}html:where(:root:not([data-n19-safe])) #Main,html #Main:where([data-n19-made],[data-n19-made] *){box-sizing:border-box!important;grid-template-columns:minmax(280px, 31%) minmax(0, 1fr)!important}html:where(:root:not([data-n19-safe])) #Main.folders-sidebar-visible,html #Main.folders-sidebar-visible:where([data-n19-made],[data-n19-made] *){grid-template-columns:auto minmax(280px, 31%) minmax(0, 1fr)!important}html:where(:root:not([data-n19-safe])) #LeftColumn,html #LeftColumn:where([data-n19-made],[data-n19-made] *){width:auto!important;min-width:0!important;max-width:none!important;margin:0!important}html #LeftColumn{border-radius:0!important;box-shadow:none!important;border-right:1px solid var(--n19-divider)!important}html:where(:root:not([data-n19-safe])) #LeftColumn,html #LeftColumn:where([data-n19-made],[data-n19-made] *){top:0!important;height:100%!important}}
 html #LeftColumn,html #LeftColumn-main{border-radius:0!important}
-html:where(:root:not([data-n19-safe])) #LeftColumn .LeftMainHeader .left-header{flex-wrap:wrap!important;padding:0!important;height:auto!important;min-height:0!important}
+html:where(:root:not([data-n19-safe])) #LeftColumn .LeftMainHeader .left-header,html #LeftColumn .LeftMainHeader .left-header:where([data-n19-made],[data-n19-made] *){flex-wrap:wrap!important;padding:0!important;height:auto!important;min-height:0!important}
 html #LeftColumn .LeftMainHeader .left-header{background:linear-gradient(var(--n19-head) 0 48px, var(--n19-window) 48px)!important}
-html:where(:root:not([data-n19-safe])) #LeftColumn .LeftMainHeader .left-header{align-items:flex-start!important}
-html:where(:root:not([data-n19-safe])) #LeftColumn .LeftMainHeader .main-menu{height:48px!important;display:flex!important;align-items:center!important;margin:0!important;padding-inline-start:6px!important;position:relative!important}
+html:where(:root:not([data-n19-safe])) #LeftColumn .LeftMainHeader .left-header,html #LeftColumn .LeftMainHeader .left-header:where([data-n19-made],[data-n19-made] *){align-items:flex-start!important}
+html:where(:root:not([data-n19-safe])) #LeftColumn .LeftMainHeader .main-menu,html #LeftColumn .LeftMainHeader .main-menu:where([data-n19-made],[data-n19-made] *){height:48px!important;display:flex!important;align-items:center!important;margin:0!important;padding-inline-start:6px!important;position:relative!important}
 html #LeftColumn .LeftMainHeader .main-menu::after{content:""}
-html:where(:root:not([data-n19-safe])) #LeftColumn .LeftMainHeader .main-menu::after{position:absolute;left:56px;top:15px;width:76px;height:18px}
+html:where(:root:not([data-n19-safe])) #LeftColumn .LeftMainHeader .main-menu::after,html #LeftColumn .LeftMainHeader .main-menu:where([data-n19-made],[data-n19-made] *)::after{position:absolute;left:56px;top:15px;width:76px;height:18px}
 html #LeftColumn .LeftMainHeader .main-menu::after{background:var(--n19-title) no-repeat;pointer-events:none}
 html #LeftColumn .LeftMainHeader .main-menu>.Button{color:var(--n19-head-text)!important;border-radius:0!important}
 html #LeftColumn .LeftMainHeader .main-menu>.Button:hover{background:var(--n19-head-hover)!important}
 html #LeftColumn .LeftMainHeader .main-menu .animated-menu-icon,html #LeftColumn .LeftMainHeader .main-menu .animated-menu-icon::before,html #LeftColumn .LeftMainHeader .main-menu .animated-menu-icon::after{background-color:var(--n19-head-text)!important}
-html:where(:root:not([data-n19-safe])) #LeftColumn .LeftMainHeader .SearchInput{flex:1 0 calc(100% - 24px)!important;margin:12px 12px 8px!important;height:30px!important}
+html:where(:root:not([data-n19-safe])) #LeftColumn .LeftMainHeader .SearchInput,html #LeftColumn .LeftMainHeader .SearchInput:where([data-n19-made],[data-n19-made] *){flex:1 0 calc(100% - 24px)!important;margin:12px 12px 8px!important;height:30px!important}
 html #LeftColumn .LeftMainHeader .SearchInput{border-radius:2px!important;background:var(--n19-field)!important;border:1px solid var(--n19-field)!important;box-shadow:none!important}
-html:where(:root:not([data-n19-safe])) #LeftColumn .LeftMainHeader .SearchInput{max-width:none!important}
+html:where(:root:not([data-n19-safe])) #LeftColumn .LeftMainHeader .SearchInput,html #LeftColumn .LeftMainHeader .SearchInput:where([data-n19-made],[data-n19-made] *){max-width:none!important}
 html #LeftColumn .LeftMainHeader .SearchInput.has-focus{background:var(--n19-field-focus)!important;border-color:var(--n19-field-border)!important}
 html #LeftColumn .LeftMainHeader .SearchInput input{font-size:12px!important}
-html:where(:root:not([data-n19-safe])) #LeftColumn .LeftMainHeader .SearchInput input{height:28px!important}
+html:where(:root:not([data-n19-safe])) #LeftColumn .LeftMainHeader .SearchInput input,html #LeftColumn .LeftMainHeader .SearchInput input:where([data-n19-made],[data-n19-made] *){height:28px!important}
 html #LeftColumn .LeftMainHeader .SearchInput input{color:var(--n19-text)!important}
-html:where(:root:not([data-n19-safe])) #LeftColumn .LeftMainHeader .SearchInput .icon-container-left{width:30px!important}
+html:where(:root:not([data-n19-safe])) #LeftColumn .LeftMainHeader .SearchInput .icon-container-left,html #LeftColumn .LeftMainHeader .SearchInput .icon-container-left:where([data-n19-made],[data-n19-made] *){width:30px!important}
 html #LeftColumn .LeftMainHeader .SearchInput .icon-container-left{color:var(--n19-icon)!important}
 html #LeftColumn .LeftMainHeader .SearchInput .search-icon{font-size:16px!important}
 html:where(:root:not([data-n19-bare])) #LeftColumn #StoryToggler,html:where(:root:not([data-n19-bare])) #LeftColumn .ChatFolders.with-story-ribbon>div:not(.ChatFolders-content):not(.Transition){display:none!important}
 html:where(:root:not([data-n19-bare])) #LeftColumn .ChatFolders .TabList,html:where(:root:not([data-n19-bare])) #LeftColumn .ChatFolders-content>div:not(.Transition)[data-n19-h~="0t0qvz9"]{display:none!important}
-html:where(:root:not([data-n19-safe])) #LeftColumn-main .ChatFolders-content.with-tabs>.Transition{margin-top:0!important}
-html:where(:root:not([data-n19-safe])) #LeftColumn-main .ChatFolders-content.with-tabs .chat-list{padding-top:0!important}
-html:where(:root:not([data-n19-safe])) #LeftColumn .chat-list{padding:0!important}
+html:where(:root:not([data-n19-safe])) #LeftColumn-main .ChatFolders-content.with-tabs>.Transition,html #LeftColumn-main .ChatFolders-content.with-tabs>.Transition:where([data-n19-made],[data-n19-made] *){margin-top:0!important}
+html:where(:root:not([data-n19-safe])) #LeftColumn-main .ChatFolders-content.with-tabs .chat-list,html #LeftColumn-main .ChatFolders-content.with-tabs .chat-list:where([data-n19-made],[data-n19-made] *){padding-top:0!important}
+html:where(:root:not([data-n19-safe])) #LeftColumn .chat-list,html #LeftColumn .chat-list:where([data-n19-made],[data-n19-made] *){padding:0!important}
 html #LeftColumn .chat-list{background:var(--n19-window)!important}
-html:where(:root:not([data-n19-safe])) #LeftColumn .ListItem.Chat{height:64px!important}
+html:where(:root:not([data-n19-safe])) #LeftColumn .ListItem.Chat,html #LeftColumn .ListItem.Chat:where([data-n19-made],[data-n19-made] *){height:64px!important}
 html #LeftColumn .ListItem.Chat .ListItem-button{border-radius:0!important}
-html:where(:root:not([data-n19-safe])) #LeftColumn .ListItem.Chat .ListItem-button{padding:8px 16px!important;height:64px!important;min-height:64px!important}
-html:where(:root:not([data-n19-safe])) #LeftColumn .ListItem.Chat .status{margin-inline-end:12px!important}
+html:where(:root:not([data-n19-safe])) #LeftColumn .ListItem.Chat .ListItem-button,html #LeftColumn .ListItem.Chat .ListItem-button:where([data-n19-made],[data-n19-made] *){padding:8px 16px!important;height:64px!important;min-height:64px!important}
+html:where(:root:not([data-n19-safe])) #LeftColumn .ListItem.Chat .status,html #LeftColumn .ListItem.Chat .status:where([data-n19-made],[data-n19-made] *){margin-inline-end:12px!important}
 html #LeftColumn .ListItem.Chat .Avatar.size-large{--_size:48px!important}
-html:where(:root:not([data-n19-safe])) #LeftColumn .ListItem.Chat .Avatar.size-large{width:48px!important;height:48px!important}
+html:where(:root:not([data-n19-safe])) #LeftColumn .ListItem.Chat .Avatar.size-large,html #LeftColumn .ListItem.Chat .Avatar.size-large:where([data-n19-made],[data-n19-made] *){width:48px!important;height:48px!important}
 html #LeftColumn .ListItem.Chat .Avatar.size-large{font-size:18px!important}
 html:where(:root:not([data-n19-bare])) #LeftColumn .ListItem.Chat .Avatar .story-circle,html:where(:root:not([data-n19-bare])) .Avatar canvas.story-circle{display:none!important}
-html:where(:root:not([data-n19-safe])) #LeftColumn .ListItem.Chat .info-row{margin-top:3px!important}
+html:where(:root:not([data-n19-safe])) #LeftColumn .ListItem.Chat .info-row,html #LeftColumn .ListItem.Chat .info-row:where([data-n19-made],[data-n19-made] *){margin-top:3px!important}
 html #LeftColumn .ListItem.Chat .fullName{font-size:13px!important;line-height:18px!important;font-weight:700!important;color:var(--n19-name)!important}
 html #LeftColumn .ListItem.Chat .LastMessageMeta,html #LeftColumn .ListItem.Chat .LastMessageMeta .time{font-size:11px!important;color:var(--n19-date)!important}
-html:where(:root:not([data-n19-safe])) #LeftColumn .ListItem.Chat .subtitle{margin-top:5px!important}
+html:where(:root:not([data-n19-safe])) #LeftColumn .ListItem.Chat .subtitle,html #LeftColumn .ListItem.Chat .subtitle:where([data-n19-made],[data-n19-made] *){margin-top:5px!important}
 html #LeftColumn .ListItem.Chat .last-message,html #LeftColumn .ListItem.Chat .last-message-summary{font-size:13px!important;line-height:18px!important;color:var(--n19-muted)!important}
 html #LeftColumn .ListItem.Chat .last-message .sender-name,html #LeftColumn .ListItem.Chat .last-message .colon{color:var(--n19-author)!important}
 html #LeftColumn .ListItem.Chat .chat-badge-transition>div:is(:where([data-n19-h~="0nvrqu0"]),:not(n19-never):not(*)){background:var(--n19-badge)!important;color:#fff!important}
-html:where(:root:not([data-n19-safe])) #LeftColumn .ListItem.Chat .chat-badge-transition>div:is(:where([data-n19-h~="0nvrqu0"]),:not(n19-never):not(*)){min-width:21px!important;height:21px!important}
+html:where(:root:not([data-n19-safe])) #LeftColumn .ListItem.Chat .chat-badge-transition>div:is(:where([data-n19-h~="0nvrqu0"]),:not(n19-never):not(*)),html #LeftColumn .ListItem.Chat .chat-badge-transition>div:is(:where([data-n19-h~="0nvrqu0"]),:not(n19-never):not(*)):where([data-n19-made],[data-n19-made] *){min-width:21px!important;height:21px!important}
 html #LeftColumn .ListItem.Chat .chat-badge-transition>div:is(:where([data-n19-h~="0nvrqu0"]),:not(n19-never):not(*)){border-radius:11px!important;font-size:11px!important;font-weight:400!important;line-height:21px!important}
-html:where(:root:not([data-n19-safe])) #LeftColumn .ListItem.Chat .chat-badge-transition>div:is(:where([data-n19-h~="0nvrqu0"]),:not(n19-never):not(*)){padding:0 6px!important}
+html:where(:root:not([data-n19-safe])) #LeftColumn .ListItem.Chat .chat-badge-transition>div:is(:where([data-n19-h~="0nvrqu0"]),:not(n19-never):not(*)),html #LeftColumn .ListItem.Chat .chat-badge-transition>div:is(:where([data-n19-h~="0nvrqu0"]),:not(n19-never):not(*)):where([data-n19-made],[data-n19-made] *){padding:0 6px!important}
 html #LeftColumn .ListItem.Chat.muted .chat-badge-transition>div:is(:where([data-n19-h~="0td3f2c"]),:not(n19-never):not(*)){background:var(--n19-badge-muted)!important}
 html #LeftColumn .ListItem.Chat .chat-badge-transition>div[data-n19-h~="05pknyd"]{background:transparent!important;color:var(--n19-icon)!important}
 html #LeftColumn .ListItem.Chat:not(.selected) .ListItem-button:hover{background:var(--n19-hover)!important}
@@ -214,89 +214,89 @@ html:where(:root:not([data-n19-bare])) .title>:not(.fullName):not(.VerifiedIcon)
 html:where(:root:not([data-n19-bare])) .title>.fullName~:is(.custom-emoji,[class*="statusTransition"]){display:none!important}
 html:where(:root:not([data-n19-bare])) #LeftColumn .avatar-subscription,html:where(:root:not([data-n19-bare])) #LeftColumn .avatar-community-chevron{display:none!important}
 html:where(:root:not([data-n19-bare])) #LeftColumn .ListItem.Chat .chat-badge-transition>div[data-n19-h~="150p1id"],html:where(:root:not([data-n19-bare])) #LeftColumn .ListItem.Chat .chat-badge-transition>div[data-n19-h~="0slnfwl"]{display:none!important}
-html:where(:root:not([data-n19-safe])) #MiddleColumn .MiddleHeader{position:absolute!important;top:0!important;left:0!important;right:0!important;width:auto!important;max-width:none!important;height:48px!important}
+html:where(:root:not([data-n19-safe])) #MiddleColumn .MiddleHeader,html #MiddleColumn .MiddleHeader:where([data-n19-made],[data-n19-made] *){position:absolute!important;top:0!important;left:0!important;right:0!important;width:auto!important;max-width:none!important;height:48px!important}
 html #MiddleColumn .MiddleHeader{border-radius:0!important;box-shadow:none!important}
-html:where(:root:not([data-n19-safe])) #MiddleColumn .MiddleHeader{margin:0!important}
+html:where(:root:not([data-n19-safe])) #MiddleColumn .MiddleHeader,html #MiddleColumn .MiddleHeader:where([data-n19-made],[data-n19-made] *){margin:0!important}
 html #MiddleColumn .MiddleHeader{background:var(--n19-head)!important}
-html:where(:root:not([data-n19-safe])) #MiddleColumn .MiddleHeader{padding:0 4px 0 16px!important;transform:none!important}
+html:where(:root:not([data-n19-safe])) #MiddleColumn .MiddleHeader,html #MiddleColumn .MiddleHeader:where([data-n19-made],[data-n19-made] *){padding:0 4px 0 16px!important;transform:none!important}
 html #MiddleColumn .MiddleHeader .header-tools{background:transparent!important}
-html:where(:root:not([data-n19-safe])) #MiddleColumn .MiddleHeader>.Transition{flex:1 1 auto!important}
-html:where(:root:not([data-n19-safe])) #MiddleColumn .MiddleHeader :is(.chat-info-wrapper,.ChatInfo){justify-content:flex-start!important}
+html:where(:root:not([data-n19-safe])) #MiddleColumn .MiddleHeader>.Transition,html #MiddleColumn .MiddleHeader>.Transition:where([data-n19-made],[data-n19-made] *){flex:1 1 auto!important}
+html:where(:root:not([data-n19-safe])) #MiddleColumn .MiddleHeader :is(.chat-info-wrapper,.ChatInfo),html #MiddleColumn .MiddleHeader :is(.chat-info-wrapper,.ChatInfo):where([data-n19-made],[data-n19-made] *){justify-content:flex-start!important}
 html:where(:root:not([data-n19-bare])) #MiddleColumn .MiddleHeader .ChatInfo .Avatar{display:none!important}
-html:where(:root:not([data-n19-safe])) #MiddleColumn .MiddleHeader .ChatInfo .info{flex-direction:row!important;align-items:baseline!important;justify-content:flex-start!important;gap:8px!important;margin:0!important}
+html:where(:root:not([data-n19-safe])) #MiddleColumn .MiddleHeader .ChatInfo .info,html #MiddleColumn .MiddleHeader .ChatInfo .info:where([data-n19-made],[data-n19-made] *){flex-direction:row!important;align-items:baseline!important;justify-content:flex-start!important;gap:8px!important;margin:0!important}
 html #MiddleColumn .MiddleHeader .ChatInfo .fullName{color:var(--n19-head-text)!important;font-size:13px!important;font-weight:700!important}
 html #MiddleColumn .MiddleHeader .ChatInfo :is(.status,.user-status,.group-status){color:var(--n19-head-muted)!important;font-size:13px!important}
 html #MiddleColumn .MiddleHeader .HeaderActions .Button{color:var(--n19-head-muted)!important;border-radius:0!important}
 html #MiddleColumn .MiddleHeader .HeaderActions .Button:hover{color:var(--n19-head-text)!important;background:var(--n19-head-hover)!important}
 html #MiddleColumn .MiddleHeader .back-button .Button{color:var(--n19-head-text)!important}
 html:where(:root:not([data-n19-bare])) #MiddleColumn .MiddleHeader .ChatInfo .title>:not(.fullName):not(.VerifiedIcon):not(.FakeIcon){display:none!important}
-html:where(:root:not([data-n19-safe])) #MiddleColumn .MiddleHeaderPanesIsland{top:48px!important}
+html:where(:root:not([data-n19-safe])) #MiddleColumn .MiddleHeaderPanesIsland,html #MiddleColumn .MiddleHeaderPanesIsland:where([data-n19-made],[data-n19-made] *){top:48px!important}
 html:where(:root:not([data-n19-bare])) #MiddleColumn .MiddleHeaderPanesIsland [class*="translat"i]{display:none!important}
-html:where(:root:not([data-n19-safe])) #MiddleColumn .MessageList .messages-container{width:100%!important;max-width:590px!important;padding-top:56px!important}
-html:where(:root:not([data-n19-safe])) #MiddleColumn .Message{padding-inline-start:57px!important;margin-bottom:0!important}
-html:where(:root:not([data-n19-safe])) #MiddleColumn .MessageList.no-avatars .Message{padding-inline-start:16px!important}
-html:where(:root:not([data-n19-safe])) #MiddleColumn .Message.first-in-group{margin-top:8px!important}
-html:where(:root:not([data-n19-safe])) #MiddleColumn .Message.own{flex-direction:row!important;justify-content:flex-start!important}
-html:where(:root:not([data-n19-safe])) #MiddleColumn .Message .message-content-wrapper{width:100%!important;max-width:none!important}
+html:where(:root:not([data-n19-safe])) #MiddleColumn .MessageList .messages-container,html #MiddleColumn .MessageList .messages-container:where([data-n19-made],[data-n19-made] *){width:100%!important;max-width:590px!important;padding-top:56px!important}
+html:where(:root:not([data-n19-safe])) #MiddleColumn .Message,html #MiddleColumn .Message:where([data-n19-made],[data-n19-made] *){padding-inline-start:57px!important;margin-bottom:0!important}
+html:where(:root:not([data-n19-safe])) #MiddleColumn .MessageList.no-avatars .Message,html #MiddleColumn .MessageList.no-avatars .Message:where([data-n19-made],[data-n19-made] *){padding-inline-start:16px!important}
+html:where(:root:not([data-n19-safe])) #MiddleColumn .Message.first-in-group,html #MiddleColumn .Message.first-in-group:where([data-n19-made],[data-n19-made] *){margin-top:8px!important}
+html:where(:root:not([data-n19-safe])) #MiddleColumn .Message.own,html #MiddleColumn .Message.own:where([data-n19-made],[data-n19-made] *){flex-direction:row!important;justify-content:flex-start!important}
+html:where(:root:not([data-n19-safe])) #MiddleColumn .Message .message-content-wrapper,html #MiddleColumn .Message .message-content-wrapper:where([data-n19-made],[data-n19-made] *){width:100%!important;max-width:none!important}
 html #MiddleColumn .Message .message-content{background:transparent!important;box-shadow:none!important;border-radius:0!important}
-html:where(:root:not([data-n19-safe])) #MiddleColumn .Message .message-content{padding:2px 0!important;max-width:none!important;width:100%!important}
+html:where(:root:not([data-n19-safe])) #MiddleColumn .Message .message-content,html #MiddleColumn .Message .message-content:where([data-n19-made],[data-n19-made] *){padding:2px 0!important;max-width:none!important;width:100%!important}
 html #MiddleColumn .Message .message-content{--background-color:transparent!important}
 html:where(:root:not([data-n19-bare])) #MiddleColumn .Message .message-content::before,html:where(:root:not([data-n19-bare])) #MiddleColumn .Message .message-content>.svg-appendix,html:where(:root:not([data-n19-bare])) #MiddleColumn .Message .svg-appendix{display:none!important}
 html #MiddleColumn .Message .text-content{font-size:13px!important;line-height:1.5!important;color:var(--n19-text)!important}
-html:where(:root:not([data-n19-safe])) #MiddleColumn .Message .text-content{position:relative!important;padding-inline-end:64px!important}
+html:where(:root:not([data-n19-safe])) #MiddleColumn .Message .text-content,html #MiddleColumn .Message .text-content:where([data-n19-made],[data-n19-made] *){position:relative!important;padding-inline-end:64px!important}
 html #MiddleColumn .Message .message-title,html #MiddleColumn .Message .message-title .sender-title,html #MiddleColumn .Message .message-title :is(.interactive,.color-1,.color-2,.color-3,.color-4,.color-5,.color-6,.color-7){color:var(--n19-author)!important;font-size:13px!important;font-weight:700!important}
-html:where(:root:not([data-n19-safe])) #MiddleColumn .Message .MessageMeta{position:absolute!important;top:1px!important;right:0!important;bottom:auto!important;float:none!important}
+html:where(:root:not([data-n19-safe])) #MiddleColumn .Message .MessageMeta,html #MiddleColumn .Message .MessageMeta:where([data-n19-made],[data-n19-made] *){position:absolute!important;top:1px!important;right:0!important;bottom:auto!important;float:none!important}
 html #MiddleColumn .Message .MessageMeta{background:none!important;color:var(--n19-time)!important;font-size:11px!important}
-html:where(:root:not([data-n19-safe])) #MiddleColumn .Message .MessageMeta{margin:0!important;height:auto!important}
+html:where(:root:not([data-n19-safe])) #MiddleColumn .Message .MessageMeta,html #MiddleColumn .Message .MessageMeta:where([data-n19-made],[data-n19-made] *){margin:0!important;height:auto!important}
 html #MiddleColumn .Message .MessageMeta .message-time{color:var(--n19-time)!important}
 html #MiddleColumn .Message .MessageOutgoingStatus,html #MiddleColumn .Message .MessageOutgoingStatus .icon{color:var(--n19-send)!important}
-html:where(:root:not([data-n19-safe])) #MiddleColumn .sender-group-container{position:relative!important}
-html:where(:root:not([data-n19-safe])) #MiddleColumn .sender-group-container>div[data-n19-h~="1auxvnd"]{position:absolute!important;left:0!important;top:8px!important;bottom:auto!important;height:auto!important}
-html:where(:root:not([data-n19-safe])) #MiddleColumn .sender-group-container .Avatar{width:42px!important;height:42px!important}
+html:where(:root:not([data-n19-safe])) #MiddleColumn .sender-group-container,html #MiddleColumn .sender-group-container:where([data-n19-made],[data-n19-made] *){position:relative!important}
+html:where(:root:not([data-n19-safe])) #MiddleColumn .sender-group-container>div[data-n19-h~="1auxvnd"],html #MiddleColumn .sender-group-container>div[data-n19-h~="1auxvnd"]:where([data-n19-made],[data-n19-made] *){position:absolute!important;left:0!important;top:8px!important;bottom:auto!important;height:auto!important}
+html:where(:root:not([data-n19-safe])) #MiddleColumn .sender-group-container .Avatar,html #MiddleColumn .sender-group-container .Avatar:where([data-n19-made],[data-n19-made] *){width:42px!important;height:42px!important}
 html #MiddleColumn .sender-group-container .Avatar{--_size:42px!important;font-size:16px!important}
-html:where(:root:not([data-n19-safe])) #MiddleColumn .sender-group-container .Avatar{position:static!important}
+html:where(:root:not([data-n19-safe])) #MiddleColumn .sender-group-container .Avatar,html #MiddleColumn .sender-group-container .Avatar:where([data-n19-made],[data-n19-made] *){position:static!important}
 html:where(:root:not([data-n19-bare])) #MiddleColumn .Message .message-title-name>:not(.sender-title):not(.admin-title),html:where(:root:not([data-n19-bare])) #MiddleColumn .Message .message-title .custom-emoji{display:none!important}
 html #MiddleColumn .sticky-date span,html #MiddleColumn .ActionMessage .action-message-content{background:transparent!important;color:var(--n19-muted)!important;font-weight:700!important;font-size:12px!important;border-radius:0!important;backdrop-filter:none!important}
 html #MiddleColumn .ActionMessage:not(.sticky-date) .action-message-content{background:var(--n19-service)!important;color:var(--n19-service-text)!important;font-weight:400!important}
 html:where(:root:not([data-n19-bare])) #MiddleColumn .Message :is(.message-reaction,.quick-reaction,.paid-reaction),html:where(:root:not([data-n19-bare])) .ReactionSelector,html:where(:root:not([data-n19-bare])) .MessageContextMenu .ReactionSelector{display:none!important}
-html:where(:root:not([data-n19-safe])) #MiddleColumn .Message .Reactions{display:inline!important;margin:0!important}
+html:where(:root:not([data-n19-safe])) #MiddleColumn .Message .Reactions,html #MiddleColumn .Message .Reactions:where([data-n19-made],[data-n19-made] *){display:inline!important;margin:0!important}
 html #MiddleColumn .Message::before{background-color:var(--n19-hover)!important}
-html:where(:root:not([data-n19-safe])) #MiddleColumn .middle-column-footer{width:100%!important;max-width:590px!important;box-sizing:border-box!important;padding:12px 16px 14px!important}
+html:where(:root:not([data-n19-safe])) #MiddleColumn .middle-column-footer,html #MiddleColumn .middle-column-footer:where([data-n19-made],[data-n19-made] *){width:100%!important;max-width:590px!important;box-sizing:border-box!important;padding:12px 16px 14px!important}
 html #MiddleColumn .middle-column-footer{border-image:linear-gradient(var(--n19-divider) 0 1px, var(--n19-window) 1px) fill 0 / 0 / 0 100vw!important}
-html:where(:root:not([data-n19-safe])) #MiddleColumn .Composer{flex-wrap:nowrap!important}
+html:where(:root:not([data-n19-safe])) #MiddleColumn .Composer,html #MiddleColumn .Composer:where([data-n19-made],[data-n19-made] *){flex-wrap:nowrap!important}
 html #MiddleColumn .Composer{background:transparent!important;box-shadow:none!important}
-html:where(:root:not([data-n19-safe])) #MiddleColumn .Composer{padding:0!important;margin:0!important}
+html:where(:root:not([data-n19-safe])) #MiddleColumn .Composer,html #MiddleColumn .Composer:where([data-n19-made],[data-n19-made] *){padding:0!important;margin:0!important}
 html #MiddleColumn .Composer{border-radius:0!important}
-html:where(:root:not([data-n19-safe])) #MiddleColumn .Composer{width:100%!important;align-items:center!important}
-html:where(:root:not([data-n19-safe])) #MiddleColumn .Composer .composer-wrapper{flex:1 1 auto!important;max-width:none!important}
+html:where(:root:not([data-n19-safe])) #MiddleColumn .Composer,html #MiddleColumn .Composer:where([data-n19-made],[data-n19-made] *){width:100%!important;align-items:center!important}
+html:where(:root:not([data-n19-safe])) #MiddleColumn .Composer .composer-wrapper,html #MiddleColumn .Composer .composer-wrapper:where([data-n19-made],[data-n19-made] *){flex:1 1 auto!important;max-width:none!important}
 html #MiddleColumn .Composer .composer-wrapper{border-radius:2px!important;box-shadow:none!important;background:var(--n19-window)!important;border:1px solid var(--n19-field-border)!important}
 html:where(:root:not([data-n19-bare])) #MiddleColumn .Composer .composer-wrapper::before,html:where(:root:not([data-n19-bare])) #MiddleColumn .Composer::before{display:none!important}
 html #MiddleColumn .Composer #editable-message-text,html #MiddleColumn .Composer .form-control{font-size:13px!important;line-height:18px!important;color:var(--n19-text)!important}
 html #MiddleColumn .Composer .placeholder-text{font-size:13px!important;color:#9aa2ab!important}
 html #MiddleColumn .Composer .composer-action-button,html #MiddleColumn .Composer .AttachMenu--button{color:var(--n19-icon)!important;border-radius:0!important}
-html:where(:root:not([data-n19-safe])) #MiddleColumn .Composer>.Button.main-button{width:56px!important;min-width:56px!important}
+html:where(:root:not([data-n19-safe])) #MiddleColumn .Composer>.Button.main-button,html #MiddleColumn .Composer>.Button.main-button:where([data-n19-made],[data-n19-made] *){width:56px!important;min-width:56px!important}
 html #MiddleColumn .Composer>.Button.main-button{box-shadow:none!important;border-radius:0!important;color:transparent!important;background:var(--n19-send-label) center / 44px 18px no-repeat!important}
-html:where(:root:not([data-n19-safe])) #MiddleColumn .Composer>.Button.main-button{margin-inline-start:8px!important}
+html:where(:root:not([data-n19-safe])) #MiddleColumn .Composer>.Button.main-button,html #MiddleColumn .Composer>.Button.main-button:where([data-n19-made],[data-n19-made] *){margin-inline-start:8px!important}
 html:where(:root:not([data-n19-bare])) #MiddleColumn .Composer>.Button.main-button>:not(.ripple-container){visibility:hidden!important}
 html:where(:root:not([data-n19-bare])) #MiddleColumn .Composer :is(.bot-menu,.composer-action-button.gift){display:none!important}
 html .Menu .bubble{border-radius:0 0 2px 2px!important;background:var(--n19-menu)!important;box-shadow:0 1px 2px rgba(0,0,0,.2)!important;border:1px solid var(--n19-menu-border)!important;backdrop-filter:none!important}
-html:where(:root:not([data-n19-safe])) .Menu .bubble{padding:9px 0 7px!important}
+html:where(:root:not([data-n19-safe])) .Menu .bubble,html .Menu .bubble:where([data-n19-made],[data-n19-made] *){padding:9px 0 7px!important}
 html .MessageContextMenu .bubble{border:none!important;box-shadow:none!important;background:transparent!important}
-html:where(:root:not([data-n19-safe])) .MessageContextMenu .bubble{padding:0!important}
+html:where(:root:not([data-n19-safe])) .MessageContextMenu .bubble,html .MessageContextMenu .bubble:where([data-n19-made],[data-n19-made] *){padding:0!important}
 html .MessageContextMenu .MessageContextMenu_items{background:var(--n19-menu)!important;border:1px solid var(--n19-menu-border)!important;box-shadow:0 1px 2px rgba(0,0,0,.2)!important;border-radius:2px!important;backdrop-filter:none!important}
-html:where(:root:not([data-n19-safe])) .MessageContextMenu .MessageContextMenu_items{padding:7px 0!important}
+html:where(:root:not([data-n19-safe])) .MessageContextMenu .MessageContextMenu_items,html .MessageContextMenu .MessageContextMenu_items:where([data-n19-made],[data-n19-made] *){padding:7px 0!important}
 html .Menu .MenuItem{font-size:13px!important;color:var(--n19-menu-text)!important;border-radius:0!important}
-html:where(:root:not([data-n19-safe])) .Menu .MenuItem{margin:0!important;padding:8px 20px 8px 16px!important}
+html:where(:root:not([data-n19-safe])) .Menu .MenuItem,html .Menu .MenuItem:where([data-n19-made],[data-n19-made] *){margin:0!important;padding:8px 20px 8px 16px!important}
 html .Menu .MenuItem .icon{color:var(--n19-icon)!important}
 html .Menu .MenuItem:hover,html .Menu .MenuItem:focus{background:var(--n19-menu-hover)!important}
 html .Transition.is-auth{background:var(--n19-page)!important;box-shadow:inset 0 226px 0 var(--n19-head)!important}
 html .Auth{background:transparent!important}
-html:where(:root:not([data-n19-safe])) .Auth .auth-form{max-width:404px!important}
+html:where(:root:not([data-n19-safe])) .Auth .auth-form,html .Auth .auth-form:where([data-n19-made],[data-n19-made] *){max-width:404px!important}
 html .Auth .auth-form{background:var(--n19-window)!important;border-radius:2px!important;box-shadow:var(--n19-card-shadow)!important}
-html:where(:root:not([data-n19-safe])) .Auth .auth-form{padding:44px 65px!important;margin:95px auto 40px!important;box-sizing:border-box!important;position:relative!important}
+html:where(:root:not([data-n19-safe])) .Auth .auth-form,html .Auth .auth-form:where([data-n19-made],[data-n19-made] *){padding:44px 65px!important;margin:95px auto 40px!important;box-sizing:border-box!important;position:relative!important}
 html .Auth .auth-form{font-family:var(--n19-font)!important}
 html .Auth .auth-form::before{content:""}
-html:where(:root:not([data-n19-safe])) .Auth .auth-form::before{position:absolute;top:-71px;left:0;width:76px;height:18px}
+html:where(:root:not([data-n19-safe])) .Auth .auth-form::before,html .Auth .auth-form:where([data-n19-made],[data-n19-made] *)::before{position:absolute;top:-71px;left:0;width:76px;height:18px}
 html .Auth .auth-form::before{background:var(--n19-title) no-repeat;pointer-events:none}
 html .Auth .auth-form h1{font-size:15px!important;font-weight:700!important;color:var(--n19-name)!important}
 html .Auth .auth-form :is(p,.note,ol,li){font-size:13px!important;color:#999!important;line-height:1.6!important}
@@ -308,11 +308,11 @@ html .Auth .auth-form .input-group input{border-radius:0!important;border-width:
 html:where(:root:not([data-n19-bare])) .Auth .auth-form>#logo,html:where(:root:not([data-n19-bare])) .Auth .auth-form label.Checkbox:is([data-n19-h~="0hhlnra"],#n19-never:not(*)){display:none!important}
 html .Auth .auth-form>:is(h1,p.note){text-align:left!important}
 html .Auth .auth-form>h1[data-n19-label]{font-size:0!important}
-html:where(:root:not([data-n19-safe])) .Auth .auth-form>h1[data-n19-label]{margin:0 0 12px!important}
+html:where(:root:not([data-n19-safe])) .Auth .auth-form>h1[data-n19-label],html .Auth .auth-form>h1[data-n19-label]:where([data-n19-made],[data-n19-made] *){margin:0 0 12px!important}
 html .Auth .auth-form>h1[data-n19-label]::before{content:attr(data-n19-label);font-size:15px}
 html:where(:root:not([data-n19-bare])) #auth-pages [class*="_pageSignQR_"]:is(:where([data-n19-h~="0suoh1l"]),:not(n19-never):not(*))>div:first-child,html:where(:root:not([data-n19-bare])) #auth-pages [class*="_pageSignQR_"]:is(:where([data-n19-h~="0suoh1l"]),:not(n19-never):not(*))>ol,html:where(:root:not([data-n19-bare])) #auth-pages [class*="_pageSignQR_"]>div[style]:is(:where([data-n19-h~="00lkq6v"]),:not(n19-never):not(*)){display:none!important}
-html:where(:root:not([data-n19-safe])) #auth-pages [class*="_pageSignQR_"]>.n19-sign-in{display:block;margin:8px 0 12px}
+html:where(:root:not([data-n19-safe])) #auth-pages [class*="_pageSignQR_"]>.n19-sign-in,html #auth-pages [class*="_pageSignQR_"]>.n19-sign-in:where([data-n19-made],[data-n19-made] *){display:block;margin:8px 0 12px}
 html #auth-pages [class*="_pageSignQR_"]>.n19-sign-in{text-align:center;font:700 15px/20px var(--n19-font);color:var(--n19-name)}
 html #auth-pages [class*="_pageSignQR_"]>button.btn-primary-transparent{background:var(--n19-head)!important;color:#fff!important}
-html:where(:root:not([data-n19-safe])) #auth-pages [class*="_pageSignQR_"]>button.btn-primary-transparent{margin-top:16px!important}
+html:where(:root:not([data-n19-safe])) #auth-pages [class*="_pageSignQR_"]>button.btn-primary-transparent,html #auth-pages [class*="_pageSignQR_"]>button.btn-primary-transparent:where([data-n19-made],[data-n19-made] *){margin-top:16px!important}
 html:where(:root:not([data-n19-bare])) #auth-pages [class*="_pageSignQR_"]>button.btn-primary-transparent .tgico{display:none!important}

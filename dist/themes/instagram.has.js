@@ -2,6 +2,7 @@
 ["033odm5","form#login_form div:has(>div>input[name=\"pass\"])","form#login_form div","subtree",["id","name"],["id"]],
 ["08bryly","[data-n19-ig=\"barsearch\"] :is(div,span):has([data-n19-ig=\"barsearch-link\"])","[data-n19-ig=\"barsearch\"] :is(div,span)","subtree",["data-n19-ig"],["data-n19-ig"]],
 ["0becew1","[data-n19-ig=\"feedleft\"] div:has(>div>article)","[data-n19-ig=\"feedleft\"] div","subtree",["data-n19-ig"],["data-n19-ig"]],
+["0gsf4c1","[data-n19-ig=\"baricons\"]>*:has([data-n19-ig=\"baricon\"],[data-n19-ig=\"barsearch\"])","[data-n19-ig=\"baricons\"]>*","subtree",["data-n19-ig"],["data-n19-ig"]],
 ["0ngqohw","html:has([data-n19-ig=\"stories\"])","html","subtree",["data-n19-ig"],[]],
 ["0nohgzh","[data-n19-ig=\"feedleft\"] div:has(>article)","[data-n19-ig=\"feedleft\"] div","subtree",["data-n19-ig"],["data-n19-ig"]],
 ["0q79ws7","main article span a[href^=\"/\"][role=\"link\"] :is(span,h2,div):has(*)","main article span a[href^=\"/\"][role=\"link\"] :is(span,h2,div)","subtree",["href","role"],["href","role"]],

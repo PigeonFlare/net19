@@ -1,5 +1,13 @@
 (() => {
   if (typeof globalThis.net19?.rename === 'function') return;
+  for (const name of ['createElement', 'createElementNS']) {
+    const make = Document.prototype[name];
+    Document.prototype[name] = function (...args) {
+      const el = make.apply(this, args);
+      el.setAttribute('data-n19-made', '');
+      return el;
+    };
+  }
   const WORDS = {
     'Search': { es: 'Buscar', fr: 'Rechercher', pt: 'Pesquisar', it: 'Cerca', ja: '検索', zh: '搜索', ko: '검색', ru: 'Поиск', hi: 'खोजें', ar: 'بحث' },
     'Sign Up': { es: 'Registrarse', fr: 'S’inscrire', pt: 'Cadastre-se', it: 'Iscriviti', ja: '登録', zh: '注册', ko: '가입하기', ru: 'Регистрация', hi: 'साइन अप करें', ar: 'إنشاء حساب' },

@@ -196,21 +196,21 @@ html[data-n19-yt="www"] {
   & .n19-best-row a:hover { color: var(--n19-text) !important; } & .n19-best-row a:hover span { background: #cc0000 !important; }
   & ytd-background-promo-renderer :is(a, button).ytSpecButtonShapeNextHost, & ytd-message-renderer :is(a, button).ytSpecButtonShapeNextHost { border-radius: 2px !important; text-transform: uppercase !important; }
 
-  & ytd-browse[page-subtype="channels"] ytd-rich-grid-renderer { width: 100% !important; max-width: 1284px !important; margin: 0 auto !important; display: block !important; }
-  & ytd-browse[page-subtype="channels"] :is(ytd-two-column-browse-results-renderer, yt-page-header-view-model, #tabs-inner-container.ytd-tabbed-page-header) { --n19-column: 856px; }
-  @media (min-width: 1142px) { & ytd-browse[page-subtype="channels"] :is(ytd-two-column-browse-results-renderer, yt-page-header-view-model, #tabs-inner-container.ytd-tabbed-page-header) { --n19-column: 1070px; } }
-  @media (min-width: 1356px) { & ytd-browse[page-subtype="channels"] :is(ytd-two-column-browse-results-renderer, yt-page-header-view-model, #tabs-inner-container.ytd-tabbed-page-header) { --n19-column: 1284px; } }
-  @media (min-width: 1313px) and (max-width: 1523px) { & ytd-app[guide-persistent-and-visible] ytd-browse[page-subtype="channels"] :is(ytd-two-column-browse-results-renderer, yt-page-header-view-model, #tabs-inner-container.ytd-tabbed-page-header) { --n19-column: 1070px; } }
-  & ytd-browse[page-subtype="channels"] ytd-two-column-browse-results-renderer { width: var(--n19-column) !important; max-width: none !important; margin: 0 auto !important; padding: 0 !important; box-sizing: border-box !important; }
-  & ytd-browse[page-subtype="channels"] ytd-rich-grid-renderer > #contents { display: flex !important; flex-wrap: wrap !important; padding-top: 0 !important; margin: 0 !important; width: 100% !important; }
-  & ytd-browse[page-subtype="channels"] ytd-rich-grid-renderer > #contents > ytd-rich-item-renderer, & ytd-browse[page-subtype="channels"] ytd-rich-grid-row #contents > ytd-rich-item-renderer {
+  & ytd-browse:is([page-subtype="channels"], [page-subtype="subscriptions"]) ytd-rich-grid-renderer { width: 100% !important; max-width: 1284px !important; margin: 0 auto !important; display: block !important; }
+  & ytd-browse:is([page-subtype="channels"], [page-subtype="subscriptions"]) :is(ytd-two-column-browse-results-renderer, yt-page-header-view-model, #tabs-inner-container.ytd-tabbed-page-header) { --n19-column: 856px; }
+  @media (min-width: 1142px) { & ytd-browse:is([page-subtype="channels"], [page-subtype="subscriptions"]) :is(ytd-two-column-browse-results-renderer, yt-page-header-view-model, #tabs-inner-container.ytd-tabbed-page-header) { --n19-column: 1070px; } }
+  @media (min-width: 1356px) { & ytd-browse:is([page-subtype="channels"], [page-subtype="subscriptions"]) :is(ytd-two-column-browse-results-renderer, yt-page-header-view-model, #tabs-inner-container.ytd-tabbed-page-header) { --n19-column: 1284px; } }
+  @media (min-width: 1313px) and (max-width: 1523px) { & ytd-app[guide-persistent-and-visible] ytd-browse:is([page-subtype="channels"], [page-subtype="subscriptions"]) :is(ytd-two-column-browse-results-renderer, yt-page-header-view-model, #tabs-inner-container.ytd-tabbed-page-header) { --n19-column: 1070px; } }
+  & ytd-browse:is([page-subtype="channels"], [page-subtype="subscriptions"]) ytd-two-column-browse-results-renderer { width: var(--n19-column) !important; max-width: none !important; margin: 0 auto !important; padding: 0 !important; box-sizing: border-box !important; }
+  & ytd-browse:is([page-subtype="channels"], [page-subtype="subscriptions"]) ytd-rich-grid-renderer > #contents { display: flex !important; flex-wrap: wrap !important; padding-top: 0 !important; margin: 0 !important; width: 100% !important; }
+  & ytd-browse:is([page-subtype="channels"], [page-subtype="subscriptions"]) ytd-rich-grid-renderer > #contents > ytd-rich-item-renderer, & ytd-browse:is([page-subtype="channels"], [page-subtype="subscriptions"]) ytd-rich-grid-row #contents > ytd-rich-item-renderer {
     width: 210px !important; max-width: 210px !important; flex: none !important; margin: 0 4px 24px 0 !important; }
-  & ytd-browse[page-subtype="channels"] ytd-rich-grid-row, & ytd-browse[page-subtype="channels"] ytd-rich-grid-row > #contents { display: contents !important; }
-  & ytd-browse[page-subtype="channels"] ytd-rich-item-renderer .ytLockupMetadataViewModelAvatar { display: none !important; }
-  & ytd-browse[page-subtype="channels"] ytd-rich-item-renderer .ytLockupMetadataViewModelHeadingReset { margin: 8px 0 !important; }
-  & ytd-browse[page-subtype="channels"] ytd-rich-item-renderer .ytLockupMetadataViewModelTextContainer { padding-right: 24px !important; }
+  & ytd-browse:is([page-subtype="channels"], [page-subtype="subscriptions"]) ytd-rich-grid-row, & ytd-browse:is([page-subtype="channels"], [page-subtype="subscriptions"]) ytd-rich-grid-row > #contents { display: contents !important; }
+  & ytd-browse:is([page-subtype="channels"], [page-subtype="subscriptions"]) ytd-rich-item-renderer .ytLockupMetadataViewModelAvatar { display: none !important; }
+  & ytd-browse:is([page-subtype="channels"], [page-subtype="subscriptions"]) ytd-rich-item-renderer .ytLockupMetadataViewModelHeadingReset { margin: 8px 0 !important; }
+  & ytd-browse:is([page-subtype="channels"], [page-subtype="subscriptions"]) ytd-rich-item-renderer .ytLockupMetadataViewModelTextContainer { padding-right: 24px !important; }
   & ytd-browse[page-subtype="channels"] ytd-rich-grid-renderer > #header:has(chip-bar-view-model) { display: none !important; }
-  & ytd-browse[page-subtype="channels"] ytd-rich-grid-renderer > #contents > ytd-continuation-item-renderer { width: 100% !important; }
+  & ytd-browse:is([page-subtype="channels"], [page-subtype="subscriptions"]) ytd-rich-grid-renderer > #contents > :is(ytd-continuation-item-renderer, ytd-rich-section-renderer) { width: 100% !important; }
 
   & ytd-browse[page-subtype="channels"] #page-header-container, & ytd-tabbed-page-header #page-header-container { background: var(--n19-header) !important; }
   & ytd-tabbed-page-header #page-header-banner { padding: 0 !important; margin: 0 !important; }

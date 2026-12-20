@@ -9,6 +9,9 @@ const GEOMETRY = /^(?:display|position|top|right|bottom|left|inset(?:-.+)?|float
 
 const unless = attribute => csstree.parse(`:where(:root:not([${attribute}]))`, { context: 'selector' }).children.first;
 const GATES = { layout: unless(SAFE_ATTRIBUTE), hiding: unless(BARE_ATTRIBUTE) };
+export const MADE_ATTRIBUTE = 'data-n19-made';
+const MADE = csstree.parse(`:where([${MADE_ATTRIBUTE}],[${MADE_ATTRIBUTE}] *)`, { context: 'selector' }).children.first;
+export const makesElements = script => /\b(?:createElement(?:NS)?|innerHTML|insertAdjacentHTML)\b/.test(script);
 
 export const isLayout = (property, value) => {
   const name = property.toLowerCase();
@@ -238,6 +241,24 @@ function gate(selector, ungated) {
   return variants.join(',');
 }
 
+function made(selector) {
+  const list = csstree.parse(selector, { context: 'selectorList' });
+  const variants = [];
+  list.children.forEach(complex => {
+    const nodes = complex.children.toArray();
+    const start = nodes.findLastIndex(node => node.type === 'Combinator') + 1;
+    const subject = nodes.slice(start);
+    const isPseudoElement = node => node.type === 'PseudoElementSelector' || (node.type === 'PseudoClassSelector' && LEGACY_PSEUDO_ELEMENT.test(node.name));
+    const type = subject.find(node => node.type === 'TypeSelector')?.name.toLowerCase();
+    if (type === 'html' || type === 'body' || subject.some(node => node.type === 'PseudoClassSelector' && node.name === 'root')) return;
+    if (subject.every(isPseudoElement)) return;
+    const pseudo = subject.findIndex(isPseudoElement);
+    const at = start + (pseudo < 0 ? subject.length : pseudo);
+    variants.push([...nodes.slice(0, at), csstree.clone(MADE), ...nodes.slice(at)].map(node => csstree.generate(node)).join(''));
+  });
+  return variants.join(',');
+}
+
 function compileBlock(block, parent, out, record) {
   let run = [];
   const flush = () => {
@@ -249,7 +270,7 @@ function compileBlock(block, parent, out, record) {
       const kind = kindOf(run[i].property, run[i].value);
       let end = i;
       while (end < run.length && kindOf(run[end].property, run[end].value) === kind) end++;
-      out.push(`${kind === 'plain' ? selector : (gated[kind] ??= gate(selector, GATES[kind]))}{${text(run.slice(i, end))}}`);
+      out.push(`${kind === 'plain' ? selector : (gated[kind] ??= [gate(selector, GATES[kind]), kind === 'layout' && record.made ? made(selector) : ''].filter(Boolean).join(','))}{${text(run.slice(i, end))}}`);
       i = end;
     }
     run = [];
@@ -274,7 +295,8 @@ function compileBlock(block, parent, out, record) {
   flush();
 }
 
-export function compileTheme(css, record = newHasRecord()) {
+export function compileTheme(css, record = newHasRecord(), makes = false) {
+  record.made = makes;
   const ast = csstree.parse(css, { parseValue: false, parseCustomProperty: false, parseAtrulePrelude: true,
     onParseError: error => { throw new Error(`${error.message} at line ${error.line}`); } });
   const out = [];
@@ -326,7 +348,8 @@ export async function buildStyles(root) {
   for (const file of (await readdir(source)).filter(name => name.endsWith('.css')).sort()) {
     const id = file.replace(/\.css$/, ''), record = newHasRecord();
     try {
-      await writeFile(new URL(file, target), compileTheme(await inlineFonts(await readFile(new URL(file, source), 'utf8'), root), record));
+      const script = await readFile(new URL(`${id}.js`, source), 'utf8').catch(() => '');
+      await writeFile(new URL(file, target), compileTheme(await inlineFonts(await readFile(new URL(file, source), 'utf8'), root), record, makesElements(script)));
     } catch (error) {
       throw new Error(`themes/${file}: ${error.message}`);
     }

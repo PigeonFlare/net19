@@ -7,19 +7,19 @@ rt-header{--headerBackgroundColor:var(--n19-red)!important}
 rt-header>ul[slot="nav-links"] a,rt-header>ul[slot="nav-links"] button{font-weight:400!important;font-size:14px!important}
 rt-header #masthead-show-login-btn{font-weight:700!important;text-transform:uppercase!important}
 rt-header search-results-controls input[slot="search-input"]{background:var(--n19-field)!important;color:var(--n19-field-text)!important;border:none!important;border-radius:5px!important}
-:where(:root:not([data-n19-safe])) rt-header search-results-controls input[slot="search-input"]{padding-left:12px!important;padding-right:40px!important;height:34px!important}
+:where(:root:not([data-n19-safe])) rt-header search-results-controls input[slot="search-input"],rt-header search-results-controls input[slot="search-input"]:where([data-n19-made],[data-n19-made] *){padding-left:12px!important;padding-right:40px!important;height:34px!important}
 rt-header search-results-controls input[slot="search-input"]{font-size:16px!important;box-shadow:none!important}
 rt-header search-results-controls input[slot="search-input"]::placeholder{color:var(--n19-field-hint)!important}
 rt-header search-results-controls rt-link[slot="search-submit"]{--textColor:#777!important;--textColorHover:var(--n19-red)!important}
-:where(:root:not([data-n19-safe])) rt-header search-results-controls rt-link[slot="search-submit"]{left:auto!important;right:12px!important}
+:where(:root:not([data-n19-safe])) rt-header search-results-controls rt-link[slot="search-submit"],rt-header search-results-controls rt-link[slot="search-submit"]:where([data-n19-made],[data-n19-made] *){left:auto!important;right:12px!important}
 rt-header search-results-controls rt-button[slot="search-clear"]{--textColor:#777!important}
-:where(:root:not([data-n19-safe])) rt-header search-results-controls rt-button[slot="search-clear"]{right:40px!important}
-:where(:root:not([data-n19-safe])) rt-header rt-header-nav{max-width:500px;white-space:normal!important}
-:where(:root:not([data-n19-safe])) rt-header{height:auto!important;min-height:100px!important}
+:where(:root:not([data-n19-safe])) rt-header search-results-controls rt-button[slot="search-clear"],rt-header search-results-controls rt-button[slot="search-clear"]:where([data-n19-made],[data-n19-made] *){right:40px!important}
+:where(:root:not([data-n19-safe])) rt-header rt-header-nav,rt-header rt-header-nav:where([data-n19-made],[data-n19-made] *){max-width:500px;white-space:normal!important}
+:where(:root:not([data-n19-safe])) rt-header,rt-header:where([data-n19-made],[data-n19-made] *){height:auto!important;min-height:100px!important}
 rt-header-nav-item>a[slot="link"]{font-size:20px!important;font-weight:700!important;text-transform:uppercase!important;letter-spacing:0!important}
 :where(:root:not([data-n19-bare])) rt-header-nav-item temporary-display,:where(:root:not([data-n19-bare])) rt-header-nav-item rt-badge{display:none!important}
 .trending-bar{background-color:var(--n19-trending)!important}
-:where(:root:not([data-n19-safe])) editorial-spotlight-tile>div[slot="caption"]{margin:0!important;padding:10px 12px!important;min-height:100px;box-sizing:border-box}
+:where(:root:not([data-n19-safe])) editorial-spotlight-tile>div[slot="caption"],editorial-spotlight-tile>div[slot="caption"]:where([data-n19-made],[data-n19-made] *){margin:0!important;padding:10px 12px!important;min-height:100px;box-sizing:border-box}
 editorial-spotlight-tile>div[slot="caption"]{background:var(--n19-caption)!important;color:var(--n19-text)!important}
 editorial-spotlight-tile>div[slot="caption"] h2{color:var(--n19-heading)!important;font-weight:700!important;text-transform:uppercase!important;font-size:21px!important;line-height:21px!important}
 editorial-spotlight-tile>div[slot="caption"] p{color:var(--n19-text)!important;font-size:15px!important;line-height:18px!important}
@@ -32,6 +32,6 @@ rt-header search-results-controls input,watchlist-button,rt-button{--borderRadiu
 :where(:root:not([data-n19-bare])) button.arti-desktop,:where(:root:not([data-n19-bare])) button[aria-label="Open aRTi"],:where(:root:not([data-n19-bare])) [slot="arti-desktop"],[slot="arti-desktop"]:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) [slot="arti-mobile"],[slot="arti-mobile"]:where(:root:not([data-n19-bare])){display:none!important}
 :where(:root:not([data-n19-bare])) rt-header-nav-item[slot="shop"],:where(:root:not([data-n19-bare])) [data-n19-app-promo],[data-n19-app-promo]:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) rt-app-modal-content,:where(:root:not([data-n19-bare])) a[href*="tiktok.com"],:where(:root:not([data-n19-bare])) a[href*="bsky.app"],:where(:root:not([data-n19-bare])) .trending-bar a[href*="/article/app/"],.trending-bar:where(:root:not([data-n19-bare])) a[href*="/article/app/"]{display:none!important}
 rt-header>a[href="/about"],rt-header>a[href="/critics"],rt-header>ul[slot="nav-links"] a,rt-header>ul[slot="nav-links"] button,rt-header #masthead-show-login-btn,rt-header-nav-item>a[slot="link"]{color:#fff!important}
-:where(:root:not([data-n19-safe])) rt-header ul[slot="nav-links"]>li:is([data-n19-h~="0axwgcw"],.n19-never:not(n19-never):not(*)){display:flex!important;align-items:center!important}
-:where(:root:not([data-n19-safe])) editorial-spotlight-tile>div[slot="caption"] :is(h2,p){white-space:normal!important;overflow-wrap:anywhere!important;max-width:100%!important}
+:where(:root:not([data-n19-safe])) rt-header ul[slot="nav-links"]>li:is([data-n19-h~="0axwgcw"],.n19-never:not(n19-never):not(*)),rt-header ul[slot="nav-links"]>li:is([data-n19-h~="0axwgcw"],.n19-never:not(n19-never):not(*)):where([data-n19-made],[data-n19-made] *){display:flex!important;align-items:center!important}
+:where(:root:not([data-n19-safe])) editorial-spotlight-tile>div[slot="caption"] :is(h2,p),editorial-spotlight-tile>div[slot="caption"] :is(h2,p):where([data-n19-made],[data-n19-made] *){white-space:normal!important;overflow-wrap:anywhere!important;max-width:100%!important}
 editorial-spotlight-tile>img[slot="image"]{background:var(--n19-page)!important}
