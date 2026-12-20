@@ -1,5 +1,5 @@
 import { settingsFrom, SETTINGS_KEY, type Settings } from './settings';
-import { THEMES, siteMatches, themeExcludes, themeFiles, themeFor, themeMatches, themePaused, type HandmadeTheme } from './themes';
+import { SECTION, THEMES, offSections, offStale, safeMatches, siteMatches, themeExcludes, themeFiles, themeFor, themeMatches, themePaused, type FitRecord, type HandmadeTheme } from './themes';
 import { navigationRules } from './navigation';
 
 let sync: Promise<unknown> = Promise.resolve();
@@ -16,13 +16,15 @@ function syncScripts(): Promise<unknown> {
     const oldRules = await chrome.declarativeNetRequest.getDynamicRules();
     const rules = navigationRules(config);
     if (canonical(oldRules) !== canonical(rules)) await chrome.declarativeNetRequest.updateDynamicRules({ removeRuleIds: oldRules.map(rule => rule.id), addRules: rules });
+    const records = await fitRecords();
+    const off = offSections(records, Date.now());
     const desired: chrome.scripting.RegisteredContentScript[] = THEMES.filter(active).map(theme => ({
-      id: `net19-theme-${theme.id}`, matches: themeMatches(theme), ...exclude(themeExcludes(theme, config.pausedSites)), ...themeFiles(theme), runAt: 'document_start', allFrames: !!theme.frames, persistAcrossSessions: true }));
-    const paused = [...new Set(config.pausedSites.flatMap(siteMatches))].sort();
+      id: `net19-theme-${theme.id}`, matches: themeMatches(theme), ...exclude(themeExcludes(theme, config.pausedSites, off)), ...themeFiles(theme), runAt: 'document_start', allFrames: !!theme.frames, persistAcrossSessions: true }));
+    const paused = [...new Set([...config.pausedSites.flatMap(siteMatches), ...off.flatMap(safeMatches)])].sort();
     const watched = [...new Set(THEMES.filter(active).flatMap(themeMatches))].sort();
     if (watched.length) desired.push({ id: 'net19-watch', matches: watched, ...exclude(paused), js: ['dist/main.js'], world: 'MAIN', runAt: 'document_start', persistAcrossSessions: true });
     await reconcile(registered.filter(script => script.id.startsWith('net19-') && !script.id.startsWith(SAFE_ID)), desired);
-    await syncSafe(config, registered);
+    await syncSafe(config, registered, records);
   });
   return sync;
 }
@@ -33,15 +35,17 @@ const exclude = (list: string[]) => list.length ? { excludeMatches: list } : {};
 
 const SAFE_ID = 'net19-safe';
 const FIT_KEY = 'net19-fit';
-const SECTION = /^([a-z0-9.-]+)\/([a-z][a-z-]{0,23}|\*)( narrow)?$/;
 
-function safeMatches(key: string): string[] {
-  const [, host, place] = SECTION.exec(key) ?? [];
-  return [host, `www.${host}`].flatMap(site => place === '*' ? [`*://${site}/`, `*://${site}/?*`] : [`*://${site}/${place}`, `*://${site}/${place}/*`, `*://${site}/${place}?*`]);
+async function fitRecords(): Promise<Record<string, FitRecord>> {
+  const records = ((await chrome.storage.local.get(FIT_KEY))[FIT_KEY] ?? {}) as Record<string, FitRecord>;
+  const stale = offStale(records, Date.now());
+  if (!stale.length) return records;
+  const kept = Object.fromEntries(Object.entries(records).filter(([key]) => !stale.includes(key)));
+  await chrome.storage.local.set({ [FIT_KEY]: kept });
+  return kept;
 }
 
-async function syncSafe(config: Settings, registered: chrome.scripting.RegisteredContentScript[]): Promise<void> {
-  const records = ((await chrome.storage.local.get(FIT_KEY))[FIT_KEY] ?? {}) as Record<string, { safe?: boolean }>;
+async function syncSafe(config: Settings, registered: chrome.scripting.RegisteredContentScript[], records: Record<string, FitRecord>): Promise<void> {
   const keys = Object.keys(records).filter(key => {
     const theme = records[key]?.safe && SECTION.test(key) ? themeFor(SECTION.exec(key)![1]) : undefined;
     return config.enabled && theme && !themePaused(theme, config.disabledHosts);
@@ -65,14 +69,6 @@ async function reconcile(current: Script[], desired: Script[]): Promise<void> {
   if (gone.length) await chrome.scripting.unregisterContentScripts({ ids: gone });
   if (changed.length) await chrome.scripting.updateContentScripts(changed);
   if (added.length) await chrome.scripting.registerContentScripts(added);
-}
-
-function syncFit(): Promise<unknown> {
-  sync = sync.catch(() => undefined).then(async () => {
-    const [config, registered] = await Promise.all([settings(), chrome.scripting.getRegisteredContentScripts()]);
-    await syncSafe(config, registered);
-  });
-  return sync;
 }
 
 async function cleanUp(): Promise<void> {
@@ -113,6 +109,6 @@ chrome.runtime.onInstalled.addListener(({ reason }) => {
   const tidy = reason === 'install' || reason === 'update' ? cleanUp().then(() => chrome.storage.local.remove(FIT_KEY)).catch(() => undefined) : Promise.resolve();
   void tidy.then(syncScripts).catch(() => undefined);
 });
-chrome.storage.onChanged.addListener((changes, area) => { if (area === 'local' && changes[FIT_KEY]) void syncFit().catch(() => undefined); });
+chrome.storage.onChanged.addListener((changes, area) => { if (area === 'local' && changes[FIT_KEY]) void syncScripts().catch(() => undefined); });
 chrome.runtime.onStartup.addListener(() => { void syncScripts().catch(() => undefined); });
 void syncScripts().catch(() => undefined);

@@ -4,7 +4,7 @@ import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { settingsFrom } from '../src/settings';
 import { compileHas, compileTheme, hasScript, inlineFonts, neverMatching, newHasRecord, rootHasSelectors, specificity } from '../scripts/styles.mjs';
 import { pathToFileURL } from 'node:url';
-import { THEMES, THEMED_DOMAINS, siteKey, themeExcludes, themeCover, themeFiles, themeFor, themeMatches, themePaused } from '../src/themes';
+import { OFF_MS, THEMES, THEMED_DOMAINS, offSections, offStale, siteKey, themeExcludes, themeCover, themeFiles, themeFor, themeMatches, themePaused } from '../src/themes';
 
 const rule = (id: string) => THEMES.find(theme => theme.id === id)!;
 
@@ -44,6 +44,18 @@ test('the per-site switch pauses the whole site, whichever host it was set on', 
   assert.equal(siteKey('www.Google.com'), 'google.com');
   assert.deepEqual(themeExcludes(rule('gmail'), ['mail.google.com', 'youtube.com']), ['*://mail.google.com/*', '*://www.mail.google.com/*']);
   assert.deepEqual(themeExcludes(rule('youtube'), ['mail.google.com']), []);
+});
+
+test('a section whose theme damaged the page is left native for three days, then the theme gets another try', () => {
+  const now = Date.now();
+  const records = { 'google.com/search': { off: true, since: now - 1000 }, 'google.com/search narrow': { off: true, since: now - 2000 }, 'youtube.com/*': { off: true, since: now - OFF_MS - 1 },
+    'reddit.com/r': { safe: true, fits: 0 }, 'bad key': { off: true, since: now }, 'twitch.tv/x': { off: true } };
+  assert.deepEqual(offSections(records, now), ['google.com/search', 'google.com/search narrow']);
+  assert.deepEqual(offStale(records, now).sort(), ['bad key', 'twitch.tv/x', 'youtube.com/*']);
+  const search = ['*://google.com/search', '*://google.com/search/*', '*://google.com/search?*', '*://www.google.com/search', '*://www.google.com/search/*', '*://www.google.com/search?*'];
+  assert.deepEqual(themeExcludes(rule('google'), [], offSections(records, now)), search);
+  assert.deepEqual(themeExcludes(rule('youtube'), [], offSections(records, now)), []);
+  assert.deepEqual(themeExcludes(rule('youtube'), ['youtube.com'], ['youtube.com/*']), ['*://youtube.com/*', '*://www.youtube.com/*', '*://youtube.com/', '*://youtube.com/?*', '*://www.youtube.com/', '*://www.youtube.com/?*']);
 });
 
 test('Wikipedia gets its legacy skin by URL parameter, once', () => {

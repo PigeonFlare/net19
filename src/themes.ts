@@ -248,8 +248,22 @@ export function themePaused(theme: HandmadeTheme, disabledHosts: string[]): bool
 export const siteKey = (hostname: string) => hostname.toLowerCase().replace(/^www\./, '');
 export const siteMatches = (site: string) => [`*://${site}/*`, `*://www.${site}/*`];
 
-export function themeExcludes(theme: HandmadeTheme, pausedSites: string[]): string[] {
-  return [...(theme.exclude ?? []), ...pausedSites.filter(site => theme.domains.some(domain => within(site, domain))).flatMap(siteMatches)];
+export const SECTION = /^([a-z0-9.-]+)\/([a-z][a-z-]{0,23}|\*)( narrow)?$/;
+export const OFF_MS = 3 * 24 * 60 * 60 * 1000;
+
+export function safeMatches(key: string): string[] {
+  const [, host, place] = SECTION.exec(key) ?? [];
+  return [host, `www.${host}`].flatMap(site => place === '*' ? [`*://${site}/`, `*://${site}/?*`] : [`*://${site}/${place}`, `*://${site}/${place}/*`, `*://${site}/${place}?*`]);
+}
+
+export type FitRecord = { safe?: boolean; bare?: boolean; fits?: number; off?: boolean; since?: number };
+const offFresh = (record: FitRecord | undefined, now: number) => typeof record?.since === 'number' && Math.abs(now - record.since) < OFF_MS;
+export const offSections = (records: Record<string, FitRecord>, now: number) => Object.keys(records).filter(key => records[key]?.off && SECTION.test(key) && offFresh(records[key], now)).sort();
+export const offStale = (records: Record<string, FitRecord>, now: number) => Object.keys(records).filter(key => records[key]?.off && !(SECTION.test(key) && offFresh(records[key], now)));
+
+export function themeExcludes(theme: HandmadeTheme, pausedSites: string[], offKeys: string[] = []): string[] {
+  return [...new Set([...(theme.exclude ?? []), ...pausedSites.filter(site => theme.domains.some(domain => within(site, domain))).flatMap(siteMatches),
+    ...offKeys.filter(key => theme.domains.some(domain => within(SECTION.exec(key)![1], domain))).flatMap(safeMatches)])];
 }
 
 export const THEMED_DOMAINS = [...new Set(THEMES.flatMap(theme => theme.domains))];

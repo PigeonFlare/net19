@@ -113,6 +113,8 @@ article div.relative.overflow-hidden.border.rounded-md { border-radius: 14px !im
 main [role="tablist"] [role="tab"] { font-weight: 700 !important; font-size: 15px !important; color: var(--n19-text-2) !important; }
 main [role="tablist"] [role="tab"][aria-selected="true"], main [role="tablist"] [role="tab"][aria-selected="true"] * { color: var(--n19-blue) !important; }
 main [role="tablist"] > span[role="presentation"] { background: var(--n19-blue) !important; height: 2px !important; border-radius: 0 !important; }
+[role="tablist"] [role="tab"] > span[class~="pointer-events-none"][class~="bottom-0"] { background: var(--n19-blue) !important; height: 2px !important; border-radius: 0 !important; }
+div[class~="fixed"] > div:has(> button > span > svg:is([data-icon="icon-logo-grok"], [data-icon="icon-chat"])) { display: none !important; }
 main [role="tablist"] [role="tab"] svg[data-icon="icon-chevron-down-md"], main [role="tablist"] [role="tab"] span.w-4:has(svg[data-icon="icon-chevron-down-md"]) { display: none !important; }
 main :is(.sticky, [data-orientation="horizontal"]) > .border-b-\[0\.5px\] { border-bottom: 1px solid var(--n19-rule) !important; }
 [data-n19-tw="hometabs"] > [role="presentation"]:nth-child(n+3) { display: none !important; }

@@ -22,6 +22,7 @@
 ["0qocn41","html[data-n19-tp] [data-n19-tl=\"searchform\"]>div:has(input)","html[data-n19-tp] [data-n19-tl=\"searchform\"]>div","subtree",["data-n19-tl","data-n19-tp"],["data-n19-tl","data-n19-tp"]],
 ["0reaiv3","main [role=\"tablist\"] [role=\"presentation\"]:has(>a[role=\"tab\"]:is([href$=\"/highlights\"],[href$=\"/articles\"],[href$=\"/subs\"],[href$=\"/affiliates\"]))","main [role=\"tablist\"] [role=\"presentation\"]","subtree",["href","role"],["role"]],
 ["0rfdpwm","a:has(>img)","a","subtree",[],[]],
+["0rrkq7v","div[class~=\"fixed\"]>div:has(>button>span>svg:is([data-icon=\"icon-logo-grok\"],[data-icon=\"icon-chat\"]))","div[class~=\"fixed\"]>div","subtree",["class","data-icon"],["class"]],
 ["0syofls","article .size-10:has(>img[alt^=\"@\"])","article .size-10","subtree",["alt","class"],[]],
 ["0tbba2b","html[data-n19-ts=\"out\"] main div:has(>a:is([aria-label=\"Mention\"],[aria-label=\"Tweet to\"]))","html[data-n19-ts=\"out\"] main div","subtree",["aria-label","data-n19-ts"],["data-n19-ts"]],
 ["0ufaee5","html:has([data-n19-tw=\"row\"])","html","subtree",["data-n19-tw"],[]],

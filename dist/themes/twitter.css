@@ -67,6 +67,10 @@ main [role="tablist"] [role="tab"][aria-selected="true"],main [role="tablist"] [
 main [role="tablist"]>span[role="presentation"]{background:var(--n19-blue)!important}
 :where(:root:not([data-n19-safe])) main [role="tablist"]>span[role="presentation"]{height:2px!important}
 main [role="tablist"]>span[role="presentation"]{border-radius:0!important}
+[role="tablist"] [role="tab"]>span[class~="pointer-events-none"][class~="bottom-0"]{background:var(--n19-blue)!important}
+:where(:root:not([data-n19-safe])) [role="tablist"] [role="tab"]>span[class~="pointer-events-none"][class~="bottom-0"],[role="tablist"]:where(:root:not([data-n19-safe])) [role="tab"]>span[class~="pointer-events-none"][class~="bottom-0"]{height:2px!important}
+[role="tablist"] [role="tab"]>span[class~="pointer-events-none"][class~="bottom-0"]{border-radius:0!important}
+:where(:root:not([data-n19-bare])) div[class~="fixed"]>div:is([data-n19-h~="0rrkq7v"],.n19-never:not(n19-never):not(n19-never):not(n19-never):not(*)){display:none!important}
 :where(:root:not([data-n19-bare])) main [role="tablist"] [role="tab"] svg[data-icon="icon-chevron-down-md"],:where(:root:not([data-n19-bare])) main [role="tablist"] [role="tab"] span.w-4:is([data-n19-h~="1jv11dm"],.n19-never:not(n19-never):not(*)){display:none!important}
 main :is(.sticky,[data-orientation="horizontal"])>.border-b-\[0\.5px\]{border-bottom:1px solid var(--n19-rule)!important}
 :where(:root:not([data-n19-bare])) [data-n19-tw="hometabs"]>[role="presentation"]:nth-child(n+3),[data-n19-tw="hometabs"]:where(:root:not([data-n19-bare]))>[role="presentation"]:nth-child(n+3){display:none!important}

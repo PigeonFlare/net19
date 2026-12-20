@@ -31,8 +31,8 @@
     writes = writes.then(async () => {
       const all = await records();
       const stored = all[key];
-      if (record.safe ? stored?.safe && !stored.bare === !record.bare && stored.fits === record.fits : !stored) return;
-      if (record.safe) all[key] = record; else delete all[key];
+      if (record.off ? stored?.off : record.safe ? stored?.safe && !stored.bare === !record.bare && stored.fits === record.fits : !stored) return;
+      if (record.safe || record.off) all[key] = record; else delete all[key];
       const keys = Object.keys(all);
       for (const old of keys.slice(0, Math.max(0, keys.length - MAX_SECTIONS))) delete all[old];
       await storage.set({ [STORE]: all });
@@ -85,6 +85,26 @@
     const page = document.scrollingElement || root;
     return { shown, onScreen, buried, probed: found.length, span: page.scrollWidth, tall: page.scrollHeight };
   };
+  const TEXT = 'p,li,h1,h2,h3,article';
+  const MAX_TEXTS = 120;
+  const LONG_TEXT = 60;
+  const NARROW = 90;
+  const squeezedNow = () => {
+    const found = document.querySelectorAll(TEXT);
+    const stride = Math.max(1, Math.ceil(found.length / MAX_TEXTS));
+    let long = 0, narrow = 0;
+    for (let i = 0; i < found.length; i += stride) {
+      const el = found[i];
+      if (el.textContent.length <= LONG_TEXT) continue;
+      if (!el.checkVisibility({ opacityProperty: true, visibilityProperty: true, checkOpacity: true, checkVisibilityCSS: true })) continue;
+      if (el.innerText.trim().length <= LONG_TEXT) continue;
+      const box = el.getBoundingClientRect();
+      if (box.width < 2 || box.height < 2) continue;
+      long++;
+      if (box.width < NARROW) narrow++;
+    }
+    return narrow >= 3 && narrow >= long * .3;
+  };
   const DEFAULT_FLOOR = .6;
   const floorHere = () => {
     const floor = typeof theme.fitFloor === 'function' ? theme.fitFloor() : theme.fitFloor;
@@ -101,6 +121,7 @@
   const overHidden = (safe, bare) => !!bare && bare.shown >= MIN_BARE && safe.shown < bare.shown * hideFloor();
   const verdict = (full, safe, bare) => {
     const floor = floorHere();
+    if (safe.squeezed && (!bare || bare.squeezed) && width() >= DESIGN_WIDTH) return 'damaged';
     if (overHidden(safe, bare)) return 'overhidden';
     if (theme.misfit) return 'unfit';
     if (safe.shown < MIN_SHOWN) return 'unsure';
@@ -126,10 +147,10 @@
     (document.head || root).append(reveal);
     const full = measure(true);
     root.setAttribute(SAFE, '');
-    const safe = measure(true);
+    const safe = { ...measure(true), squeezed: squeezedNow() };
     reveal.remove();
     let bare = null;
-    if (mayOverHide(safe)) { root.setAttribute(BARE, ''); bare = measure(); }
+    if (mayOverHide(safe)) { root.setAttribute(BARE, ''); bare = { ...measure(), squeezed: squeezedNow() }; }
     root.toggleAttribute(SAFE, wasSafe);
     root.toggleAttribute(BARE, wasBare);
     for (const [el, top, left] of moved) { el.scrollTop = top; el.scrollLeft = left; }
@@ -140,9 +161,13 @@
     if (forced || !document.body || document.visibilityState === 'hidden') return;
     const started = performance.now();
     const { full, safe, bare, result } = compare();
-    root.setAttribute(REPORT, `${result} ${full.shown}/${safe.shown}${bare ? `/${bare.shown}` : ''} ${full.onScreen}/${safe.onScreen}${widened(full, safe) ? ' wide' : ''}${piled(full, safe) ? ' piled' : ''}${pinned(full, safe) ? ' pinned' : ''}${theme.misfit ? ' misfit' : ''} ${Math.round(performance.now() - started)}ms`);
+    root.setAttribute(REPORT, `${result} ${full.shown}/${safe.shown}${bare ? `/${bare.shown}` : ''} ${full.onScreen}/${safe.onScreen}${widened(full, safe) ? ' wide' : ''}${piled(full, safe) ? ' piled' : ''}${pinned(full, safe) ? ' pinned' : ''}${theme.misfit ? ' misfit' : ''}${safe.squeezed ? ' squeezed' : ''} ${Math.round(performance.now() - started)}ms`);
     const { key, record } = current;
-    if (result === 'unfit' || result === 'overhidden') {
+    if (record.off) return;
+    if (result === 'damaged') {
+      current.record = { ...record, off: true };
+      remember(key, { off: true, since: Date.now() });
+    } else if (result === 'unfit' || result === 'overhidden') {
       current.record = result === 'overhidden' ? { safe: true, bare: true, fits: 0 } : { safe: true, fits: 0 };
       wear();
       remember(key, current.record);

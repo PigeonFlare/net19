@@ -308,6 +308,48 @@ test('a backdrop that escapes over the page falls back', async () => {
   await expect(other.locator('html')).not.toHaveAttribute('data-n19-safe', /.*/);
 });
 
+const LONG = (i: number) => `Paragraph ${i} carries a full sentence of ordinary article text, long enough to wrap across a normal column of reading width.`;
+const ARTICLE = (body: string, script = '') => `<!doctype html><html><head><meta charset="utf-8"><title>Article</title></head><body><header>${Array.from({ length: 14 }, (_, i) => `<a href="/n${i}">Link ${i}</a> `).join('')}</header>` +
+  `<main><h1>Article</h1>${body}</main>${script}</body></html>`;
+const SQUEEZED = ARTICLE(`<div id="column">${Array.from({ length: 20 }, (_, i) => `<p>${LONG(i)}</p>`).join('')}</div>`,
+  `<script>const squeeze = () => { if (document.documentElement.hasAttribute('data-net19-mode')) document.getElementById('column').style.width = '64px'; }; squeeze(); new MutationObserver(squeeze).observe(document.documentElement, { attributes: true });</script>`);
+const TABLE = ARTICLE(`<table>${Array.from({ length: 12 }, (_, r) => `<tr>${Array.from({ length: 3 }, (_, c) => `<td style="width:80px"><p>Cell ${r}-${c}</p></td>`).join('')}</tr>`).join('')}</table>` +
+  `<figure style="width:80px"><p>${LONG(90)}</p><p>${LONG(91)}</p></figure>${Array.from({ length: 10 }, (_, i) => `<p>${LONG(i)}</p>`).join('')}`);
+
+test('a page the theme script squeezes in every layer is left native from the next load on', async () => {
+  await context.route('https://www.youtube.com/squeezed', route => route.fulfill({ contentType: 'text/html', body: SQUEEZED }));
+  const page = await open('https://www.youtube.com/squeezed');
+  const html = page.locator('html');
+  await expect(html).toHaveAttribute('data-net19-mode', /^(light|dark)$/);
+  await page.evaluate(() => document.dispatchEvent(new CustomEvent('net19-fit-check')));
+  await expect(html).toHaveAttribute('data-n19-fit', /^damaged .* squeezed/);
+  await expect.poll(fitRecords).toEqual(['youtube.com/squeezed']);
+  expect(await worker.evaluate(async () => ((await chrome.storage.local.get('net19-fit'))['net19-fit'] as Record<string, { off?: boolean }>)['youtube.com/squeezed'].off)).toBe(true);
+  await expect.poll(() => worker.evaluate(async () => (await chrome.scripting.getRegisteredContentScripts()).filter(s => s.id === 'net19-theme-youtube' || s.id === 'net19-watch')
+    .every(s => s.excludeMatches?.includes('*://www.youtube.com/squeezed')))).toBe(true);
+  await page.reload();
+  await page.waitForLoadState('load');
+  await page.waitForTimeout(500);
+  expect(await page.evaluate(() => [...document.documentElement.attributes].map(a => a.name).filter(name => /^data-(net19|n19)/.test(name)))).toEqual([]);
+  expect(await page.locator('#column').evaluate(el => el.getBoundingClientRect().width)).toBeGreaterThan(400);
+  const other = await open('https://www.youtube.com/');
+  await expect(other.locator('html')).toHaveAttribute('data-net19-mode', /^(light|dark)$/);
+});
+
+test('long paragraphs in a normal column, and narrow native text such as table cells, are never taken for damage', async () => {
+  await context.route('https://www.youtube.com/article', route => route.fulfill({ contentType: 'text/html', body: ARTICLE(Array.from({ length: 20 }, (_, i) => `<p>${LONG(i)}</p>`).join('')) }));
+  await context.route('https://www.youtube.com/table', route => route.fulfill({ contentType: 'text/html', body: TABLE }));
+  for (const path of ['article', 'table']) {
+    const page = await open(`https://www.youtube.com/${path}`);
+    const html = page.locator('html');
+    await expect(html).toHaveAttribute('data-net19-mode', /^(light|dark)$/);
+    await page.evaluate(() => document.dispatchEvent(new CustomEvent('net19-fit-check')));
+    await expect(html).toHaveAttribute('data-n19-fit', /^fit/);
+    expect(await html.getAttribute('data-n19-fit')).not.toContain('squeezed');
+  }
+  expect(await fitRecords()).toEqual([]);
+});
+
 const LOGIN = `<!doctype html><html><head><meta charset="utf-8"><title>Log in</title></head><body><div id="row"><div id="art"><img src="/photo.jpg" width="300" height="200"></div>` +
   `<div><div><form id="login_form"><div><div><input name="email"></div><div><input name="pass" type="password"></div><div><a href="/reg/">Create new account</a></div></div></form></div></div></div></body></html>`;
 
