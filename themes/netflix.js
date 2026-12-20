@@ -1,1 +1,1 @@
-globalThis.net19Theme = { detect: () => 'dark', only: 'dark', later: /^(?:browse games|netflix house|netflix shop|games)$/i };
+globalThis.net19Theme = { detect: () => /^help\./.test(location.hostname) ? 'light' : 'dark', only: () => /^help\./.test(location.hostname) ? undefined : 'dark', later: /^(?:browse games|netflix house|netflix shop|games)$/i };

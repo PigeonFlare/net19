@@ -697,7 +697,7 @@ globalThis.net19Theme = {
       const byline = bar?.querySelector('[slot="authorName"]');
       if (byline && !posted()) mark(bar, 'data-n19-posted', say('Posted by'), s => (byline.parentElement !== bar && byline.parentElement?.matches('span.relative') ? byline.parentElement : byline).before(s));
       const pdp = post.querySelector(':scope > #pdp-credit-bar [slot="authorName"]');
-      if (pdp && !pdp.querySelector('[data-n19-posted]')) mark(pdp, 'data-n19-posted', say('Posted by') + ' u/', s => pdp.prepend(s));
+      if (pdp && !pdp.querySelector('[data-n19-posted]')) mark(pdp, 'data-n19-posted', say('Posted by') + (/^\s*u\//.test(pdp.querySelector('a[href*="/user/"]')?.textContent || '') ? ' ' : ' u/'), s => pdp.prepend(s));
       const comments = post.shadowRoot?.querySelector('[data-post-click-location="comments-button"] .rpl-cab--content, [data-action-bar-action="comments"] .rpl-cab--content');
       if (comments && english() && !comments.querySelector('[data-n19-label]')) mark(comments, 'data-n19-label', ' Comments', s => comments.append(s));
     }

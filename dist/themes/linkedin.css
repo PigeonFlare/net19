@@ -132,3 +132,4 @@ html[data-n19-li-app] body{font-family:-apple-system, system-ui, BlinkMacSystemF
 :where(:root:not([data-n19-bare])) .google-auth-button,.google-auth-button:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) [class*="google-auth-button"],[class*="google-auth-button"]:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) .alternate-signin-container,.alternate-signin-container:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) .or-separator,.or-separator:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) [class*="alternate-signin"],[class*="alternate-signin"]:where(:root:not([data-n19-bare])){display:none!important}
 :where(:root:not([data-n19-bare])) svg:is([id^="verified-"],[aria-label="Verified profile"]){display:none!important}
 [data-n19-li="fill"]{background-color:transparent!important}
+html[data-net19-mode="dark"] .products-serp-layout__hero::after{background-color:var(--n19-band)!important}

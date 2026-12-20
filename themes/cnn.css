@@ -131,3 +131,6 @@ nav#pageHeader :is(.header__close-icon, .header__close-icon svg) { color: var(--
 nav#pageHeader .header__close-icon svg * { stroke: currentColor; }
 nav#pageHeader.header--active .header__subnav-mount > :not(.header__container), nav#pageHeader .subnav { padding-left: 16px !important; }
 nav#pageHeader .subnav__section:has(> a[href$="/science"], > a[href$="/climate"], > a[href*="/audio"], > a[href$="/games"]), nav#pageHeader .subnav__subsection:has(> a[href*="/subscription"]) { display: none !important; }
+header.header__wrapper-outer, header.header__wrapper-outer > .header__wrapper-inner { display: contents !important; }
+header.header__wrapper-outer > .header__wrapper-inner > div:has(nav#pageHeader) { position: sticky !important; top: 0 !important; z-index: 9998 !important; }
+header.header__wrapper-outer .ad-slot-header { position: relative !important; }

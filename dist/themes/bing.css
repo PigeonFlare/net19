@@ -1,5 +1,5 @@
 html{--n19-title:#001ba0;--n19-url:#006d21;--n19-field:#fff;--n19-field-text:#000;--n19-scope:#fff;--n19-sprite:url("https://www.bing.com/sa/simg/hpc26_2x.png");--n19-snippet:#666;--n19-scopebar:#444;--n19-muted:#666}
-html[data-net19-mode="dark"]{--n19-title:#8ab4f8;--n19-url:#81c995;--n19-field:#fff;--n19-field-text:#000;--n19-scope:#fff;--n19-snippet:#bdc1c6;--n19-scopebar:#ddd;--n19-muted:#aaa}
+html[data-net19-mode="dark"]{--n19-title:#8ab4f8;--n19-url:#81c995;--n19-field:#2b2b2b;--n19-field-text:#fff;--n19-scope:#fff;--n19-snippet:#bdc1c6;--n19-scopebar:#ddd;--n19-muted:#aaa}
 :where(:root:not([data-n19-bare])) #hp_app header#hdr h1.logo_cont,#hp_app:where(:root:not([data-n19-bare])) header#hdr h1.logo_cont{display:none!important}
 :where(:root:not([data-n19-safe])) #hp_app header#hdr,#hp_app:where(:root:not([data-n19-safe])) header#hdr{transform:translateY(-9px)!important}
 :where(:root:not([data-n19-safe])) #hp_app header#hdr #headCont,#hp_app:where(:root:not([data-n19-safe])) header#hdr #headCont{margin-left:64px!important}
@@ -97,3 +97,5 @@ html:dir(rtl):where(:root:not([data-n19-safe])) #hp_app header#hdr #headCont{mar
 html:dir(rtl):where(:root:not([data-n19-safe])) #hp_app header#hdr .identity_wrapper{margin-right:0!important;margin-left:64px!important}
 html:dir(rtl):where(:root:not([data-n19-safe])) #b_header .b_searchboxForm{left:auto!important;right:100px!important}
 html:dir(rtl):where(:root:not([data-n19-safe])) #sb_form_q{padding-left:0!important;padding-right:12px!important}
+html[data-net19-mode="dark"] #sb_form :is(svg,.sb_tool,#sb_form_clear){color:var(--n19-muted)!important;fill:currentColor!important}
+html[data-net19-mode="dark"] #sb_form_q::placeholder{color:var(--n19-muted)!important}

@@ -6,6 +6,7 @@
 ["0502ak6","footer#pageFooter .social-links__item:has(a[href*=\"linkedin\"])","footer#pageFooter .social-links__item","subtree",["class","href","id"],["id"]],
 ["054zkaf",".social-share_labelled-list__share:has([class*=\"threads\"i])",".social-share_labelled-list__share","subtree",["class"],[]],
 ["0aamiyu",".container.container_lead-package:has(a[href*=\"subwall\"])",".container.container_lead-package","subtree",["class","href"],[]],
+["0m2froi","header.header__wrapper-outer>.header__wrapper-inner>div:has(nav#pageHeader)","header.header__wrapper-outer>.header__wrapper-inner>div","subtree",["class","id"],["class"]],
 ["0xw8rmd","footer#pageFooter .social-links__item:has(a[href*=\"threads\"])","footer#pageFooter .social-links__item","subtree",["class","href","id"],["id"]],
 ["0zq4nb9","nav#pageHeader .subnav__subsection:has(>a[href*=\"/subscription\"])","nav#pageHeader .subnav__subsection","subtree",["class","href","id"],["id"]],
 ["0zw1ga2","footer#pageFooter .social-links__item:has(a[href*=\"tiktok\"])","footer#pageFooter .social-links__item","subtree",["class","href","id"],["id"]],

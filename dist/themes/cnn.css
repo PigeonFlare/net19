@@ -113,3 +113,6 @@ nav#pageHeader :is(.header__close-icon,.header__close-icon svg){color:var(--n19-
 nav#pageHeader .header__close-icon svg *{stroke:currentColor}
 :where(:root:not([data-n19-safe])) nav#pageHeader.header--active .header__subnav-mount>:not(.header__container),:where(:root:not([data-n19-safe])) nav#pageHeader .subnav{padding-left:16px!important}
 :where(:root:not([data-n19-bare])) nav#pageHeader .subnav__section:is([data-n19-h~="01b5rn3"],.n19-never:not(n19-never):not(*)),:where(:root:not([data-n19-bare])) nav#pageHeader .subnav__subsection:is([data-n19-h~="0zq4nb9"],.n19-never:not(n19-never):not(*)){display:none!important}
+:where(:root:not([data-n19-safe])) header.header__wrapper-outer,:where(:root:not([data-n19-safe])) header.header__wrapper-outer>.header__wrapper-inner{display:contents!important}
+:where(:root:not([data-n19-safe])) header.header__wrapper-outer>.header__wrapper-inner>div:is([data-n19-h~="0m2froi"],#n19-never:not(n19-never):not(*)){position:sticky!important;top:0!important;z-index:9998!important}
+:where(:root:not([data-n19-safe])) header.header__wrapper-outer .ad-slot-header{position:relative!important}

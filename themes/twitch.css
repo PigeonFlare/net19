@@ -181,10 +181,14 @@ nav.top-nav .tw-animated-glitch-logo svg, nav.top-nav a[aria-label="Twitch Home"
 nav.top-nav .tw-animated-glitch-logo { --color-fill-brand: #9146ff !important; }
 nav.top-nav [data-a-target="user-menu-toggle"] :is(figure, .tw-avatar, [class*="ScAvatar"]) { background: transparent !important; box-shadow: none !important; border-color: transparent !important; }
 nav.top-nav [class*="ScKeyboardPromptContainer"] { display: none !important; }
-.metadata-layout__support { flex-wrap: wrap !important; align-items: center !important; column-gap: 16px !important; row-gap: 8px !important; }
-.metadata-layout__support > :first-child { flex: 0 0 auto !important; max-width: 100% !important; }
-.metadata-layout__support > :nth-child(2) { flex: 1 1 auto !important; min-width: 0 !important; max-width: 100% !important; flex-wrap: wrap !important; row-gap: 8px !important; justify-content: flex-end !important; }
-.metadata-layout__support > :nth-child(2) > div { flex-wrap: wrap !important; justify-content: flex-end !important; row-gap: 8px !important; min-width: 0 !important; max-width: 100% !important; }
+div.metadata-layout__support { flex-wrap: nowrap !important; align-items: center !important; column-gap: 8px !important; }
+.metadata-layout__support > :first-child { flex: 0 1 auto !important; min-width: 0 !important; align-items: center !important; }
+.metadata-layout__support > :first-child > div, .metadata-layout__support > :first-child a:has(> h1) { min-width: 0 !important; }
+.metadata-layout__support > :first-child h1 { overflow: hidden !important; text-overflow: ellipsis !important; white-space: nowrap !important; }
+.metadata-layout__support > :nth-child(2) { flex: 0 0 auto !important; flex-wrap: nowrap !important; justify-content: flex-end !important; }
+.metadata-layout__support > :nth-child(2) > div { flex-wrap: nowrap !important; justify-content: flex-end !important; }
+#live-channel-stream-information :is(div:has(> div > button[data-a-target="share-button"]), div:has(> div > div > button[data-a-target="share-button"])) { flex-wrap: nowrap !important; align-items: center !important; column-gap: 8px !important; }
+html:not([data-net19-mode="dark"]) a[data-a-target="stream-game-link"], html:not([data-net19-mode="dark"]) a[data-a-target="stream-game-link"] * { color: var(--n19-purple-dark) !important; }
 .metadata-layout__support > [class*="metadata-layout__secondary"]:not(:has(button, a, svg, img, input)) { display: none !important; }
 .side-nav__title:has(> [data-net19-hidden]:only-child) { display: none !important; }
 .followed-side-nav-header { margin: 4px 0 !important; }

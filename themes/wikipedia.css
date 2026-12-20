@@ -41,6 +41,7 @@ html[data-net19-mode="dark"] body.skin-vector-legacy .navbox-even { background: 
 html[data-net19-mode="dark"] body.skin-vector-legacy figure[typeof] > figcaption, html[data-net19-mode="dark"] body.skin-vector-legacy .thumbcaption,
 html[data-net19-mode="dark"] body.skin-vector-legacy .spoken-wikipedia, html[data-net19-mode="dark"] body.skin-vector-legacy .sistersitebox,
 html[data-net19-mode="dark"] body.skin-vector-legacy .side-box, html[data-net19-mode="dark"] body.skin-vector-legacy .portalbox, html[data-net19-mode="dark"] body.skin-vector-legacy .reflist { background: var(--n19-box) !important; color: var(--n19-text) !important; border-color: var(--n19-border) !important; }
+html[data-net19-mode="dark"] body.skin-vector-legacy :is(.catlinks, table.sidebar, table.sidebar :is(th, td)) { background: var(--n19-box) !important; color: var(--n19-text) !important; border-color: var(--n19-border) !important; }
 html[data-net19-mode="dark"] body.skin-vector-legacy figure[typeof] { background: var(--n19-box) !important; border-color: var(--n19-border) !important; }
 
 body.skin-vector-legacy :is(#t-urlshortener, #t-urlshortener-qrcode, #t-parsermigration, #t-expand-all, li:has(> a[href*="abstract.wikipedia" i])),
