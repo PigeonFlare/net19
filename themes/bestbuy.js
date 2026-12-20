@@ -1,4 +1,5 @@
 globalThis.net19Theme = {
+  keep: '[data-testid="deals-sale-event-categories-carousel-item-image-wrapper"]',
   later: /^(My Best Buy Memberships|Lease to Own|Buy Now, Pay Later|Best Buy Business Financing|Shop with an Expert|Manage an Appointment|Sell on Best Buy Marketplace|Affiliates: Creators & Publishers|Best Buy Health|Partner\+?|Sustainability|Share on (TikTok|YouTube|X)|Discover)$/,
   intended: '[data-testid="sponsored-marquee-lv"], [id^="atwb-marquee-preflight"], [data-testid="story-block-sign_in_create_account"], button[data-testid="chip-discover"]',
 };

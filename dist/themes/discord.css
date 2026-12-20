@@ -201,6 +201,7 @@ html[data-wf-site] header.nav a.button-nav.login-button-js{background:transparen
 html[data-wf-site]:where(:root:not([data-n19-safe])) header.nav a.button-nav.login-button-js{height:32px!important;min-height:0!important;padding:0 17px!important}
 html[data-wf-site] header.nav a.button-nav.login-button-js{line-height:28px!important}
 html[data-wf-site]:where(:root:not([data-n19-safe])) header.nav a.button-nav.login-button-js{box-sizing:border-box!important;display:inline-flex!important;align-items:center!important}
+html[data-wf-site]:where(:root:not([data-n19-bare])) header.nav a.button-nav.login-button-js~a.menu-button-login{display:none!important}
 html[data-wf-site]:where(:root:not([data-n19-bare])) .home--hero :is(.home_image-static,.home-image-gerl,.home_wumpus,.home_wumpus-pl,.clyde-img,.cloud-shadow,.crown,.star,[class*="star-hero-home"]){visibility:hidden!important}
 html[data-wf-site]:where(:root:not([data-n19-safe])) .home--hero{position:relative!important;min-height:960px!important}
 html[data-wf-site] .home--hero::before{content:""}

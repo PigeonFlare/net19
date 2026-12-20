@@ -80,3 +80,4 @@ body:is(.wp-singular,.page,.home,.single,.blog,.archive,.search) #ajax-content-w
 :where(:root:not([data-n19-safe])) #cmp-grid .widget .details p.description,#cmp-grid:where(:root:not([data-n19-safe])) .widget .details p.description{display:-webkit-box!important;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden!important}
 :where(:root:not([data-n19-bare])) a.connect-icon,:where(:root:not([data-n19-bare])) li:is([data-n19-h~="1wqbgwi"],.n19-never:not(n19-never):not(*)),:where(:root:not([data-n19-bare])) a[href*="connectionpoint.com"],:where(:root:not([data-n19-bare])) #to-top,#to-top:where(:root:not([data-n19-bare])){display:none!important}
 #ajax-content-wrap .wpb_row.top-level :is(h1,h2):not(.vc_col-sm-6 *),#ajax-content-wrap .wpb_row.top-level :is(h1,h2):not(.vc_col-sm-6 *) em{color:#fff!important}
+html[data-net19-mode="dark"] .cp-signin iframe.fr-widget-iframe{filter:invert(.91) hue-rotate(180deg)!important}

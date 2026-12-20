@@ -122,3 +122,4 @@ html body #navbar.nav-flex #nav-belt.nav-updated-pinned-config,html body #navbar
 html[data-net19-mode="dark"] #nav-flyout-searchAjax .s-suggestion-close-icon-display,html[data-net19-mode="dark"] #nav-flyout-searchAjax .a-icon-close{filter:invert(1)!important;opacity:.8!important}
 :where(:root:not([data-n19-safe])) .dcl-badge [class*="_badgeContainer_"],.dcl-badge:where(:root:not([data-n19-safe])) [class*="_badgeContainer_"]{flex-wrap:wrap!important;row-gap:4px!important}
 :where(:root:not([data-n19-safe])) .dcl-badge [class*="_badgeContainer_"]>[class*="_badgeMessage_"],.dcl-badge:where(:root:not([data-n19-safe])) [class*="_badgeContainer_"]>[class*="_badgeMessage_"]{flex:0 0 100%!important;margin-left:0!important}
+html[data-net19-mode="dark"] .a-divider.a-divider-section .a-divider-inner::after{background-image:none!important}

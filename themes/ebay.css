@@ -1,6 +1,6 @@
-html { --n19-link: #0654ba; --n19-button: #0654ba; --n19-button-hover: #00509d; --n19-text: #333; --n19-text-2: #555; --n19-field: #fff;
+html { --n19-link: #0654ba; --n19-button: #0654ba; --n19-button-hover: #00509d; --n19-text: #333; --n19-text-2: #555; --n19-on-photo: #333; --n19-field: #fff;
   --n19-field-edge: #c7c7c7; --n19-rule: #e5e5e5; --n19-nav-rule: #ddd; --n19-header-font: "Helvetica Neue", Helvetica, Arial, Verdana, sans-serif; }
-html[data-net19-mode="dark"] { --n19-link: #6ea2f0; --n19-button: #0654ba; --n19-button-hover: #1b6bd0; --n19-text: #ddd; --n19-text-2: #aaa; --n19-field: #1e1e1e;
+html[data-net19-mode="dark"] { --n19-link: #6ea2f0; --n19-button: #0654ba; --n19-button-hover: #1b6bd0; --n19-text: #ddd; --n19-text-2: #aaa; --n19-on-photo: #333; --n19-field: #1e1e1e;
   --n19-field-edge: #555; --n19-rule: #333; --n19-nav-rule: #3a3a3a; --n19-header-font: "Helvetica Neue", Helvetica, Arial, Verdana, sans-serif; }
 
 html:root, body {
@@ -56,3 +56,4 @@ main [class*="dp-hero"][class*="-module"] { border-radius: 0 !important; }
 .ux-image-carousel, .ux-image-carousel-item, .ux-image-filmstrip-carousel-item, .ux-image-grid-item { border-radius: 0 !important; }
 #dp-live-events-carousel, .gf-big-links__list-item:has(> a[href*="//storefronts.ebay."]), .gf-big-links__element:has(> a[href*="tcgplayer.com"]) { display: none !important; }
 .x-ebay-signal, #infcontainer { display: none !important; }
+.error-header { color: var(--n19-on-photo) !important; }

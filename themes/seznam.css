@@ -50,3 +50,5 @@ form.login .sn-buttons button, form.login .submit-and-fido iframe { border-radiu
 a[href*="ucet.seznam.cz/bezreklam"], footer a[href^="https://vyvojari.seznam.cz"], li:has(> a[href^="https://podcasty.seznam.cz"]), button:is([aria-label="Ohodnoťte výsledky hledání"]), [class*="feedback" i]:has(textarea) { display: none !important; }
 [data-n19-later] { display: none !important; }
 .mol-trending-topics-popup-card { display: none !important; }
+html[data-net19-mode="dark"] a.atm-seznam-logo img.atm-seznam-logo__image--light:not(.atm-seznam-logo__image--small, .atm-seznam-logo__image--ai-header) { display: none !important; }
+html[data-net19-mode="dark"] a.atm-seznam-logo img.atm-seznam-logo__image--dark:not(.atm-seznam-logo__image--small, .atm-seznam-logo__image--ai-header) { display: inline-block !important; }

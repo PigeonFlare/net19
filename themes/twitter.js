@@ -216,11 +216,13 @@ globalThis.net19Theme = {
       const lines = document.createElement('div');
       lines.setAttribute('data-n19-tw', 'lines');
       lines.setAttribute('aria-hidden', 'true');
+      lines.setAttribute('data-net19-keep', '');
       for (const [icon, words] of [['\uf058', 'Follow your interests.'], ['\uf178', 'Hear what people are talking about.'], ['\uf151', 'Join the conversation.']]) {
         const line = document.createElement('div');
         const glyph = document.createElement('span');
         glyph.textContent = icon;
-        line.append(glyph, words);
+        line.setAttribute('data-n19-words', words);
+        line.append(glyph);
         lines.append(line);
       }
       panel.append(lines);

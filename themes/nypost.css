@@ -52,3 +52,4 @@ li:has(> a[href*="subscription-terms" i]), a[href*="subscription-terms" i] { dis
 .social-icons__icon--comments, .social-icons__icon--comments * { color: var(--n19-text) !important; }
 .social-icons__icon--comments svg, .social-icons__icon--comments svg * { fill: currentColor !important; }
 .nyp-zephr-flyout, iframe[id^="zephr-component-"] { display: none !important; }
+html[data-net19-mode="dark"] .site-header__wrapper .edition-picker__trigger { color: var(--n19-text) !important; }

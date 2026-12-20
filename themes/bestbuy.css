@@ -1,5 +1,5 @@
-html { --n19-page: #fff; --n19-rule: #e0e6ef; --n19-header: #0046be; --n19-header-text: #fff; }
-html[data-net19-mode="dark"] { --n19-page: #1d252c; --n19-rule: #3a444d; --n19-header: #0046be; --n19-header-text: #fff; }
+html { --n19-page: #fff; --n19-rule: #e0e6ef; --n19-header: #0046be; --n19-header-text: #fff; --n19-art: transparent; }
+html[data-net19-mode="dark"] { --n19-page: #1d252c; --n19-rule: #3a444d; --n19-header: #0046be; --n19-header-text: #fff; --n19-art: #fff; }
 html:root {
   --colorBgDefaultSubdued: var(--n19-page) !important; --color-unstable-background-white: var(--n19-page) !important;
   --sizeRadiusLg: 4px !important; --sizeRadiusXl: 4px !important;
@@ -36,3 +36,4 @@ li:has(> [data-testid^="question-"] .ai-context-text) { display: none !important
 [data-testid="sponsored-marquee-lv"], [id^="atwb-marquee-preflight"], [data-testid="story-block-sign_in_create_account"], button[data-testid="chip-discover"] { display: none !important; }
 section.facet .search-bar, .personalized-badge { display: none !important; }
 [data-component-name="BlueAssist"], aside[aria-label="Blue Assist Help"], [data-testid="more-buying-options-buttons-wrapper"], [data-testid="price-block"] button[aria-label="Deal Alert"] { display: none !important; }
+[data-testid="deals-sale-event-categories-carousel-item-image-wrapper"] { background: var(--n19-art) !important; border-radius: 4px !important; }

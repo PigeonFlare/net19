@@ -49,3 +49,4 @@ html:root{--wp--custom--utility--radius:0!important}
 .social-icons__icon--comments,.social-icons__icon--comments *{color:var(--n19-text)!important}
 .social-icons__icon--comments svg,.social-icons__icon--comments svg *{fill:currentColor!important}
 :where(:root:not([data-n19-bare])) .nyp-zephr-flyout,.nyp-zephr-flyout:where(:root:not([data-n19-bare])),:where(:root:not([data-n19-bare])) iframe[id^="zephr-component-"]{display:none!important}
+html[data-net19-mode="dark"] .site-header__wrapper .edition-picker__trigger{color:var(--n19-text)!important}
