@@ -187,3 +187,4 @@ form[role="search"] ~ * [role="button"][aria-label="Share" i][data-dt], form[rol
 
 [jsname="LNItVb"] { display: none !important; }
 [jsname="dtlGSb"] { margin-left: 0 !important; }
+[jsname="dtlGSb"] > div:has(a[href*="mail.google.com"]) { margin-top: 0 !important; padding-top: 8px !important; }

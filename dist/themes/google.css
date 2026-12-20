@@ -167,3 +167,4 @@ div[role="navigation"] .R1QWuf{font-size:13px!important}
 #rso :is(a.DHZ0Bd,.D33W6b a[href],a.Gwptse):visited,#rso :is(a.DHZ0Bd,.D33W6b a[href],a.Gwptse):visited :is(span,div){color:var(--n19-visited)!important;-webkit-text-fill-color:var(--n19-visited)!important}
 :where(:root:not([data-n19-bare])) [jsname="LNItVb"],[jsname="LNItVb"]:where(:root:not([data-n19-bare])){display:none!important}
 :where(:root:not([data-n19-safe])) [jsname="dtlGSb"],[jsname="dtlGSb"]:where(:root:not([data-n19-safe])){margin-left:0!important}
+:where(:root:not([data-n19-safe])) [jsname="dtlGSb"]>div:is([data-n19-h~="0hc40kt"],.n19-never:not(n19-never):not(*)),[jsname="dtlGSb"]:where(:root:not([data-n19-safe]))>div:is([data-n19-h~="0hc40kt"],.n19-never:not(n19-never):not(*)){margin-top:0!important;padding-top:8px!important}
