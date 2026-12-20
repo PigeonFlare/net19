@@ -276,6 +276,38 @@ test('a theme whose hiding rules swallow most of a redesigned page gives the who
   await expect(page.locator('#feed a').first()).toBeVisible();
 });
 
+const PINNED = `<!doctype html><html><head><meta charset="utf-8"><title>Pinned</title><style>#feed p{height:60px;margin:0}:root:not([data-n19-safe]) #feed{position:fixed;top:46px;left:0;right:0;height:46px;overflow:visible}</style></head>` +
+  `<body><header><a href="/">Home</a></header><main id="feed">${Array.from({ length: 48 }, (_, i) => `<p><a href="/v${i}">Video ${i}</a></p>`).join('')}</main></body></html>`;
+
+test('a theme that stops the page scrolling falls back', async () => {
+  await context.route('https://www.youtube.com/pinned', route => route.fulfill({ contentType: 'text/html', body: PINNED }));
+  const page = await open('https://www.youtube.com/pinned');
+  const html = page.locator('html');
+  await page.evaluate(() => document.dispatchEvent(new CustomEvent('net19-fit-check')));
+  await expect(html).toHaveAttribute('data-n19-fit', /^unfit .*pinned/);
+  await expect(html).toHaveAttribute('data-n19-safe', '');
+  expect(await page.evaluate(() => document.scrollingElement!.scrollHeight)).toBeGreaterThan(1600);
+});
+
+const BACKDROP = (escapes: boolean) => `<!doctype html><html><head><meta charset="utf-8"><title>Backdrop</title><style>#wrap{position:relative}#top{position:relative;height:50px}#top::before{content:"";position:absolute;inset:0;background:#123456;pointer-events:none}` +
+  (escapes ? ':root:not([data-n19-safe]) #top{position:static}' : '') + `</style></head>` +
+  `<body><div id="wrap"><header id="top"><a href="/">Home</a></header>${Array.from({ length: 40 }, (_, i) => `<p><a href="/v${i}">Video ${i}</a></p>`).join('')}</div></body></html>`;
+
+test('a backdrop that escapes over the page falls back', async () => {
+  await context.route('https://www.youtube.com/backdrop', route => route.fulfill({ contentType: 'text/html', body: BACKDROP(true) }));
+  const page = await open('https://www.youtube.com/backdrop');
+  const html = page.locator('html');
+  await page.evaluate(() => document.dispatchEvent(new CustomEvent('net19-fit-check')));
+  await expect(html).toHaveAttribute('data-n19-fit', /^unfit .*piled/);
+  await expect(html).toHaveAttribute('data-n19-safe', '');
+  const other = await context.newPage();
+  await context.route('https://www.youtube.com/backdrop-kept', route => route.fulfill({ contentType: 'text/html', body: BACKDROP(false) }));
+  await other.goto('https://www.youtube.com/backdrop-kept');
+  await other.evaluate(() => document.dispatchEvent(new CustomEvent('net19-fit-check')));
+  await expect(other.locator('html')).toHaveAttribute('data-n19-fit', /^fit/);
+  await expect(other.locator('html')).not.toHaveAttribute('data-n19-safe', /.*/);
+});
+
 const LOGIN = `<!doctype html><html><head><meta charset="utf-8"><title>Log in</title></head><body><div id="row"><div id="art"><img src="/photo.jpg" width="300" height="200"></div>` +
   `<div><div><form id="login_form"><div><div><input name="email"></div><div><input name="pass" type="password"></div><div><a href="/reg/">Create new account</a></div></div></form></div></div></div></body></html>`;
 

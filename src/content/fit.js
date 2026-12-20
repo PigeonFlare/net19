@@ -82,7 +82,8 @@
       onScreen += stride;
       if (hitTest && tested < MAX_HIT_TESTS) { tested++; if (buriedAt(el, box, width, height)) buried++; }
     }
-    return { shown, onScreen, buried, probed: found.length, span: (document.scrollingElement || root).scrollWidth };
+    const page = document.scrollingElement || root;
+    return { shown, onScreen, buried, probed: found.length, span: page.scrollWidth, tall: page.scrollHeight };
   };
   const DEFAULT_FLOOR = .6;
   const floorHere = () => {
@@ -91,6 +92,7 @@
   };
   const MIN_SHOWN = 12;
   const widened = (full, safe) => full.span > Math.max(safe.span, innerWidth) + (innerWidth < DESIGN_WIDTH ? 16 : innerWidth * .25);
+  const pinned = (full, safe) => safe.tall > innerHeight * 2 && full.tall < innerHeight * 1.15 && full.tall < safe.tall * .4;
   const piled = (full, safe) => full.buried - safe.buried > Math.max(8, safe.onScreen * .2);
   const DEFAULT_HIDE_FLOOR = .2;
   const MIN_BARE = 30;
@@ -104,7 +106,7 @@
     if (safe.shown < MIN_SHOWN) return 'unsure';
     if (full.shown < safe.shown * floor) return 'unfit';
     if (safe.onScreen >= 10 && full.onScreen < safe.onScreen * floor * .4) return 'unfit';
-    return widened(full, safe) || piled(full, safe) ? 'unfit' : 'fit';
+    return widened(full, safe) || piled(full, safe) || pinned(full, safe) ? 'unfit' : 'fit';
   };
 
   const scrollPositions = () => {
@@ -119,9 +121,13 @@
     const wasSafe = root.hasAttribute(SAFE), wasBare = root.hasAttribute(BARE);
     root.removeAttribute(SAFE);
     root.removeAttribute(BARE);
+    const reveal = document.createElement('style');
+    reveal.textContent = '*::before,*::after{pointer-events:auto!important}';
+    (document.head || root).append(reveal);
     const full = measure(true);
     root.setAttribute(SAFE, '');
     const safe = measure(true);
+    reveal.remove();
     let bare = null;
     if (mayOverHide(safe)) { root.setAttribute(BARE, ''); bare = measure(); }
     root.toggleAttribute(SAFE, wasSafe);
@@ -134,7 +140,7 @@
     if (forced || !document.body || document.visibilityState === 'hidden') return;
     const started = performance.now();
     const { full, safe, bare, result } = compare();
-    root.setAttribute(REPORT, `${result} ${full.shown}/${safe.shown}${bare ? `/${bare.shown}` : ''} ${full.onScreen}/${safe.onScreen}${widened(full, safe) ? ' wide' : ''}${piled(full, safe) ? ' piled' : ''}${theme.misfit ? ' misfit' : ''} ${Math.round(performance.now() - started)}ms`);
+    root.setAttribute(REPORT, `${result} ${full.shown}/${safe.shown}${bare ? `/${bare.shown}` : ''} ${full.onScreen}/${safe.onScreen}${widened(full, safe) ? ' wide' : ''}${piled(full, safe) ? ' piled' : ''}${pinned(full, safe) ? ' pinned' : ''}${theme.misfit ? ' misfit' : ''} ${Math.round(performance.now() - started)}ms`);
     const { key, record } = current;
     if (result === 'unfit' || result === 'overhidden') {
       current.record = result === 'overhidden' ? { safe: true, bare: true, fits: 0 } : { safe: true, fits: 0 };

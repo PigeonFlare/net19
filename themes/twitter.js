@@ -343,6 +343,7 @@ globalThis.net19Theme = {
     const sides = [...shell.children].filter(child => child !== cols);
     const side = sides.find(child => child.querySelector('nav, a[aria-label="X"]')) || sides.find(child => child.matches('aside') || child.querySelector(':scope > aside'));
     const rail = side && !side.matches('aside') && side.children.length === 1 ? side.firstElementChild : side;
+    net19.misfit(!rail && kind !== 'page');
     for (const stale of shell.querySelectorAll('[data-n19-tl="rail"], [data-n19-tl="railwrap"]')) if (stale !== rail && stale !== rail?.parentElement) stale.removeAttribute('data-n19-tl');
     if (rail) {
       mark(rail, 'rail');
