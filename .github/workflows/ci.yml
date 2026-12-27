@@ -22,10 +22,10 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install-deps chromium
       - run: npm run check
-      - run: npm audit --omit=dev
-      - run: npm run package
+      - run: git diff --exit-code -- dist icons
+      - run: npm audit
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: net19-chrome-extension

@@ -1,8 +1,7 @@
-import { chromium } from '@playwright/test';
+import { auditBrowser } from './browser.mjs';
 import { resolve } from 'node:path';
-import { mkdirSync, appendFileSync } from 'node:fs';
+import { mkdirSync, appendFileSync, readFileSync } from 'node:fs';
 import sharp from 'sharp';
-import { readFileSync } from 'node:fs';
 const PAGE_CHECKS = readFileSync(new URL('./page-checks.js', import.meta.url), 'utf8').replace(/^if \(typeof module[^\n]*$/m, '');
 const ALL = JSON.parse(readFileSync(new URL('./urls.json', import.meta.url), 'utf8'));
 const pick = process.argv.slice(2);
@@ -10,8 +9,6 @@ const URLS = process.env.URLS ? JSON.parse(process.env.URLS) : Object.fromEntrie
 const OUT = resolve(process.env.OUT || 'test-results/audit'), ext = resolve(process.env.EXT || '.');
 const SCHEMES = (process.env.SCHEMES || 'light,dark').split(',');
 const WIDTHS = (process.env.WIDTHS || '1280,1000').split(',').map(Number);
-const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36';
-const MODERN = /\b(AI|Gemini|Copilot|Grok|ChatGPT|Rufus|Meta AI|Shorts|Reels|Quests|Communities|Spaces)\b|^ask\b(?! question)|create images?|brainstorm|ask about|generate|help me write|or ask a question|ask anything/i;
 
 function inPage() {
   const vis = e => { const r = e.getBoundingClientRect(); const c = getComputedStyle(e); return r.width > 2 && r.height > 2 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth && c.visibility === 'visible' && +c.opacity > .05; };
@@ -119,18 +116,16 @@ async function mark(png, boxes, file, width) {
 for (const [id, url] of Object.entries(URLS)) for (const scheme of SCHEMES) for (const width of WIDTHS) {
   const full = width === WIDTHS[0], at = full ? '' : `w${width}-`;
   mkdirSync(`${OUT}/${id}`, { recursive: true });
-  const ctx = await chromium.launchPersistentContext(`/tmp/stress-${id}-${scheme}-${width}-${Date.now()}`, { channel: 'chromium', headless: true, viewport: { width, height: 860 }, colorScheme: scheme, userAgent: UA,
-    args: [...(process.env.HTTPS_PROXY ? [`--proxy-server=${process.env.HTTPS_PROXY}`] : []), `--disable-extensions-except=${ext}`, `--load-extension=${ext}`] });
-  await new Promise(r => setTimeout(r, 1500));
+  const ctx = await auditBrowser(ext, scheme, { width, height: 860 });
   const p = await ctx.newPage();
   const result = { id, scheme, width, states: {} };
   const record = async state => {
     state = at + state;
-    const png = await p.screenshot().catch(() => null); if (!png) return;
+    const png = await p.screenshot();
     const info = await p.evaluate(inPage).catch(e => ({ err: e.message.slice(0, 80) }));
     if (info.err) { result.states[state] = info; return; }
     const faintOnes = await faint(png, info.texts, width);
-    const checks = await p.evaluate(`(() => { ${PAGE_CHECKS}; return net19PageChecks(); })()`).catch(() => ({ covered: [], offcenter: [], textoffcenter: [], overlap: [] }));
+    const checks = await p.evaluate(`(() => { ${PAGE_CHECKS}; return net19PageChecks(); })()`);
     result.states[state] = { ...(checks.error ? { checkerror: checks.error } : {}), mode: info.mode, flip: info.flip, title: info.title, faint: faintOnes.map(f => `${f.t} (${f.ratio})`), modern: info.modern.map(m => m.t), misaligned: info.misaligned.map(m => `${m.t} ${m.dy}px`), inside: info.inside.map(m => m.t || 'button'), inked: info.texts.filter(t => t.ink).length,
       covered: checks.covered.map(c => `${c.what} ${c.detail}`), offcenter: checks.offcenter.map(c => `${c.what} ${c.detail}`), textoffcenter: checks.textoffcenter.map(c => `${c.what} ${c.detail}`), overlap: checks.overlap.map(c => `${c.what} ${c.detail}`), collide: (checks.collide || []).map(c => `${c.what} ${c.detail}`), effects: (checks.effects || []).map(c => `${c.what} ${c.detail}`), cropped: (checks.cropped || []).map(c => `${c.what} ${c.detail}`), lowcontrast: (checks.lowcontrast || []).map(c => `${c.what} ${c.detail}`),
       ...Object.fromEntries(ROWS.map(k => [k, (checks[k] || []).map(c => `${c.what} ${c.detail}`)])) };
@@ -138,9 +133,11 @@ for (const [id, url] of Object.entries(URLS)) for (const scheme of SCHEMES) for 
     await mark(png, boxes, `${OUT}/${id}/${scheme}-${state}.png`, width);
   };
   try {
-    await p.goto(url, { waitUntil: 'load', timeout: 40000 }).catch(() => {});
+    const response = await p.goto(url, { waitUntil: 'load', timeout: 40000 });
+    if (!response?.ok()) throw new Error(`Navigation failed (HTTP ${response?.status() ?? 'unavailable'})`);
     await p.waitForTimeout(3500);
     await record('load');
+    if (result.states[at + 'load']?.mode !== scheme) throw new Error('Theme missing or wrong color mode');
     const triggers = await p.$$eval('header a, header button, nav a, nav button, [role=navigation] a, [aria-haspopup]:not([aria-haspopup=false]), [aria-expanded]', els => els.map((e, i) => { const r = e.getBoundingClientRect(); return { i, x: r.left + r.width / 2, y: r.top + r.height / 2, ok: r.width > 8 && r.height > 8 && r.top >= 0 && r.top < 130 && getComputedStyle(e).visibility === 'visible' }; }).filter(e => e.ok).slice(0, 6)).catch(() => []);
     let n = 0;
     for (const t of full ? triggers : triggers.slice(0, 1)) { await p.mouse.move(t.x, t.y); await p.waitForTimeout(900); await record(`hover${++n}`); }
@@ -210,7 +207,7 @@ for (const [id, url] of Object.entries(URLS)) for (const scheme of SCHEMES) for 
       await p.keyboard.press('Escape');
     }
     const menu = await p.$('[aria-haspopup]:not([aria-haspopup=false]), button[aria-expanded=false]');
-    if (menu && await menu.isVisible().catch(() => false)) { await menu.click({ timeout: 3000 }).catch(() => {}); await p.waitForTimeout(1200); await record('menu'); }
+    if (menu && await menu.isVisible().catch(() => false)) { await menu.click({ timeout: 3000 }); await p.waitForTimeout(1200); await record('menu'); }
     await p.keyboard.press('Escape').catch(() => {});
     await p.mouse.move(5, 850);
     await p.waitForTimeout(400);
@@ -228,6 +225,14 @@ for (const [id, url] of Object.entries(URLS)) for (const scheme of SCHEMES) for 
     }
   } catch (e) { result.err = e.message.slice(0, 100); }
   appendFileSync(`${OUT}/report.jsonl`, JSON.stringify(result) + '\n');
-  console.log(id, scheme, width, result.blocked ? 'BLOCKED: ' + result.blocked : '', result.fieldgrow ? 'FIELD GREW: ' + result.fieldgrow : '', result.focus ? 'FOCUS: ' + result.focus : '', result.titleclick ? 'TITLE CLICK: ' + result.titleclick : '', Object.entries(result.states).map(([k, v]) => `${k}:${(v.faint?.length || 0)}f/${(v.modern?.length || 0)}m/${(v.misaligned?.length || 0)}a/${(v.inside?.length || 0)}i/${(v.covered?.length || 0)}c/${(v.offcenter?.length || 0) + (v.textoffcenter?.length || 0)}o/${(v.overlap?.length || 0)}x/${(v.collide?.length || 0)}k/${(v.effects?.length || 0)}e/${(v.cropped?.length || 0)}r/${(v.lowcontrast?.length || 0)}l/${(v.clipline?.length || 0)}q/${(v.rowwrap?.length || 0)}w/${(v.rowalign?.length || 0)}n/${(v.spill?.length || 0)}s/${(v.iconovertext?.length || 0)}v/${(v.gap?.length || 0)}g/${(v.btnsize?.length || 0)}b/${(v.scrollreach?.length || 0)}h/${(v.patch?.length || 0)}p/${(v.tight?.length || 0)}t/${(v.loose?.length || 0)}z/${(v.badgealign?.length || 0)}d`).join(' '));
+  const issues = [result.err, result.blocked, result.fieldgrow && 'FIELD GREW: ' + result.fieldgrow,
+    result.focus && 'FOCUS: ' + result.focus, result.titleclick && 'TITLE CLICK: ' + result.titleclick].filter(Boolean);
+  for (const [state, data] of Object.entries(result.states)) {
+    const counts = Object.entries(data).filter(([, v]) => Array.isArray(v) && v.length).map(([k, v]) => `${k}=${v.length}`);
+    const problems = [data.err, data.checkerror, ...counts].filter(Boolean);
+    if (problems.length) issues.push(`${state}: ${problems.join(', ')}`);
+  }
+  if (issues.length) process.exitCode = 1;
+  console.log(id, scheme, width, issues.join(' | ') || 'no findings');
   await ctx.close();
 }

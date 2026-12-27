@@ -90,9 +90,16 @@ async function handle(message: unknown, sender: chrome.runtime.MessageSender): P
   if (m.type === 'STATE') return { settings: await settings() };
   if (m.type === 'SETTINGS') {
     const change = settingsWrites.catch(() => undefined).then(async () => {
-      const config = settingsFrom({ ...await settings(), ...m.patch });
+      const previous = await settings();
+      const config = settingsFrom({ ...previous, ...m.patch });
       await chrome.storage.local.set({ [SETTINGS_KEY]: config });
-      await syncScripts();
+      try {
+        await syncScripts();
+      } catch (error) {
+        await chrome.storage.local.set({ [SETTINGS_KEY]: previous });
+        await syncScripts();
+        throw error;
+      }
       return config;
     });
     settingsWrites = change;

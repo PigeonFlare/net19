@@ -1,5 +1,7 @@
+import { auditBrowser } from './browser.mjs';
+import { gateChecks, menuCoverage } from './results.mjs';
 import { chromium } from '@playwright/test';
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync, appendFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync, appendFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -16,8 +18,6 @@ const MENU_SCHEMES = (process.env.MENU_SCHEMES || 'light').split(',');
 const ONLY = process.env.ONLY ? process.env.ONLY.split(',') : null;
 const VW = 1200, VH = 720;
 const STOPS = [0, 700, 2200, 'bottom', 'up'];
-const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36';
-const proxy = process.env.HTTPS_PROXY ? [`--proxy-server=${process.env.HTTPS_PROXY}`] : [];
 const BLOCKED = /just a moment|prove your humanity|human verification|access denied|verify|captcha|attention required|are you a robot|unusual traffic|request blocked|pardon our interruption|robot or human|security check|403 forbidden|before you continue/i;
 const WALLTEXT = /unusual traffic|confirm you are (a )?human|i'm not a robot|recaptcha|enter the characters you see|press (and|&) hold|prove your humanity|verify you are human|checking your browser/i;
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
@@ -402,15 +402,7 @@ function menuHelpers() {
   };
 }
 
-const launch = async (withExt, scheme) => {
-  const ctx = await chromium.launchPersistentContext('', { channel: 'chromium', headless: true, viewport: { width: VW, height: VH }, deviceScaleFactor: 1, colorScheme: scheme, userAgent: UA, ignoreHTTPSErrors: true,
-    args: [...proxy, ...(withExt ? [`--disable-extensions-except=${EXT}`, `--load-extension=${EXT}`] : ['--disable-extensions'])] });
-  if (withExt) {
-    const worker = ctx.serviceWorkers()[0] ?? await ctx.waitForEvent('serviceworker');
-    await worker.evaluate(async () => { while ((await chrome.scripting.getRegisteredContentScripts()).length < 10) await new Promise(r => setTimeout(r, 200)); });
-  }
-  return ctx;
-};
+const launch = (withExt, scheme) => auditBrowser(withExt ? EXT : null, scheme, { width: VW, height: VH });
 
 async function load(page, url) {
   const resp = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 40000 }).catch(() => null);
@@ -455,7 +447,7 @@ async function journey(ctx, url, scheme, withExt, wantLinks) {
     for (const to of STOPS) {
       const pos = await within(wheelTo(page, to), 30000, null).catch(() => null);
       if (!pos) { res.stops.push(to === 'up' ? { to, skipped: 'not scrolled' } : { to, error: 'scroll failed' }); res.shots.push(null); continue; }
-      if (typeof to === 'number' && to !== 0 && pos.max < (to === 'bottom' ? 1 : to * .5) && res.stops.length) { res.stops.push({ to, skipped: 'page too short', pos }); res.shots.push(null); continue; }
+      if (typeof to === 'number' && to !== 0 && pos.max < to * .5 && res.stops.length) { res.stops.push({ to, skipped: 'page too short', pos }); res.shots.push(null); continue; }
       await page.mouse.move(VW - 2, VH - 2);
       await page.waitForTimeout(to === 'bottom' ? 2500 : 1500);
       const m = await within(page.evaluate(gateProbe, { scheme }), 40000, { error: 'probe timeout' }).catch(e => ({ error: String(e.message).slice(0, 100) }));
@@ -766,19 +758,18 @@ async function resolvePlan(ctx, site) {
   return out;
 }
 
-const statusOf = (findings, check, ran) => { if (!ran) return { status: 'unverified', n: 0 }; const n = findings.filter(f => f.check === check).length; return { status: n ? 'fail' : 'pass', n }; };
-
 async function gatePage(ctxs, cropper, site, p, deadline, wantLinks) {
   const t0 = Date.now();
   const res = { id: p.id, type: p.type, url: p.url, schemes: {}, skipped: [] };
   const all = [];
-  let links = null, ranMenus = false, blocked = null;
+  let links = null, blocked = null;
+  const menus = new Set();
   for (const scheme of ['light', 'dark']) {
     if (Date.now() > deadline - 35e3) { res.skipped.push(`${scheme} (time)`); continue; }
     const [w, o] = await within(Promise.all([journey(ctxs[`with-${scheme}`], p.url, scheme, true, false), journey(ctxs[`without-${scheme}`], p.url, scheme, false, wantLinks && scheme === 'light')]), PAGE_MS, null) || [null, null];
     if (!w || !o) { res.skipped.push(`${scheme} (journey timeout)`); for (const c of ['with', 'without']) for (const pg of ctxs[`${c}-${scheme}`].pages()) await pg.close().catch(() => {}); continue; }
     if (o.links) links = o.links;
-    const titleBlocked = [w, o].find(j => BLOCKED.test(j.title || '') || WALLTEXT.test(j.stops[0]?.head || '') || (j.stops[0]?.textLen ?? 0) < 60 || (j.status >= 400 && (j.stops[0]?.textLen ?? 0) < 2000) || /^chrome-error/.test(j.finalUrl || ''));
+    const titleBlocked = [o, w].find(j => BLOCKED.test(j.title || '') || WALLTEXT.test(j.stops[0]?.head || '') || (j === o && j.stops[0]?.textLen < 60) || (j.status >= 400 && (j.stops[0]?.textLen ?? 0) < 2000) || /^chrome-error/.test(j.finalUrl || ''));
     if (titleBlocked) { blocked = `${titleBlocked === w ? 'with' : 'without'}: "${(titleBlocked.title || '').slice(0, 50)}" status ${titleBlocked.status} text ${titleBlocked.stops[0]?.textLen ?? 0}`; await w.page.close().catch(() => {}); await o.page.close().catch(() => {}); break; }
     let mW = null, mO = null;
     if (MENU_SCHEMES.includes(scheme) && Date.now() < deadline - 20e3) {
@@ -786,19 +777,22 @@ async function gatePage(ctxs, cropper, site, p, deadline, wantLinks) {
       const [kw, ko] = await Promise.all([w.page.evaluate(() => window.__gate.triggers()).catch(() => []), o.page.evaluate(() => window.__gate.triggers()).catch(() => [])]);
       const both = kw.filter(k => ko.includes(k));
       const base = k => k.replace(/#\d+$/, '');
-      const ranked = [...both, ...kw.filter(k => !both.includes(k))];
+      const ranked = [...new Set([...both, ...kw, ...ko])];
       const keys = [...ranked.filter(k => k === base(k)), ...ranked.filter(k => k !== base(k))].slice(0, 10);
       const until = Math.min(deadline - 10e3, Date.now() + 60e3);
       [mW, mO] = await Promise.all([clickThrough(ctxs[`with-${scheme}`], w.page, p.url, keys, true, until), clickThrough(ctxs[`without-${scheme}`], o.page, p.url, keys, false, until)]);
       const lb = await Promise.all([mediaTest(ctxs[`with-${scheme}`], w.page, true, until + 30e3), mediaTest(ctxs[`without-${scheme}`], o.page, false, until + 30e3)]);
       Object.assign(mW, lb[0]); Object.assign(mO, lb[1]);
-      keys.push(...new Set([...Object.keys(lb[0]), ...Object.keys(lb[1])]));
-      ranMenus = true;
-      res.triggers = { with: kw.length, without: ko.length, tested: keys.length, results: Object.fromEntries(keys.map(k => [k, { with: strip(mW[k]), without: strip(mO[k]) }])) };
+      for (const k of new Set([...Object.keys(lb[0]), ...Object.keys(lb[1])])) if (!keys.includes(k)) keys.push(k);
+      const coverage = menuCoverage(keys, mW, mO);
+      if (coverage.complete && w.status > 0 && w.status < 400 && o.status > 0 && o.status < 400 && w.stops[0]?.mode === scheme) menus.add(scheme);
+      else res.skipped.push(`menus ${scheme} (${coverage.tested}/${keys.length} comparable)`);
+      res.triggers ??= {};
+      res.triggers[scheme] = { with: kw.length, without: ko.length, ...coverage, results: Object.fromEntries(keys.map(k => [k, { with: strip(mW[k]), without: strip(mO[k]) }])) };
     } else if (MENU_SCHEMES.includes(scheme)) res.skipped.push(`menus ${scheme} (time)`);
     await w.page.close().catch(() => {}); await o.page.close().catch(() => {});
     for (const j of [w, o]) for (const [i, st] of j.stops.entries()) if (st.cells && j.shots[i]) {
-      if (scheme === 'dark') st.lightCells = await lightCells(cropper.page, j.shots[i], st.cells).catch(() => []);
+      if (scheme === 'dark') st.lightCells = await lightCells(cropper.page, j.shots[i], st.cells).catch(() => null);
       st.grid = await pixelGrid(cropper.page, j.shots[i], st.edges).catch(() => null);
     }
     const findings = compare(w, o, scheme, mW, mO);
@@ -806,25 +800,26 @@ async function gatePage(ctxs, cropper, site, p, deadline, wantLinks) {
     await cropAll(cropper, cropper.page, findings, w.shots, `${site}-${p.id}-${scheme}`);
     for (const [tag, j] of [['with', w], ['without', o]]) j.shots.forEach((b, i) => { if (b) writeFileSync(`${OUT}/shots/${site}-${p.id}-${scheme}-${i}-${tag}.jpg`, b); });
     all.push(...findings);
-    res.schemes[scheme] = { walls: [w.walls, o.walls], title: w.title, finalUrl: w.finalUrl, status: [w.status, o.status], stops: w.stops.map((s, i) => ({ to: s.to, y: s.pos?.y, height: s.pos?.height, error: s.error, skipped: s.skipped, fit: s.fit, mode: s.mode, withoutY: o.stops[i]?.pos?.y, withoutHeight: o.stops[i]?.pos?.height })) };
+    const complete = !!w.stops[0]?.mode && [w, o].every(j => !j.error && j.status > 0 && j.status < 400 && j.stops.length === STOPS.length && j.stops.every(s => !s.error));
+    const pixels = [w, o].every(j => j.stops.every(s => s.skipped || (s.grid && (scheme !== 'dark' || s.lightCells))));
+    res.schemes[scheme] = { complete, pixels, walls: [w.walls, o.walls], title: w.title, finalUrl: w.finalUrl, status: [w.status, o.status], stops: w.stops.map((s, i) => ({ to: s.to, y: s.pos?.y, height: s.pos?.height, error: s.error, skipped: s.skipped, fit: s.fit, mode: s.mode, withoutY: o.stops[i]?.pos?.y, withoutHeight: o.stops[i]?.pos?.height })) };
   }
   res.ms = Date.now() - t0;
-  if (blocked) { res.unreachable = blocked; res.checks = Object.fromEntries(['A', 'B', 'C', 'D', 'E'].map(c => [c, { status: 'unreachable', n: 0 }])); res.findings = []; return { res, links }; }
-  const ran = Object.keys(res.schemes).length > 0;
+  if (blocked) res.unreachable = blocked;
   res.findings = all;
-  res.checks = { A: statusOf(all, 'A', ran), B: statusOf(all, 'B', ran), C: statusOf(all, 'C', ranMenus), D: statusOf(all, 'D', ran && res.schemes.dark && res.schemes.light), E: { status: 'unverified', reference: existsSync(`${REPO}/evidence/reference/${site}/${p.type}.png`) } };
-  if (ran && !res.schemes.dark && res.checks.D.status === 'unverified') res.checks.D.note = 'dark not run';
+  res.checks = gateChecks(all, res.schemes, MENU_SCHEMES.every(s => menus.has(s)), blocked);
+  res.checks.E.reference = existsSync(`${REPO}/evidence/reference/${site}/${p.type}.png`);
   return { res, links };
 }
 const strip = r => { if (!r) return r; const { shot, ...rest } = r; return rest; };
 
 async function gateSite(site, cropper) {
   const home = ALL[site];
-  if (!home) { log(site, 'not in urls.json'); return; }
   const t0 = Date.now(), deadline = t0 + SITE_MS;
   const file = `${OUT}/${site}.json`;
-  const prior = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : null;
-  const result = { site, version: version(), date: new Date().toISOString(), ext: EXT, signedOut: true, viewport: `${VW}x${VH}`, plan: prior?.plan || null, pages: [], skipped: [] };
+  const prior = ONLY && existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : null;
+  const build = version();
+  const result = { site, version: build, date: new Date().toISOString(), ext: EXT, signedOut: true, viewport: `${VW}x${VH}`, plan: prior?.version === build ? prior.plan : null, pages: [], skipped: [] };
   const ctxs = {};
   try {
     for (const s of ['light', 'dark']) { ctxs[`with-${s}`] = await launch(true, s); ctxs[`without-${s}`] = await launch(false, s); }
@@ -852,30 +847,57 @@ async function gateSite(site, cropper) {
   finally { for (const c of Object.values(ctxs)) await c.close().catch(() => {}); }
   result.ms = Date.now() - t0;
   writeFileSync(file, JSON.stringify(result, null, 1));
+  return result;
 }
 
 function status() {
-  const rows = [], versions = new Set(), dates = [];
-  const runs = existsSync(OUT) ? readdirSync(OUT).filter(f => f.endsWith('.json')).map(f => { try { return JSON.parse(readFileSync(`${OUT}/${f}`, 'utf8')); } catch { return null; } }).filter(r => r?.site && r.pages) : [];
-  const bySite = new Map(runs.map(r => [r.site, r]));
-  const cell = c => !c ? 'unverified' : c.status === 'fail' ? `fail(${c.n})` : c.status;
+  const build = version();
+  const rows = [], dates = new Set();
+  let count = 0;
   for (const site of Object.keys(ALL)) {
-    const r = bySite.get(site);
-    if (!r) { rows.push(`| ${site} | home | unverified | unverified | unverified | unverified | unverified |`); continue; }
-    versions.add(r.version); dates.push(r.date.slice(0, 10));
-    for (const p of r.pages) rows.push(`| ${site} | ${p.id} | ${['A', 'B', 'C', 'D'].map(k => cell(p.checks?.[k])).join(' | ')} | ${p.checks?.E?.status === 'unreachable' ? 'unreachable' : 'unverified'}${p.checks?.E?.reference ? ' (reference on file)' : ''} |`);
-    for (const p of (r.plan || []).filter(q => !r.pages.some(x => x.id === q.id))) rows.push(`| ${site} | ${p.id} | unverified | unverified | unverified | unverified | unverified |`);
+    const file = `${OUT}/${site}.json`;
+    const run = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : null;
+    const current = run?.site === site && run.version === build && !run.error && run.pages?.length;
+    const pages = new Map([['home', null]]);
+    if (current) {
+      dates.add(run.date.slice(0, 10));
+      count++;
+      for (const p of run.plan || []) pages.set(p.id, null);
+      for (const p of run.pages) pages.set(p.id, p.checks);
+    }
+    for (const [id, checks] of pages) {
+      const cells = ['A', 'B', 'C', 'D', 'E'].map(k => {
+        const c = checks?.[k];
+        return c?.status === 'fail' ? `fail(${c.n})` : c?.status || 'unverified';
+      });
+      rows.push(`| ${site} | ${id} | ${cells.join(' | ')} |`);
+    }
   }
-  const md = `# Site status\n\nGenerated by \`npm run audit:gate -- --status\` from the gate outputs in \`${OUT}\`.\n\n- Build: ${[...versions].join(', ') || version()}\n- Date: ${[...new Set(dates)].sort().join(', ') || new Date().toISOString().slice(0, 10)}\n- Session: signed out, viewport ${VW}×${VH}, light and dark\n- Sites gated: ${runs.length} of ${Object.keys(ALL).length}; every other site is unverified\n\nA structure (scroll length, engine fallback, floating bars, covered text and controls, text over text, squeezed text, horizontal overflow). B alignment (2–8px near-misses against neighbours). C function (menu and dialog triggers clicked with a real mouse; light scheme). D mode (data-net19-mode, light regions in dark from screen pixels, low-contrast text, background continuity across scroll stops, native-colour islands, active-toggle colours). E reference (manual; never automated).\n\nA cell is \`pass\` only when the gate ran that check on that page and found nothing present with the extension that is absent without it. \`fail(n)\` counts findings. \`unverified\` means the check did not run (time budget, page never reached, or manual). \`unreachable\` means a bot or consent wall.\n\n| Site | Page | A | B | C | D | E |\n|---|---|---|---|---|---|---|\n${rows.join('\n')}\n`;
+  if (!count) throw new Error(`No results for ${build} in ${OUT}`);
+  const md = [
+    '# Site status', '',
+    `Build ${build}. Signed out at ${VW}×${VH}. Results for ${count} of ${Object.keys(ALL).length} sites from ${[...dates].sort().join(', ')}.`, '',
+    'A pass covers only the checks that ran. Review the screenshots for each failure. Unverified checks lack enough data. Unreachable pages returned a block or consent screen. Reference comparisons require manual review.', '',
+    '| Site | Page | Structure | Alignment | Controls | Color | 2019 reference |',
+    '| --- | --- | --- | --- | --- | --- | --- |', ...rows, '',
+  ].join('\n');
   writeFileSync(`${REPO}/docs/STATUS.md`, md);
-  console.log(`docs/STATUS.md: ${rows.length} rows from ${runs.length} gated sites`);
+  console.log(`docs/STATUS.md contains ${rows.length} rows for ${build}`);
 }
 
 const args = process.argv.slice(2);
+if (MENU_SCHEMES.some(s => !['light', 'dark'].includes(s))) throw new Error('Invalid MENU_SCHEMES');
 if (args.includes('--status')) { status(); process.exit(0); }
+if (!args.length || args.some(site => !Object.hasOwn(ALL, site))) throw new Error('Specify one or more site IDs from urls.json');
 mkdirSync(`${OUT}/crops`, { recursive: true }); mkdirSync(`${OUT}/shots`, { recursive: true });
 const cropBrowser = await chromium.launch({ headless: true });
 const cropper = { page: await (await cropBrowser.newContext({ viewport: { width: VW, height: VH }, deviceScaleFactor: 3 })).newPage() };
-for (const site of args.filter(a => !a.startsWith('--'))) { log('gate', site); await gateSite(site, cropper); }
+let exit = 0;
+for (const site of args) {
+  log('gate', site);
+  const result = await gateSite(site, cropper);
+  if (result.error || !result.pages.length) exit = 2;
+  else if (result.skipped.length || result.pages.some(p => ['A', 'B', 'C', 'D'].some(k => p.checks[k].status !== 'pass'))) exit ||= 1;
+}
 await cropBrowser.close().catch(() => {});
-process.exit(0);
+process.exit(exit);

@@ -2,7 +2,7 @@
 
 ## Automated (`npm run check`)
 
-Typecheck, unit tests, production build, then Chromium tests that load the built extension against local fixtures (any outside request fails the test).
+Typecheck, unit tests, production build, packaging, then Chromium tests that load the built extension against local fixtures (any outside request fails the test).
 
 Unit tests cover the settings shape, host permissions matching the themed domains, per-site pause, the wiki legacy-skin URL rules, every `evidence/<id>.json` (each 2019 feature cites a source, each post-2019 one says what the theme does with it), and the stylesheet contract: no generated text, no script-computed layout, no `html, body` backgrounds, dark tokens wherever light ones exist, and themes never switching a site's own mode.
 
@@ -26,13 +26,25 @@ Run these for every theme you change, in both `SCHEME=light` and `SCHEME=dark`:
 | `npm run audit:fit -- <id>` | Checks that the full theme still fits the live page (the weekly redesign check runs this for every site) |
 | `npm run audit:nav -- <id>` | Follows header, menu, launcher and footer links; reports unstyled destinations |
 | `npm run audit:rhythm -- <id>` | Pixel-based spacing and readability check (faint text, mismatched color patches, items padded unevenly); writes a crop gallery to review |
+`scripts/audit/page-checks.js` runs inside the page and reports `covered`, `offcenter`, `textoffcenter`, `overlap`, `lowcontrast` (contrast measured as actually shown), `dim`, `collide`, `cropped`, `effects`, `clipline`, `rowwrap`, `rowalign`, `spill`, `iconovertext` and `gap`; [Contributing](CONTRIBUTING.md) says what each one means. Also use it on signed-in pages.
+
+For the inventory, `URLS` maps page names to URLs. For example, use `timeline` for Twitter's signed-in home feed. A signed-out browser cannot verify that feed.
+
+## Diagnostics
+
+| Command | What it does |
+| --- | --- |
 | `npm run audit:churn -- <id>` | Times a small change in the middle of the page (a child added, an attribute, an inline style, a class) with and without net19 and lists sites where net19 adds more than 2 ms of style recalculation per change |
 | `npm run audit:has -- <id>` | Loads each page with net19, and once settled and again after scrolling one screen, checks that every selector whose `:has()` the build compiled into a marker matches exactly the elements the original selector does; lists any difference with its selector |
 | `npm run audit:words` | Pairs each theme's labels across languages for `theme.words` |
 
-`scripts/audit/page-checks.js` runs inside the page and reports `covered`, `offcenter`, `textoffcenter`, `overlap`, `lowcontrast` (contrast measured as actually shown), `dim`, `collide`, `cropped`, `effects`, `clipline`, `rowwrap`, `rowalign`, `spill`, `iconovertext` and `gap`; [Contributing](CONTRIBUTING.md) says what each one means. Also use it on signed-in pages.
+## Site reports
 
-`URLS='{"id":"https://..."}'` points any audit at a specific page.
+`npm run audit:gate -- <id>` compares signed-out pages at 1200 × 720 with and without net19. It checks both color schemes, scrolls through each page and tries controls in light mode by default. Use `MENU_SCHEMES=light,dark` for both. Review findings in `test-results/gate/`. The command exits with 1 for findings or incomplete automated checks and 2 for a site run error. The 2019 reference check always needs a human comparison.
+
+`npm run audit:gate -- --status` summarizes results for the current manifest version. A pass requires completed comparisons. Control checks need at least one working baseline and a matching interaction with net19. Failed or skipped clicks cannot pass. Findings from a completed scheme survive an error in the other scheme.
+
+A fit check answers a narrower question. It measures whether the full layout can stay active on one page. It cannot establish historical accuracy, signed-in coverage or whether a menu works.
 
 ## Known limits
 

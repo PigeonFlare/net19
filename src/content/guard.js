@@ -239,14 +239,20 @@ import { rgba } from './color.js';
     }
     return colors.size === 1 ? first : null;
   };
-  const forget = () => {
-    for (const el of inked) {
-      const before = inline.get(el);
-      if (before) { el.style.setProperty('color', before[0], before[1]); el.style.setProperty('-webkit-text-fill-color', before[2], before[3]); if (!before[0]) el.style.removeProperty('color'); if (!before[2]) el.style.removeProperty('-webkit-text-fill-color'); inline.delete(el); }
-      el.removeAttribute('data-net19-ink'); original.delete(el);
+  const restoreInk = el => {
+    const before = inline.get(el);
+    if (before) {
+      for (const [property, value, priority] of before) {
+        if (value) el.style.setProperty(property, value, priority);
+        else el.style.removeProperty(property);
+      }
+      inline.delete(el);
     }
-    inked.clear();
+    el.removeAttribute('data-net19-ink');
+    original.delete(el);
+    inked.delete(el);
   };
+  const forget = () => inked.forEach(restoreInk);
   const INPUTS = 'input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=submit]):not([type=button]):not([type=image]):not([type=reset]), textarea';
   const matching = (selector, added) => {
     if (!added) return document.querySelectorAll(selector);
@@ -260,8 +266,8 @@ import { rgba } from './color.js';
   const check = (added = null) => {
     if (!document.body) return;
     const now = [root.className, document.body.className, root.getAttribute('data-net19-mode'), root.getAttribute('data-net19-recolor'), root.hasAttribute('data-net19-settling'), document.styleSheets.length, document.adoptedStyleSheets.length].join('|');
-    if (now !== context) { context = now; forget(); }
-    for (const el of inked) if (!el.isConnected) inked.delete(el);
+    if (now !== context) { context = now; forget(); added = null; }
+    for (const el of inked) if (!el.isConnected) restoreInk(el);
     flips = new Map(); layerOf = new Map(); mediaOf = new Map(); fades = new Map();
     const view = { w: innerWidth, h: innerHeight };
     const changes = [];
@@ -335,13 +341,11 @@ import { rgba } from './color.js';
     }
     for (const e of blends) e.setAttribute('data-net19-blend', '');
     for (const [el, ink] of changes) {
-      const before = inline.get(el);
-      if (before) { el.style.setProperty('color', before[0], before[1]); el.style.setProperty('-webkit-text-fill-color', before[2], before[3]); if (!before[0]) el.style.removeProperty('color'); if (!before[2]) el.style.removeProperty('-webkit-text-fill-color'); inline.delete(el); }
-      if (!ink) { el.removeAttribute('data-net19-ink'); original.delete(el); inked.delete(el); continue; }
+      if (!ink) { restoreInk(el); continue; }
       el.setAttribute('data-net19-ink', ink); inked.add(el);
-      const paint = ink.startsWith('rgb') ? ink : el.getRootNode() !== document ? (ink === 'dark' ? 'rgb(29, 29, 31)' : 'rgb(245, 245, 247)') : null;
+      const paint = ink.startsWith('rgb') ? ink : inline.has(el) || el.getRootNode() !== document ? (ink === 'dark' ? 'rgb(29, 29, 31)' : 'rgb(245, 245, 247)') : null;
       if (paint) {
-        inline.set(el, [el.style.getPropertyValue('color'), el.style.getPropertyPriority('color'), el.style.getPropertyValue('-webkit-text-fill-color'), el.style.getPropertyPriority('-webkit-text-fill-color')]);
+        if (!inline.has(el)) inline.set(el, ['color', '-webkit-text-fill-color'].map(key => [key, el.style.getPropertyValue(key), el.style.getPropertyPriority(key)]));
         el.style.setProperty('color', paint, 'important'); el.style.setProperty('-webkit-text-fill-color', paint, 'important');
       }
     }
@@ -429,7 +433,7 @@ import { rgba } from './color.js';
           textCache = null;
           for (const n of r.addedNodes) { if (n.nodeType === 1) { hideLater(n); fresh.add(n); added = true; } }
         }
-        else if (r.target === root || r.attributeName !== 'data-net19-ink') changed = true;
+        else changed = true;
         if (r.type === 'attributes' && r.attributeName === 'placeholder' && ASKING.test(r.target.getAttribute('placeholder') || '')) hideLater(r.target.parentElement || r.target);
       }
       if (changed) touched(); else if (added) { dirty = true; soon(); }

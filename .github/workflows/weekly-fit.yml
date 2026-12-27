@@ -23,7 +23,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - run: node scripts/audit/fit.mjs
+      - run: node scripts/audit/fit.mjs --weekly
         env:
           OUT: test-results/fit
           PARALLEL: '2'
@@ -37,6 +37,6 @@ jobs:
           if [ -s test-results/fit/broken.txt ]; then
             if [ -n "$number" ]; then gh issue edit "$number" --body-file test-results/fit/report.md
             else gh issue create --title "$title" --body-file test-results/fit/report.md; fi
-          elif [ -n "$number" ]; then
-            gh issue close "$number" --comment "Every reachable theme fits again."
+          elif [ -n "$number" ] && [ ! -s test-results/fit/pending.txt ]; then
+            gh issue close "$number" --comment "All checked themes fit again."
           fi

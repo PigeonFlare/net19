@@ -5,10 +5,11 @@ type State = { settings: Settings };
 
 async function send<T>(type: string, extra: object = {}): Promise<T> {
   const response = await chrome.runtime.sendMessage({ type, ...extra });
-  if (response?.error) throw new Error(response.error);
+  if (!response || response.error) throw new Error(response?.error || 'No response from the extension');
   return response as T;
 }
 
+const error = document.getElementById('error')!;
 const power = document.getElementById('power') as HTMLInputElement;
 const siteSwitch = document.getElementById('site-switch') as HTMLInputElement;
 let settings: Settings;
@@ -25,17 +26,32 @@ function paint(): void {
 const themedHere = (config: Settings) => !!theme && config.enabled && !themePaused(theme, config.disabledHosts) && !config.pausedSites.includes(site);
 async function save(patch: Partial<Settings>): Promise<void> {
   const before = themedHere(settings);
-  settings = await send<Settings>('SETTINGS', { patch });
-  paint();
-  if (tabId !== undefined && themedHere(settings) !== before) await chrome.tabs.reload(tabId).catch(() => undefined);
+  power.disabled = siteSwitch.disabled = true;
+  error.hidden = true;
+  try {
+    settings = await send<Settings>('SETTINGS', { patch });
+  } catch {
+    error.textContent = 'Couldn’t save settings. Try again.';
+    error.hidden = false;
+    return;
+  } finally {
+    paint();
+  }
+  if (tabId !== undefined && themedHere(settings) !== before) {
+    try { await chrome.tabs.reload(tabId); }
+    catch {
+      error.textContent = 'Settings saved. Reload the page to apply them.';
+      error.hidden = false;
+    }
+  }
 }
-power.addEventListener('change', () => { void save({ enabled: power.checked }).catch(paint); });
+power.addEventListener('change', () => { void save({ enabled: power.checked }); });
 siteSwitch.addEventListener('change', () => {
   if (!theme) return;
   const current = theme;
   const pausedSites = settings.pausedSites.filter(s => s !== site);
   if (!siteSwitch.checked) pausedSites.push(site);
-  void save({ disabledHosts: settings.disabledHosts.filter(host => !themePaused(current, [host])), pausedSites }).catch(paint);
+  void save({ disabledHosts: settings.disabledHosts.filter(host => !themePaused(current, [host])), pausedSites });
 });
 
 const isWeb = (tab?: chrome.tabs.Tab) => !!tab?.url && /^https?:/.test(tab.url);
@@ -65,4 +81,4 @@ void (async () => {
     document.getElementById('site-row')!.hidden = false;
   }
   paint();
-})().catch(() => { document.getElementById('error')!.hidden = false; });
+})().catch(() => { error.hidden = false; });

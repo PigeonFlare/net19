@@ -61,6 +61,12 @@
       "url": "https://web.archive.org/web/20190301000000id_/https://twitter.com/",
       "date": "2019-03-01",
       "shows": "landing markup: StaticLoggedOutHomePage communication items with edge-icons search/people/reply glyphs, StreamsFooter"
+    },
+    {
+      "id": "s11",
+      "url": "https://blog.x.com/en/product/introducing-a-new-twitter-dot-com",
+      "date": "2019-07-15",
+      "shows": "Twitter launch announcement for the new desktop navigation with Explore, Bookmarks, Lists and Profile"
     }
   ],
   "features": [
@@ -85,7 +91,14 @@
         "s4",
         "s5"
       ],
-      "note": "log in button or link (on the landing the outlined Log in under Sign up)"
+      "note": "log in button or link (on the landing the outlined Log in under Sign up)",
+      "pages": [
+        "home",
+        "start",
+        "profile",
+        "search",
+        "tweet"
+      ]
     },
     {
       "match": "^Sign up$",
@@ -447,7 +460,7 @@
       "action": "hidden"
     },
     {
-      "match": "^(Bookmarks|Communities|Premium|Verified Orgs|Grok|Spaces|Articles|Monetization|Creator Studio|Business|Radar|Money|Community Notes|Views|View post analytics)$",
+      "match": "^(Communities|Premium|Verified Orgs|Grok|Spaces|Articles|Monetization|Creator Studio|Business|Radar|Money|Community Notes|Views|View post analytics)$",
       "in2019": false,
       "evidence": [
         "absent from the legacy nav in s1; Communities 2021, Premium 2022, Grok 2023, views 2022"
@@ -471,6 +484,113 @@
         "s4"
       ],
       "note": "tweets and timeline items"
+    },
+    {
+      "match": "^Home$",
+      "in2019": true,
+      "required": true,
+      "pages": [
+        "timeline"
+      ],
+      "evidence": [
+        "s1",
+        "s7"
+      ]
+    },
+    {
+      "match": "^Explore$",
+      "in2019": true,
+      "required": true,
+      "pages": [
+        "timeline"
+      ],
+      "evidence": [
+        "s7",
+        "s11"
+      ]
+    },
+    {
+      "match": "^Notifications$",
+      "in2019": true,
+      "required": true,
+      "pages": [
+        "timeline"
+      ],
+      "evidence": [
+        "s1",
+        "s7"
+      ]
+    },
+    {
+      "match": "^Messages$",
+      "in2019": true,
+      "required": true,
+      "pages": [
+        "timeline"
+      ],
+      "evidence": [
+        "s1",
+        "s7"
+      ]
+    },
+    {
+      "match": "^Bookmarks$",
+      "in2019": true,
+      "required": true,
+      "pages": [
+        "timeline"
+      ],
+      "evidence": [
+        "s7",
+        "s11"
+      ]
+    },
+    {
+      "match": "^Lists$",
+      "in2019": true,
+      "required": true,
+      "pages": [
+        "timeline"
+      ],
+      "evidence": [
+        "s7",
+        "s11"
+      ]
+    },
+    {
+      "match": "^Profile$",
+      "in2019": true,
+      "required": true,
+      "pages": [
+        "timeline"
+      ],
+      "evidence": [
+        "s7",
+        "s11"
+      ]
+    },
+    {
+      "match": "^More$",
+      "in2019": true,
+      "required": true,
+      "pages": [
+        "timeline"
+      ],
+      "evidence": [
+        "s7"
+      ]
+    },
+    {
+      "match": "^Tweet$",
+      "in2019": true,
+      "required": true,
+      "pages": [
+        "timeline"
+      ],
+      "evidence": [
+        "s1",
+        "s7"
+      ]
     }
   ]
 }

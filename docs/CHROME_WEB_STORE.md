@@ -2,14 +2,17 @@
 
 ## Release
 
+Run `npm run version:set -- x.y.z` with the new version. This updates the manifest, package metadata and privacy header without touching dependency versions.
+
 ```sh
 npm ci
 npm run check
-npm audit --omit=dev
-npm run package   # artifacts/net19-<version>.zip; keeps the two newest releases there and deletes older ones
+npm audit
 ```
 
-When you raise the version, change it in `manifest.json`, `package.json`, `package-lock.json`, and the `PRIVACY.md` header; `npm test` fails until they all match, and until the site counts in `PRIVACY.md` and `docs/ARCHITECTURE.md` match `src/themes.ts`.
+The check builds the extension, runs the tests and writes the ZIP and SHA-256 file to `artifacts/`. Packaging retains the two most recent versions. Review the [live checks](VALIDATION.md) for affected sites, including signed-in pages, before upload. A local ZIP can exist even when a later test fails.
+
+After pushing, check the GitHub Actions run for the exact commit. Confirm that the upload step succeeded and verify the downloaded ZIP against its checksum before describing it as a GitHub build.
 
 ## Listing
 
@@ -23,19 +26,15 @@ Keep site names out of lists. The store rejected 0.23.3 for keyword spam because
 
 **Description:**
 
-Miss how the web looked a few years ago? net19 brings back the 2019 design of more than 170 popular websites, from search and email to shopping, news, gaming and social sites, without the AI summaries, short-video shelves and redesign clutter added since.
+net19 brings the 2019 look back to 170 sites. It hides newer features such as AI summaries and short-video shelves. Pages still show today's content.
 
-Every few months the sites we use every day get overhauled without our input. One day short videos cover everyone's feed, the next there's an AI ready to summarize every post. net19 freezes their design at a time when it felt more functional. Many of these sites, such as Google Search and Gmail, offer no official way back to their old look.
+• Follow your device's light or dark mode.
+• Keep the site's own mobile layout on narrow screens.
+• Turn off the theme for one site or switch off net19 everywhere.
 
-What you get
-• Each site restyled by hand to match screenshots of how it looked in 2019
-• Features added after 2019 hidden, while everything you use keeps working
-• Light and dark mode that follow your device
-• The 2019 look applied before the page appears, with no flash of the new design
-• A switch to turn net19 off for any single site, or everywhere
+If a redesign breaks the layout, net19 can restore the site's layout or temporarily pause styling for that section.
 
-Private and open source
-net19 runs only on the sites it restyles and sends nothing anywhere: no account, no server, no analytics, no tracking. The code is open source on GitHub, so anyone can check what it does.
+Themes run locally. Some load images or fonts, and Reddit menus can request community details and subscriptions from Reddit. The developer collects no browsing data. Source code and the privacy policy are on GitHub.
 
 Recommend a website or report an issue: https://github.com/PigeonFlare/net19/issues
 
@@ -50,9 +49,9 @@ Recommend a website or report an issue: https://github.com/PigeonFlare/net19/iss
 | Host permissions | Only the themed sites, to apply their themes |
 | `scripting` | Register bundled theme files at document start |
 | `declarativeNetRequestWithHostAccess` | The legacy-skin parameter on Wikipedia and other wikis |
-| `storage` | The two switches, and the site sections currently on a theme's safe layer |
+| `storage` | Switch settings and local layout recovery records |
 | Remote code | None |
-| Data | None collected or transmitted |
+| Data | No developer collection. Site, CDN and Reddit requests are described in the privacy policy. |
 
 ## Reviewer steps
 

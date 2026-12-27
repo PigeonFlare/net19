@@ -1,4 +1,4 @@
-import { chromium } from '@playwright/test';
+import { auditBrowser } from './browser.mjs';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import sharp from 'sharp';
@@ -11,8 +11,6 @@ const OUT = resolve(process.env.OUT || `test-results/inventory/${id}`);
 const SCHEME = process.env.SCHEME || 'light';
 const PAGES = process.env.URLS ? JSON.parse(process.env.URLS) : { start: ALL[id] };
 const EVIDENCE_FILE = resolve(`evidence/${id}.json`);
-const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36';
-const proxy = process.env.HTTPS_PROXY ? [`--proxy-server=${process.env.HTTPS_PROXY}`] : [];
 
 function collectFeatures(scopes = []) {
   const SECTION = 'header, nav, main, aside, footer, section, article, dialog, form, [role=banner], [role=navigation], [role=main], [role=complementary], [role=contentinfo], [role=region], [role=search], [role=dialog], [role=tablist], [role=toolbar], [role=feed], [role=menubar]';
@@ -87,7 +85,7 @@ function collectFeatures(scopes = []) {
     const label = labelOf(el) || el.querySelector('img')?.alt || '';
     if (region(el)) { add('control', el, label); continue; }
     if (inContent(el)) { if ((contentLabels.get(label.toLowerCase()) || 0) >= 2 && label.length <= 30) add('item control', el, label); continue; }
-    if (storyLink(el) && !region(el)) continue;
+    if (storyLink(el)) continue;
     if (label.length <= 30) add('control', el, label);
   }
   for (const el of document.querySelectorAll('[class*="badge" i], [class*="chip" i], [class*="pill" i], [class*="summary" i]')) {
@@ -109,28 +107,34 @@ function loadEvidence() {
 
 const evidence = loadEvidence();
 mkdirSync(OUT, { recursive: true });
-const context = await chromium.launchPersistentContext('', { channel: 'chromium', headless: true, viewport: { width: 1280, height: 860 }, colorScheme: SCHEME, userAgent: UA,
-  args: [...proxy, `--disable-extensions-except=${EXT}`, `--load-extension=${EXT}`] });
-await new Promise(r => setTimeout(r, 1500));
+const context = await auditBrowser(EXT, SCHEME);
+
 const report = [];
 let problems = 0;
 for (const [name, url] of Object.entries(PAGES)) {
   const page = await context.newPage();
-  await page.goto(url, { waitUntil: 'load', timeout: 45000 }).catch(() => {});
+  const response = await page.goto(url, { waitUntil: 'load', timeout: 45000 }).catch(() => {});
   await page.waitForTimeout(4000);
   for (let y = 0; y < 4; y++) { await page.mouse.wheel(0, 800); await page.waitForTimeout(700); }
   await page.evaluate(() => scrollTo(0, 0));
   await page.waitForTimeout(800);
   const features = await page.evaluate(collectFeatures, [...new Set(evidence.features.filter(e => e.within).map(e => e.within))]).catch(() => []);
-  const shot = await page.screenshot({ fullPage: true }).catch(() => null);
-  const meta = shot ? await sharp(shot).metadata() : null;
+  const themed = await page.locator('html').getAttribute('data-net19-mode', { timeout: 3000 }).catch(() => null);
+  if (!response?.ok() || !features.length || themed !== SCHEME) {
+    problems++;
+    report.push(`## ${name}: ${url}\n\n[UNVERIFIED] HTTP ${response?.status() ?? 'unavailable'}, mode ${themed || 'absent'}, ${features.length} features.\n`);
+    await page.close();
+    continue;
+  }
+  const shot = await page.screenshot({ fullPage: true });
+  const meta = await sharp(shot).metadata();
   report.push(`## ${name}: ${url}\n`);
   for (const [i, f] of features.entries()) {
     const known = evidence.features.find(e => e.pattern.test(f.label) && (!e.within || f.within.includes(e.within) && (!e.pages || e.pages.includes(name))));
     const verdict = !known ? 'UNVERIFIED' : known.in2019 ? '2019' : /^kept/i.test(known.action || '') ? 'KEPT' : 'POST-2019 STILL SHOWN';
     if (verdict !== '2019' && verdict !== 'KEPT') problems++;
     let crop = '';
-    if (shot && verdict !== '2019' && verdict !== 'KEPT' && f.box.w > 2 && f.box.h > 2) {
+    if (verdict !== '2019' && verdict !== 'KEPT' && f.box.w > 2 && f.box.h > 2) {
       const left = Math.max(0, f.box.x), top = Math.max(0, f.box.y);
       const width = Math.min(meta.width - left, f.box.w), height = Math.min(meta.height - top, Math.min(f.box.h, 1200));
       if (width > 2 && height > 2) { crop = `${OUT}/${name}-${i}.png`; await sharp(shot).extract({ left, top, width, height }).toFile(crop).catch(() => { crop = ''; }); }
@@ -138,11 +142,11 @@ for (const [name, url] of Object.entries(PAGES)) {
     report.push(`- [${verdict}] ${f.kind} "${f.label}" (${f.tag}${f.role ? ' role=' + f.role : ''}) at ${f.box.x},${f.box.y} ${f.box.w}x${f.box.h}${known?.evidence ? ` — ${[].concat(known.evidence).join(', ')}` : ''}${crop ? ` — ${crop}` : ''}`);
   }
   for (const wanted of evidence.features.filter(e => e.in2019 && e.required && (!e.pages || e.pages.includes(name)))) {
-    if (features.some(f => wanted.pattern.test(f.label))) continue;
+    if (features.some(f => wanted.pattern.test(f.label) && (!wanted.within || f.within.includes(wanted.within)))) continue;
     problems++;
     report.push(`- [MISSING 2019 FEATURE] "${wanted.match}" was on this page in 2019 (${[].concat(wanted.evidence || []).join(', ')}) but isn't shown`);
   }
-  if (shot) writeFileSync(`${OUT}/${name}-full.png`, shot);
+  writeFileSync(`${OUT}/${name}-full.png`, shot);
   report.push('');
   await page.close();
 }

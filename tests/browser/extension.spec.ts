@@ -39,10 +39,20 @@ const scripts = () => worker.evaluate(async () => (await chrome.scripting.getReg
 const redirects = () => worker.evaluate(async () => (await chrome.declarativeNetRequest.getDynamicRules()).filter(r => r.action.redirect?.regexSubstitution).length);
 async function open(url: string): Promise<Page> { const page = await context.newPage(); await page.goto(url); return page; }
 
+async function popupFor(url: string, tabId: number): Promise<Page> {
+  const popup = await context.newPage();
+  await popup.addInitScript(({ url, tabId }) => {
+    if (chrome.tabs) Object.assign(chrome.tabs, { query: async () => [{ id: tabId, url, incognito: false }] });
+  }, { url, tabId });
+  await popup.setViewportSize({ width: 260, height: 200 });
+  await popup.goto(`chrome-extension://${extensionId}/popup.html`);
+  return popup;
+}
+
 test('a themed site is styled from its first paint; any other site is left alone and nothing is fetched', async () => {
   const themed = await open('https://www.youtube.com/');
   await expect(themed.locator('html')).toHaveAttribute('data-net19-mode', /^(light|dark)$/);
-    expect(await themed.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--n19-page').trim())).toMatch(/^#/);
+  expect(await themed.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--n19-page').trim())).toMatch(/^#/);
   const other = await open('https://www.example.com/page');
   await other.waitForTimeout(500);
   await expect(other.locator('html')).not.toHaveAttribute('data-net19-mode', /.*/);
@@ -182,8 +192,8 @@ test('post-2019 features are hidden and unreadable text is given readable ink, o
   await expect(page.locator('#ask')).toBeVisible();
   await expect(page.locator('#q')).toHaveAttribute('placeholder', 'Search');
   await expect(page.locator('#faint')).toHaveAttribute('data-net19-ink', /.+/);
-  const inked = await page.locator('#faint').evaluate(e => getComputedStyle(e).color.match(/\d+/g)!.slice(0, 3).map(Number));
-  expect(Math.max(...inked)).toBeLessThan(120);
+  const brightestChannel = () => page.locator('#faint').evaluate(e => Math.max(...getComputedStyle(e).color.match(/\d+/g)!.slice(0, 3).map(Number)));
+  await expect.poll(brightestChannel).toBeLessThan(120);
   await expect(page.locator('#dim')).toHaveAttribute('data-net19-ink', /^rgb/);
   await expect(page.locator('#glyph')).toHaveAttribute('data-net19-icon', 'dark');
   await expect(page.locator('#bar')).not.toHaveAttribute('data-net19-ink', /.*/);
@@ -406,12 +416,34 @@ test('switching net19 off removes every script and rule', async () => {
   expect((await open('https://en.wikipedia.org/wiki/Cat')).url()).toBe('https://en.wikipedia.org/wiki/Cat');
 });
 
+test('failed script registration restores the saved setting and tells the user', async () => {
+  const popup = await open(`chrome-extension://${extensionId}/popup.html`);
+  const power = popup.locator('#power');
+  await expect(power).toBeEnabled();
+  await worker.evaluate(() => {
+    const api = chrome.scripting;
+    const unregister = api.unregisterContentScripts;
+    api.unregisterContentScripts = () => {
+      api.unregisterContentScripts = unregister;
+      throw new Error('Registration unavailable');
+    };
+  });
+  await power.uncheck();
+  await expect(popup.getByRole('alert')).toHaveText('Couldn’t save settings. Try again.');
+  await expect(power).toBeChecked();
+  await expect.poll(scripts).toContain('net19-theme-youtube');
+  await popup.reload();
+  await expect(power).toBeEnabled();
+  await expect(power).toBeChecked();
+  await power.uncheck();
+  await expect.poll(scripts).toEqual([]);
+  await expect(popup.getByRole('alert')).toBeHidden();
+});
+
 test('popup is two switches and a support link, nothing else', async ({}, info) => {
   const site = await open('https://www.youtube.com/watch?v=x');
   const tabId = await worker.evaluate(async () => (await chrome.tabs.query({ url: 'https://www.youtube.com/*' }))[0].id!);
-  const popup = await context.newPage();
-  await popup.addInitScript(({ tabId }) => { const api = (globalThis as any).chrome; if (api?.tabs) api.tabs.query = async () => [{ id: tabId, url: 'https://www.youtube.com/watch?v=x', incognito: false }]; }, { tabId });
-  await popup.setViewportSize({ width: 260, height: 200 }); await popup.goto(`chrome-extension://${extensionId}/popup.html`);
+  const popup = await popupFor('https://www.youtube.com/watch?v=x', tabId);
   await expect(popup.locator('#site')).toHaveText('youtube.com');
   expect((await popup.locator('body').innerText()).split('\n').map(line => line.trim()).filter(Boolean)).toEqual(['net19', 'youtube.com', 'Support further development']);
   await expect(popup.locator('input[type=checkbox]')).toHaveCount(2); await expect(popup.locator('button, select, input[type=range]')).toHaveCount(0);
@@ -437,9 +469,7 @@ test('the site switch pauses only the exact site it names', async () => {
   await expect.poll(scripts).toContain('net19-theme-youtube');
   const music = await open('https://music.youtube.com/');
   const tabId = await worker.evaluate(async () => (await chrome.tabs.query({ url: 'https://music.youtube.com/*' }))[0].id!);
-  const popup = await context.newPage();
-  await popup.addInitScript(({ tabId }) => { const api = (globalThis as any).chrome; if (api?.tabs) api.tabs.query = async () => [{ id: tabId, url: 'https://music.youtube.com/', incognito: false }]; }, { tabId });
-  await popup.goto(`chrome-extension://${extensionId}/popup.html`);
+  const popup = await popupFor('https://music.youtube.com/', tabId);
   await expect(popup.locator('#site')).toHaveText('music.youtube.com');
   await expect(popup.locator('#site-switch')).toBeChecked();
   await popup.locator('#site-switch').uncheck();
@@ -455,9 +485,7 @@ test('the site switch pauses only the exact site it names', async () => {
 
 test('the popup shows no site switch on a site without a theme', async () => {
   const tabId = 1;
-  const popup = await context.newPage();
-  await popup.addInitScript(({ tabId }) => { const api = (globalThis as any).chrome; if (api?.tabs) api.tabs.query = async () => [{ id: tabId, url: 'https://www.example.com/', incognito: false }]; }, { tabId });
-  await popup.goto(`chrome-extension://${extensionId}/popup.html`);
+  const popup = await popupFor('https://www.example.com/', tabId);
   await expect(popup.locator('#site-row')).toBeHidden();
   expect((await popup.locator('body').innerText()).split('\n').map(line => line.trim()).filter(Boolean)).toEqual(['net19', 'Support further development']);
 });

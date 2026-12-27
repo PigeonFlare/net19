@@ -1,4 +1,4 @@
-import { chromium } from '@playwright/test';
+import { auditBrowser } from './browser.mjs';
 import { appendFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 
@@ -9,21 +9,9 @@ const OUT = resolve(process.env.OUT || 'test-results/churn.jsonl');
 const SCHEME = process.env.SCHEME || 'light';
 const SETTLE_MS = Number(process.env.SETTLE_MS || 4000);
 const LIMIT_MS = 2;
-const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36';
-const proxy = process.env.HTTPS_PROXY ? [`--proxy-server=${process.env.HTTPS_PROXY}`] : [];
 
 mkdirSync(dirname(OUT), { recursive: true });
 const targets = process.env.URLS ? Object.entries(JSON.parse(process.env.URLS)) : Object.entries(ALL).filter(([id]) => !pick.length || pick.includes(id));
-
-async function launch(withExtension) {
-  const context = await chromium.launchPersistentContext('', { channel: 'chromium', headless: true, viewport: { width: 1280, height: 860 }, colorScheme: SCHEME, userAgent: UA, ignoreHTTPSErrors: true,
-    args: [...proxy, ...(withExtension ? [`--disable-extensions-except=${EXT}`, `--load-extension=${EXT}`] : [])] });
-  if (withExtension) {
-    const worker = context.serviceWorkers()[0] ?? await context.waitForEvent('serviceworker');
-    await worker.evaluate(async () => { while ((await chrome.scripting.getRegisteredContentScripts()).length < 10) await new Promise(r => setTimeout(r, 200)); });
-  }
-  return context;
-}
 
 const bench = () => {
   const spots = [[.5, .5], [.3, .4], [.7, .6], [.5, .25], [.25, .75]];
@@ -55,24 +43,26 @@ const bench = () => {
 const visit = async (context, url) => {
   const page = await context.newPage();
   try {
-    await page.goto(url, { waitUntil: 'load', timeout: 40000 }).catch(() => {});
+    const response = await page.goto(url, { waitUntil: 'load', timeout: 40000 });
+    if (!response?.ok()) return null;
     await page.waitForTimeout(SETTLE_MS);
     return await page.evaluate(bench);
   } catch { return null; } finally { await page.close().catch(() => {}); }
 };
 
 const KINDS = ['child', 'attr', 'style', 'cls'];
-const [plain, themed] = await Promise.all([launch(false), launch(true)]);
-const costly = [];
+const [plain, themed] = await Promise.all([auditBrowser(null, SCHEME), auditBrowser(EXT, SCHEME)]);
+const costly = [], unverified = [];
 for (const [id, url] of targets) {
   const [without, withNet19] = await Promise.all([visit(plain, url), visit(themed, url)]);
   appendFileSync(OUT, JSON.stringify({ id, url, scheme: SCHEME, without, with: withNet19 }) + '\n');
-  if (!without || !withNet19) { console.log(`     - ${id} failed`); continue; }
+  if (!without || !withNet19?.themed) { unverified.push(id); continue; }
   const worst = Math.max(...KINDS.map(kind => withNet19[kind] - without[kind]));
   if (worst > LIMIT_MS) costly.push(`${id} (+${worst.toFixed(1)} ms)`);
   const shown = side => KINDS.map(kind => side[kind]).join('/');
-  console.log(`${worst.toFixed(1).padStart(6)} ${id.padEnd(16)} without ${shown(without)} with ${shown(withNet19)} nodes ${withNet19.nodes}${withNet19.themed ? '' : ' UNTHEMED'}`);
+  console.log(`${worst.toFixed(1).padStart(6)} ${id.padEnd(16)} without ${shown(without)} with ${shown(withNet19)} nodes ${withNet19.nodes}`);
 }
-console.log(costly.length ? `over ${LIMIT_MS} ms of added style recalculation per change: ${costly.join(', ')}` : `no site adds more than ${LIMIT_MS} ms per change`);
+if (unverified.length) console.log('Unverified:', unverified.join(', '));
+console.log(costly.length ? `over ${LIMIT_MS} ms of added style recalculation per change: ${costly.join(', ')}` : `No measured result exceeded ${LIMIT_MS} ms per change`);
 await Promise.race([Promise.all([plain.close(), themed.close()]), new Promise(done => setTimeout(done, 4000))]).catch(() => {});
-process.exit(0);
+process.exit(Number(!targets.length || unverified.length > 0 || costly.length > 0));

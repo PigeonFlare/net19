@@ -1,4 +1,4 @@
-import { chromium } from '@playwright/test';
+import { auditBrowser } from './browser.mjs';
 import * as csstree from 'css-tree';
 import { appendFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -14,8 +14,6 @@ const SETTLE_MS = Number(process.env.SETTLE_MS || 5000);
 const SCROLL = process.env.SCROLL !== '0';
 const PARALLEL = Number(process.env.PARALLEL || 2);
 const TRIES = 4;
-const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36';
-const proxy = process.env.HTTPS_PROXY ? [`--proxy-server=${process.env.HTTPS_PROXY}`] : [];
 
 const rewritten = JSON.parse(readFileSync(MAP, 'utf8'));
 mkdirSync(dirname(OUT), { recursive: true });
@@ -64,10 +62,7 @@ async function settled(page, pairs) {
   return result;
 }
 
-const context = await chromium.launchPersistentContext('', { channel: 'chromium', headless: true, viewport: { width: 1280, height: 860 }, colorScheme: SCHEME, userAgent: UA, ignoreHTTPSErrors: true,
-  args: [...proxy, `--disable-extensions-except=${EXT}`, `--load-extension=${EXT}`] });
-const worker = context.serviceWorkers()[0] ?? await context.waitForEvent('serviceworker');
-await worker.evaluate(async () => { while ((await chrome.scripting.getRegisteredContentScripts()).length < 10) await new Promise(r => setTimeout(r, 200)); });
+const context = await auditBrowser(EXT, SCHEME);
 
 const failed = [], unreachable = [], clean = [];
 async function visit([id, url]) {
@@ -87,10 +82,13 @@ async function visit([id, url]) {
       scrolled = await settled(page, pairs);
     }
     appendFileSync(OUT, JSON.stringify({ id, url, scheme: SCHEME, first, scrolled }) + '\n');
+    const incomplete = !first.checked || first.skipped || scrolled?.skipped;
     const mismatches = [...first.mismatches, ...(scrolled?.mismatches || [])];
     console.log(`${String(mismatches.length).padStart(3)} ${id.padEnd(16)} ${first.checked} selectors, ${first.matched} matching${first.skipped ? `, ${first.skipped} not queryable` : ''}${scrolled ? ', scrolled' : ''}`);
     for (const m of mismatches) console.log(`      ${m.missing ? `-${m.missing}` : ''}${m.extra ? ` +${m.extra}` : ''} ${m.original.slice(0, 160)} ${m.sample.join(' ')}`);
-    (mismatches.length ? failed : clean).push(id);
+    if (mismatches.length) failed.push(id);
+    else if (incomplete) unreachable.push(`${id} (incomplete selector coverage)`);
+    else clean.push(id);
   } catch (error) {
     unreachable.push(`${id} ${String(error.message).slice(0, 60)}`);
   } finally { await page.close().catch(() => {}); }
@@ -99,6 +97,6 @@ async function visit([id, url]) {
 const queue = [...targets];
 await Promise.all(Array.from({ length: PARALLEL }, async () => { while (queue.length) await visit(queue.shift()); }));
 console.log(`${clean.length} sites match, ${failed.length} with mismatches${failed.length ? `: ${failed.join(', ')}` : ''}`);
-if (unreachable.length) console.log(`not reached: ${unreachable.join(', ')}`);
+if (unreachable.length) console.log(`unverified: ${unreachable.join(', ')}`);
 await Promise.race([context.close(), new Promise(done => setTimeout(done, 4000))]).catch(() => {});
-process.exit(failed.length ? 1 : 0);
+process.exit(Number(!targets.length || failed.length > 0 || unreachable.length > 0));

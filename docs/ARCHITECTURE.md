@@ -93,7 +93,7 @@ Sites change their markup without notice, so every theme is built to fail soft.
 
 The gates add no specificity (`:where`), keep every declaration in source order, and flatten nesting with `:is()`, so a page renders exactly as the source CSS would. With `data-n19-safe` set, the site keeps its current layout in 2019 colors and fonts, in both light and dark, with post-2019 features still removed. With `data-n19-bare` set as well, nothing is hidden either: the whole current page, in 2019 colors and fonts.
 
-**Conditions set by script.** A `:has()` makes every DOM change under its anchor restyle part of the page, which a player, chat or feed changes many times a second. So the build also compiles each structural `:has()` (one whose argument tests only elements, attributes and position, not `:hover`, `:focus`, `:checked` and other states) into a marker: `.card:has(.thumb)` becomes `.card[data-n19-h~="0k2c9vd"]`, with the same specificity, and the condition goes to `dist/themes/<id>.has.js`, registered before `dist/content.js`. `src/content/has.js` sets and clears the markers: once when `<html>` exists, then after each DOM change, in the same `requestAnimationFrame` as `net19.watch`, so a change is reflected before the next paint. It re-checks only the changed elements, their ancestors and the subtrees added, writes only where a marker differs, puts back markers a framework wipes, and waits eight times as long as its last pass took before the next, so it never takes more than about a ninth of a core. A `:has()` on a compound with no type, class, id or attribute, one that tests a state, and one whose argument looks outside the anchor's subtree (`:is(.a .b)` inside it) stay native. `npm run audit:has` checks on the live sites that every compiled selector matches exactly the elements the original one does.
+**Structural selectors.** The build compiles eligible `:has()` conditions into attributes. For example, `.card:has(.thumb)` uses a marker on the card. The worker loads the condition list from `dist/themes/<id>.has.js` before `dist/content.js`. The marker engine batches DOM changes and restores markers removed by page scripts. State selectors such as `:hover` and `:checked` stay native. Use `npm run audit:has` to compare the original and compiled selectors on a live page.
 
 **Checking the fit.** `fit.js` runs once a page has settled (2.5 s after load, and after each in-app navigation). Within one task, it measures the page with and without the gated layers, then restores it, so nothing is painted in between. Scroll positions are restored too. It counts visible links, buttons, fields, headings, and images and video at least 32 px wide, overall and on screen. The theme no longer fits when any of these hold:
 
@@ -109,13 +109,15 @@ Pages with fewer than 12 such items are left undecided.
 
 The check takes about 10–100 ms, depending on the size of the page.
 
-**Attributes that go missing.** Frameworks that rewrite `<html>` when they hydrate (Yahoo does) drop `data-net19-mode` and the layer attributes with it. The engine watches for that and puts them back, so a page never falls out of dark mode or back onto a layout that didn't fit.
+**Page updates.** Some frameworks replace attributes on `<html>` while loading. The engine restores the mode and fallback attributes if that happens.
 
 **Small screens.** Themes are drawn for desktop widths. On a phone-sized screen (under 760 px) or a touch-only screen under 1000 px, `fit.js` starts on the safe layer at `document_start`, before anything paints, and skips the check, so a site's mobile layout keeps working with 2019 colors, fonts and dark mode and without post-2019 features. Width here is the smaller of the window and the screen, because a phone reports a 980 px window until the page's viewport tag is read. Resizing the window, rotating a device or zooming re-decides it. Verdicts made under 1100 px are stored apart from desktop ones, so a narrow split-screen window never sends a wide window to the safe layer. The attribute is put back if a site's framework rewrites `<html>`.
 
 **Falling back.** A page that no longer fits switches to the safe layer at once, and one whose content is being hidden to the bare layer. Its section (host plus first path segment, such as `youtube.com/watch`) is remembered in `chrome.storage.local`, so later visits start there. The background worker turns the stored sections into one small `document_start` script (`safe.js`, or `safe-narrow.js` for narrow verdicts) that sets `data-n19-safe` before anything paints, so a page that doesn't fit never shows the full theme first; `data-n19-bare` follows as soon as the stored record is read. Every visit keeps checking, and two fitting visits in a row return the section to the full theme. Nothing is stored for sections that fit, and updating net19 clears the list.
 
-**Weekly check.** `.github/workflows/weekly-fit.yml` runs `scripts/audit/fit.mjs` against every start URL in `scripts/audit/urls.json` each Monday. When a theme stops fitting, starts hiding the page or stops applying, it opens or updates a single "Weekly site check" issue, and closes it once everything fits again. Sites that block GitHub's servers are listed separately.
+**Temporary pauses.** At desktop widths, if text remains squeezed even after the layout fallback, the engine records `damaged`. From the next load the worker excludes that section from the theme and page watcher. A pause expires after three days, at the next rule refresh, or when net19 updates. The master and site switches keep their values.
+
+**Weekly check.** The Monday workflow reports `damaged`, `overhidden`, `unthemed` and `unfit` pages in one issue. Blocked, failed and inconclusive checks are listed separately. The workflow closes the issue only when every site returns `fit`.
 
 **Writing selectors that last.** Prefer hooks sites keep across redesigns: ids, `role` and `aria-*`, `data-testid`, custom element names, `name` and `href` patterns, and visible labels (as `guard.js` does). Generated class names (such as Google's `.RNNXgb` or CSS-module hashes) change with every build; reach for them last, especially in rules that hide things.
 
@@ -130,11 +132,11 @@ On install, update, startup and settings changes, the worker:
 
 - registers each active theme as a top-frame `document_start` content script: the theme's built CSS, its JS, then `dist/content.js`. It re-registers only when the set changes, because an unregister/register cycle leaves a moment in which a loading page would miss its theme.
 - replaces its dynamic navigation rules.
-- removes anything an earlier version registered or stored: the archive content script, profile cache, session rules and warm-up state.
+- clears obsolete stored data and recovery records on install and update.
 
 Embedded frames are themed only when a theme sets `frames` (Google's app launcher, an ogs.google.com frame); account menus, players and ads are otherwise left to their own origin.
 
-Settings are `{ enabled, disabledHosts }`. Only the popup can change them. Switching a site off pauses every host of that site (www, old., m., and its other domains).
+Settings contain `enabled`, `disabledHosts` and `pausedSites`. Only the popup can change them. A pause covers the selected hostname with and without `www.`. Other subdomains keep their settings. Older installs can also have a theme-wide pause in `disabledHosts`. If Chrome rejects an update, the worker restores the previous settings and retries registration. The popup reports the failure.
 
 ## Permissions
 
@@ -143,7 +145,7 @@ Settings are `{ enabled, disabledHosts }`. Only the popup can change them. Switc
 | Host access to the themed domains (506 domains for 170 themes) | Register the themes and navigation rules on those sites only |
 | `scripting` | Register the document-start theme scripts |
 | `declarativeNetRequestWithHostAccess` | The legacy-skin parameter on Wikipedia and other wikis |
-| `storage` | The two switches, and the site sections currently on a theme's safe layer |
+| `storage` | Switch settings and local layout recovery records |
 
 The extension-page CSP allows no connections.
 
