@@ -701,6 +701,17 @@ function net19Layout() {
     }
     return { left, top, right, bottom, width: right - left, height: bottom - top };
   };
+  for (const nav of document.querySelectorAll('header nav, [role=banner] [role=navigation]')) {
+    if (!visible(nav) || getComputedStyle(nav).position !== 'absolute' || nav.closest('[role=dialog], [role=menu], [popover]')) continue;
+    const items = [...nav.querySelectorAll('a[href], button, [role=tab]')].filter(visible).map(shownPart).filter(Boolean);
+    if (!items.length) continue;
+    for (const el of document.querySelectorAll('header :is(a[href], button, h1), [role=banner] :is(a[href], button, h1)')) {
+      if (nav.contains(el) || el.contains(nav) || !visible(el)) continue;
+      const r = shownPart(el);
+      if (!r || !items.some(t => Math.min(t.right, r.right) - Math.max(t.left, r.left) > 3 && Math.min(t.bottom, r.bottom) - Math.max(t.top, r.top) > 3)) continue;
+      collide.push({ what: name(nav), detail: 'navigation overlaps ' + name(el), ...box(r) });
+    }
+  }
   const seen = new Set();
   for (let i = 0; i < blocks.length && i < 400; i++) for (let j = i + 1; j < blocks.length && j < 400; j++) {
     const a = blocks[i], b = blocks[j];

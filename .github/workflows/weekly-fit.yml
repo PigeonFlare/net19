@@ -40,3 +40,13 @@ jobs:
           elif [ -n "$number" ] && [ ! -s test-results/fit/pending.txt ]; then
             gh issue close "$number" --comment "All checked themes fit again."
           fi
+      - name: Check live repository and channel headers
+        if: ${{ !cancelled() }}
+        run: npm run audit:headers
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: ${{ !cancelled() }}
+        with:
+          name: header-screenshots
+          path: test-results/headers/*/*.png
+          if-no-files-found: error
+          retention-days: 7

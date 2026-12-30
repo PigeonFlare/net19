@@ -12,7 +12,15 @@ Browser tests check that:
 - Wikipedia gets `useskin=vector`;
 - Reddit stays on reddit.com signed in or out, with no account check;
 - a light site on a dark device is recolored, and pictures keep their exact pixel colors in both directions;
+- repository tabs stay below the title and actions at 1000, 1183 and 1280 pixels, including after the action row grows,
+- YouTube labels the subscriber count, keeps the public precision and links to the stream archive,
 - the popup switches remove themes and rules as expected.
+
+## Header regressions
+
+Run `npm run audit:headers` to repeat the repository and channel tests on GitHub and YouTube in both color schemes. The weekly workflow runs them separately from the fit scan. It saves screenshots for review. A blocked page, a missing control or a stream link that fails to load videos fails the check.
+
+When fixing a visual bug, add the page type to `scripts/audit/pages.json`, reproduce the failure in a browser fixture at the reported width and check the control or text after the layout changes. Compare the real signed-in and signed-out pages. A fit result alone only describes how much content survived.
 
 ## Live audits
 

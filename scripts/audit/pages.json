@@ -47,6 +47,14 @@
     {
       "type": "watch",
       "url": "https://www.youtube.com/watch?v=jNQXAC9IVRw"
+    },
+    {
+      "type": "channel",
+      "url": "https://www.youtube.com/@NASA/videos"
+    },
+    {
+      "type": "streams",
+      "url": "https://www.youtube.com/@NASA/streams"
     }
   ],
   "wikipedia": [

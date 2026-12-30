@@ -1,6 +1,6 @@
 {
   "name": "net19",
-  "version": "0.27.7",
+  "version": "0.27.8",
   "private": true,
   "description": "Bring back the classic 2019 design of Google, YouTube and 170+ other popular websites. Light and dark mode, free and private.",
   "type": "module",
@@ -14,6 +14,7 @@
     "check": "npm run typecheck && npm test && npm run build && npm run package && npm run test:browser",
     "package": "node scripts/package.mjs",
     "audit": "node scripts/audit/live.mjs",
+    "audit:headers": "NET19_LIVE_HEADERS=1 playwright test --grep \"repository header|channel header\" --output test-results/headers",
     "audit:diff": "node scripts/audit/diff.mjs",
     "audit:nav": "node --import tsx scripts/audit/nav.mjs",
     "audit:fit": "node scripts/audit/fit.mjs",

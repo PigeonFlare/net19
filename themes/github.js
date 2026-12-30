@@ -70,8 +70,49 @@ globalThis.net19Theme = {
     }
     return !!title;
   };
+  let currentBand, currentTabs;
+  const measureTabs = () => {
+    if (!currentTabs?.isConnected || !currentBand?.isConnected) return;
+    const parent = currentTabs.offsetParent;
+    if (!parent || getComputedStyle(currentTabs).position !== 'absolute') return;
+    const root = document.documentElement;
+    const height = Math.ceil(currentTabs.getBoundingClientRect().height) + 'px';
+    if (root.style.getPropertyValue('--n19-tabs-height') !== height) root.style.setProperty('--n19-tabs-height', height);
+    const top = currentBand.getBoundingClientRect().bottom - parent.getBoundingClientRect().top - parent.clientTop;
+    if (root.style.getPropertyValue('--n19-tabs-top') !== top + 'px') root.style.setProperty('--n19-tabs-top', top + 'px');
+  };
+  const sizes = new ResizeObserver(measureTabs);
+  const repoTabs = header => {
+    const tabs = header?.querySelector('nav[aria-label="Repository"]');
+    const band = tabs && document.querySelector('#repo-title-component')?.closest('[class*="PageLayout-Header-"], header:not(.GlobalNav)');
+    if (band !== currentBand || tabs !== currentTabs) {
+      sizes.disconnect();
+      currentBand?.removeAttribute('data-n19-repo-band');
+      currentBand = band;
+      currentTabs = tabs;
+      document.documentElement.toggleAttribute('data-n19-repohead', !!band);
+      if (band) {
+        band.setAttribute('data-n19-repo-band', '');
+        for (const el of [header, tabs, band]) sizes.observe(el, { box: 'border-box' });
+      }
+    }
+    if (!header) return;
+    const where = repoPath();
+    const own = header.querySelector('[data-n19-repotitle]');
+    if (tabs && where && !band && !own) {
+      const row = document.createElement('div'); row.setAttribute('data-n19-repotitle', '');
+      const inner = document.createElement('div');
+      const owner = document.createElement('a'); owner.href = `/${where.owner}`; owner.textContent = where.owner;
+      const slash = document.createElement('span'); slash.textContent = '/';
+      const repo = document.createElement('a'); repo.href = `/${where.owner}/${where.repo}`; repo.textContent = where.repo; repo.setAttribute('data-n19-repo', '');
+      inner.append(icon(BOOK), owner, slash, repo); row.append(inner);
+      tabs.before(row);
+    } else if (own && (band || !tabs || !where || own.querySelector('[data-n19-repo]')?.getAttribute('href') !== `/${where.owner}/${where.repo}`)) own.remove();
+    measureTabs();
+  };
   const globalNav = () => {
     const header = document.querySelector('header.GlobalNav');
+    repoTabs(header);
     if (!header) return;
     const left = header.querySelector('[data-testid="top-nav-left"], [class*="styles-module__left__"]'), mid = header.querySelector('[data-testid="top-nav-center"], [class*="styles-module__center__"]'), right = header.querySelector('[data-testid="top-nav-right"], [class*="styles-module__right__"]');
     if (!left || !mid || !right) return;
@@ -93,25 +134,6 @@ globalThis.net19Theme = {
       const bell = document.createElement('a'); bell.href = '/notifications'; bell.setAttribute('data-n19-bell', ''); bell.setAttribute('aria-label', 'Notifications'); bell.append(icon(BELL));
       plus.before(bell);
     }
-    const tabs = header.querySelector('nav[aria-label="Repository"]');
-    const root = document.documentElement;
-    const band = document.querySelector('[class*="PageLayout-Header-"]:has(#repo-title-component)');
-    if (tabs && band) {
-      if (!root.hasAttribute('data-n19-repohead')) root.setAttribute('data-n19-repohead', '');
-      const top = `${Math.round(band.getBoundingClientRect().bottom - header.getBoundingClientRect().top)}px`;
-      if (root.style.getPropertyValue('--n19-tabs-top') !== top) root.style.setProperty('--n19-tabs-top', top);
-    } else if (root.hasAttribute('data-n19-repohead')) root.removeAttribute('data-n19-repohead');
-    const where = repoPath();
-    const own = header.querySelector('[data-n19-repotitle]');
-    if (tabs && where && !band && !own) {
-      const row = document.createElement('div'); row.setAttribute('data-n19-repotitle', '');
-      const inner = document.createElement('div');
-      const owner = document.createElement('a'); owner.href = `/${where.owner}`; owner.textContent = where.owner;
-      const slash = document.createElement('span'); slash.textContent = '/';
-      const repo = document.createElement('a'); repo.href = `/${where.owner}/${where.repo}`; repo.textContent = where.repo; repo.setAttribute('data-n19-repo', '');
-      inner.append(icon(BOOK), owner, slash, repo); row.append(inner);
-      tabs.before(row);
-    } else if (own && (band || !tabs || !where || !own.querySelector(`a[href="/${where.owner}/${where.repo}"]`))) own.remove();
     const edit = document.querySelector('[class*="SidebarSection-module__sidebarSection"] h2 button[aria-label^="Edit repository" i]');
     if (edit && !edit.querySelector('[data-n19-edit]')) {
       const text = net19.say('Edit');
@@ -145,6 +167,6 @@ globalThis.net19Theme = {
     }
   };
   const later = net19.frame(fix);
-  net19.onBody(() => { addEventListener('load', later, { once: true }); addEventListener('resize', later); for (const t of [1000, 3000, 6000]) setTimeout(later, t); });
+  net19.onBody(() => { addEventListener('load', later, { once: true }); addEventListener('resize', later); document.fonts.ready.then(later); });
   net19.watch(fix);
 })();

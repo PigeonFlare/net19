@@ -29,7 +29,7 @@ header.HeaderMktg button[aria-label^="Search or jump" i] {
   height: 34px !important; padding: 0 10px !important; align-items: center !important; line-height: 20px !important; color: var(--n19-header-dim) !important; font-size: 14px !important; font-weight: 400 !important; position: relative !important;
 }
 header.HeaderMktg button[aria-label^="Search or jump" i] svg { display: none !important; }
-header.HeaderMktg button[aria-label^="Search or jump" i]:has([data-net19-label]) [class*="HeaderSearch-module__label"] { visibility: hidden !important; }
+header.HeaderMktg button[aria-label^="Search or jump" i]:has([data-net19-label]) > span:not([data-net19-label]) { visibility: hidden !important; }
 header.HeaderMktg :has(> button[aria-label^="Search or jump" i]) { width: auto !important; max-width: none !important; margin-inline-end: 16px !important; }
 header.HeaderMktg button[aria-label^="Search or jump" i] > span { justify-content: flex-start !important; text-align: left !important; width: 100% !important; }
 header.HeaderMktg button[aria-label^="Search or jump" i] [data-net19-label] { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); line-height: 20px; color: var(--n19-header-dim) !important; }
@@ -69,7 +69,7 @@ header.HeaderMktg a[href^="/signup"] { background: transparent !important; borde
 .lp-Home .lp-HeroCarousel, .lp-Home .HeroCarouselControls { display: none !important; }
 header.HeaderMktg nav li:has(> [class*="NavGroup-module__group"] > ul > li:first-child > a[href*="/features/copilot"]),
 header.HeaderMktg nav li:has(> a[href*="/features/copilot"]), header.HeaderMktg nav li:has(> a[href$="github.com/mcp"]),
-header.HeaderMktg nav li:has(> a[href*="topic=ai"]) { display: none !important; }
+header.HeaderMktg nav li:has(> a[href$="/features/ai"], > a[href*="/copilot/"], > a[href*="topic=ai"]) { display: none !important; }
 
 .btn:not(.btn-primary):not(.btn-danger), .Button--secondary, button[data-variant="default"], a[data-variant="default"] {
   background: linear-gradient(-180deg, var(--n19-btn-from), var(--n19-btn-to) 90%) !important; border: 1px solid var(--n19-btn-border) !important;
@@ -228,9 +228,13 @@ header.GlobalNav [data-n19-repotitle] a { color: var(--n19-link) !important; tex
 header.GlobalNav [data-n19-repotitle] span { margin: 0 4px; }
 header.GlobalNav [data-n19-repotitle] a[data-n19-repo] { font-weight: 600; }
 
-react-app[app-name="code-view"] [class*="PageLayout-Header-"]:has(#repo-title-component) { padding: 20px 0 62px !important; margin: 0 0 24px !important; background: var(--n19-bg-2) !important; box-shadow: 0 0 0 100vmax var(--n19-bg-2), 0 1px 0 100vmax var(--n19-border) !important; clip-path: inset(0 -100vmax -1px) !important; }
-react-app[app-name="code-view"] [class*="PageLayout-Header-"]:has(#repo-title-component) > div, react-app[app-name="code-view"] [class*="PageLayout-Header-"] :has(> .hide-whenNarrow) { padding: 0 !important; border: 0 !important; margin: 0 !important; }
-react-app[app-name="code-view"] [class*="PageLayout-Header-"] .d-md-flex:has(#repo-title-component) { justify-content: space-between !important; flex-wrap: nowrap !important; }
+html[data-n19-repohead] [data-n19-repo-band] { padding: 20px 0 calc(var(--n19-tabs-height, 48px) + 16px) !important; margin: 0 0 24px !important; background: var(--n19-bg-2) !important; box-shadow: 0 0 0 100vmax var(--n19-bg-2), 0 1px 0 100vmax var(--n19-border) !important; clip-path: inset(0 -100vmax -1px) !important; }
+[data-n19-repo-band] > div { max-width: 980px !important; margin-inline: auto !important; padding: 0 !important; border: 0 !important; }
+[data-n19-repo-band] [class*="PageLayout-HeaderContent-"] > div:has(#repo-title-component) { padding: 0 !important; border: 0 !important; margin: 0 !important; }
+[data-n19-repo-band] :is(.d-md-flex, .d-flex):has(#repo-title-component) { justify-content: space-between !important; flex-wrap: wrap !important; }
+#repo-content-pjax-container div:has(> div > button[data-variant="primary"]):has(input[placeholder="Go to file" i]) { flex-wrap: wrap !important; row-gap: 8px !important; }
+#repo-content-pjax-container div:has(input[placeholder="Go to file" i]) > button[data-variant="primary"] { padding-inline: 10px !important; }
+body.logged-out header.GlobalNav > div:first-child { min-height: 0 !important; }
 #repo-title-component > div { justify-content: flex-start !important; font-size: 20px !important; }
 #repo-title-component img.avatar, #repo-title-component > div > img { display: none !important; }
 #repo-title-component [data-n19-book] { fill: var(--n19-text-2); margin-right: 8px; flex: none; }

@@ -1,5 +1,5 @@
 import { chromium, expect, test, type BrowserContext, type Page, type Worker } from '@playwright/test';
-import { mkdir } from 'node:fs/promises';
+import { mkdir, readFile } from 'node:fs/promises';
 import sharp from 'sharp';
 import { resolve } from 'node:path';
 
@@ -33,7 +33,13 @@ test.beforeEach(async ({}, info) => {
   worker = context.serviceWorkers()[0] ?? await context.waitForEvent('serviceworker'); extensionId = new URL(worker.url()).host;
   await expect.poll(() => worker.evaluate(async () => globalThis.chrome?.scripting ? (await chrome.scripting.getRegisteredContentScripts()).length : 0)).toBeGreaterThan(15);
 });
-test.afterEach(async () => { await context?.close(); expect(unexpected).toEqual([]); });
+test.afterEach(async ({}, info) => {
+  if (liveHeaders && info.status !== info.expectedStatus) {
+    await context?.pages().at(-1)?.screenshot({ path: info.outputPath('failure.png'), timeout: 3000 }).catch(() => {});
+  }
+  await context?.close();
+  expect(unexpected).toEqual([]);
+});
 
 const scripts = () => worker.evaluate(async () => (await chrome.scripting.getRegisteredContentScripts()).map(s => s.id).sort());
 const redirects = () => worker.evaluate(async () => (await chrome.declarativeNetRequest.getDynamicRules()).filter(r => r.action.redirect?.regexSubstitution).length);
@@ -518,3 +524,108 @@ test('a compiled :has() condition follows the page before it paints, and a wiped
   await page.evaluate(() => document.querySelector('#link')!.setAttribute('href', '/feed/downloads'));
   expect(await shown()).toBe('none');
 });
+const liveHeaders = process.env.NET19_LIVE_HEADERS === '1';
+
+async function headerPage(url: string, body: string, colorScheme: 'light' | 'dark') {
+  const page = await context.newPage();
+  if (liveHeaders) {
+    test.setTimeout(90000);
+    await context.unrouteAll();
+  } else {
+    await page.route(new URL(url).origin + '/**', route => route.fulfill({ contentType: 'text/html', body }));
+  }
+  await page.emulateMedia({ colorScheme });
+  await page.setViewportSize({ width: 1183, height: 800 });
+  const response = await page.goto(url, { waitUntil: 'domcontentloaded' });
+  expect(response?.ok()).toBe(true);
+  await expect(page.locator('html')).toHaveAttribute('data-net19-mode', colorScheme);
+  return page;
+}
+
+for (const mode of ['light', 'dark'] as const) {
+  test(`repository header keeps tabs below the title and actions in ${mode} mode`, async ({}, info) => {
+    const page = await headerPage('https://github.com/microsoft/vscode', `<!doctype html><html lang="en"><body style="margin:0">
+      <header class="GlobalNav"><div><div data-testid="top-nav-left"></div><div data-testid="top-nav-center"></div><div data-testid="top-nav-right"></div></div>
+      <nav aria-label="Repository" style="height:48px"><a href="/microsoft/vscode">Code</a></nav></header>
+      <main><header class="prc-PageLayout-Header-test"><div style="display:flex;justify-content:space-between;flex-wrap:wrap">
+      <div id="repo-title-component"><div><span><strong><a href="/microsoft/vscode">vscode</a></strong></span></div></div>
+      <div id="actions"><button>Watch</button><button>Fork</button><button>Star</button></div></div></header></main></body></html>`, mode);
+    const tabs = page.locator('header.GlobalNav nav[aria-label="Repository"]');
+    const title = page.locator('#repo-title-component');
+    await expect(title).toBeVisible();
+    await expect(tabs).toBeVisible();
+    for (const width of [1183, 1000, 1280]) {
+      await page.setViewportSize({ width, height: 800 });
+      if (!liveHeaders) await page.locator('#actions').evaluate((e, w) => { e.style.height = w === 1000 ? '84px' : '32px'; }, width);
+      await expect.poll(async () => {
+        const bottom = await title.evaluate(e => {
+          const controls = e.closest('header, [class*="PageLayout-Header-"]')?.querySelectorAll('a,button') ?? [];
+          return Math.max(e.getBoundingClientRect().bottom, ...Array.from(controls, el => el.getBoundingClientRect().bottom));
+        });
+        return (await tabs.boundingBox())!.y - bottom;
+      }).toBeGreaterThanOrEqual(8);
+      await tabs.getByRole('link', { name: 'Code', exact: true }).click({ trial: true });
+      if (liveHeaders) {
+        const clone = page.locator('button[data-variant="primary"]').filter({ hasText: 'Clone or download' }).first();
+        await expect(clone).toBeVisible();
+        await expect.poll(() => clone.evaluate(button => {
+          const row = button.parentElement!.parentElement!.getBoundingClientRect();
+          const r = button.getBoundingClientRect();
+          return r.right <= row.right + 1 && r.left >= row.left - 1;
+        })).toBe(true);
+        await page.screenshot({ path: info.outputPath(`repository-${width}.png`) });
+      }
+    }
+    if (!liveHeaders) {
+      const checks = await readFile('scripts/audit/page-checks.js', 'utf8');
+      const collisions = () => page.evaluate(`(() => { ${checks}; return net19Layout().collide.filter(c => c.detail.startsWith('navigation overlaps')); })()`);
+      expect(await collisions()).toEqual([]);
+      await tabs.evaluate(nav => {
+        const title = document.querySelector('#repo-title-component')!.getBoundingClientRect();
+        nav.style.setProperty('transform', `translate(${title.left - nav.querySelector('a')!.getBoundingClientRect().left}px, ${title.top - nav.getBoundingClientRect().bottom}px)`, 'important');
+      });
+      await expect.poll(collisions).not.toEqual([]);
+    }
+  });
+
+  test(`channel header shows the subscriber count and reaches live streams in ${mode} mode`, async ({}, info) => {
+    const page = await headerPage('https://www.youtube.com/@NASA/videos', `<!doctype html><html lang="en"><body>
+      <ytd-browse page-subtype="channels"><yt-page-header-view-model>
+      <div class="ytPageHeaderViewModelContent"><div class="ytPageHeaderViewModelVideoBannerSpacer" style="height:299px"></div>
+      <div class="ytPageHeaderViewModelHeadline" style="height:80px"><yt-content-metadata-view-model><div role="group"><span>@NASA</span>
+      <span role="text" aria-label="64.4 thousand subscribers, 244 videos">64.4K<span role="img"></span>244</span></div></yt-content-metadata-view-model>
+      <yt-flexible-actions-view-model><button aria-label="Subscribe" class="ytSpecButtonShapeNextHost"><span class="ytSpecButtonShapeNextButtonTextContent">Subscribe</span></button></yt-flexible-actions-view-model></div></div>
+      </yt-page-header-view-model><ytd-tabbed-page-header><yt-tab-group-shape>
+      <yt-tab-shape role="tab" tab-title="Videos" aria-selected="true">Videos</yt-tab-shape><yt-tab-shape role="tab" tab-title="Live">Live</yt-tab-shape>
+      </yt-tab-group-shape></ytd-tabbed-page-header><ytd-two-column-browse-results-renderer><ytd-rich-grid-renderer><div id="header"></div></ytd-rich-grid-renderer></ytd-two-column-browse-results-renderer></ytd-browse></body></html>`, mode);
+    const metadata = page.locator('yt-page-header-view-model yt-content-metadata-view-model');
+    const count = page.locator('yt-page-header-view-model .n19-count');
+    await expect(count).toBeVisible();
+    const videos = page.locator('yt-tab-shape[tab-title="Videos"]');
+    const uploads = page.locator('.n19-uploads-title');
+    await expect(videos).toBeVisible();
+    await expect(uploads).toBeVisible();
+    await expect.poll(async () => {
+      const [label, button, tab, menu] = await Promise.all([metadata, count, videos, uploads].map(el => el.boundingBox()));
+      return !!label && !!button && !!tab && !!menu && Math.max(label.y + label.height, button.y + button.height) <= tab.y && tab.y + tab.height <= menu.y;
+    }).toBe(true);
+    await expect(metadata).toHaveText(/^[\d.,]+[KMB]? subscribers?$/i, { useInnerText: true });
+    await expect(count).toHaveText((await metadata.innerText()).trim().split(/\s/)[0]);
+    if (!liveHeaders) {
+      await expect(count).toHaveText('64.4K');
+      await metadata.locator('[role=group]').evaluate(row => { row.innerHTML = '<span>100,051,807 subscribers</span><span>152 videos</span>'; });
+      await expect(count).toHaveText('100M');
+      await expect(metadata).toHaveText('100,051,807 subscribers', { useInnerText: true });
+    }
+    await page.locator('.n19-uploads-title').click();
+    const streams = page.getByRole('menuitemradio', { name: 'Live streams' });
+    await expect(streams).toBeVisible();
+    if (liveHeaders) await page.screenshot({ path: info.outputPath('channel.png') });
+    await streams.click();
+    await expect(page).toHaveURL(/\/@NASA\/streams(?:[?#]|$)/i);
+    if (liveHeaders) {
+      await expect(page.locator('.n19-uploads-title')).toHaveText('Live streams');
+      await expect(page.locator('ytd-rich-grid-renderer a[href*="/watch"]').first()).toBeVisible();
+    }
+  });
+}

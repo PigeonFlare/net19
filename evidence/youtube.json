@@ -109,6 +109,18 @@
       "url": "https://www.tubefilter.com/2022/10/28/youtube-channel-layout-short-long-form-live-streams/",
       "date": "2022-10-28",
       "shows": "YouTube splits channel videos, Shorts and live streams into separate tabs in October 2022: the LIVE channel tab did not exist in 2019"
+    },
+    {
+      "id": "s19",
+      "url": "https://support.google.com/youtube/thread/6543166?hl=en",
+      "date": "2019-05",
+      "shows": "YouTube announced compact public subscriber counts for channels with at least 1,000 subscribers. Use the published precision. The early channel layout is visible in s4."
+    },
+    {
+      "id": "s20",
+      "date": "2019-05-29",
+      "url": "https://www.tubefilter.com/2019/05/29/t-series-youtube-pewdiepie-100-million-subscribers/",
+      "shows": "T-Series displays 100,051,807 subscribers below its name and SUBSCRIBE 100M on the button. Videos and Playlists are separate tabs."
     }
   ],
   "features": [
@@ -205,7 +217,7 @@
       "note": "'Uploads PLAY ALL' and SORT BY menu"
     },
     {
-      "match": "^(Subscribe|Subscribed|Unsubscribe|Subscribe to .*|Unsubscribe from .*|Join|Current setting is .*notifications.*|Notification setting.*|Customize channel|Manage videos)$",
+      "match": "^(Subscribe|Subscribed|Unsubscribe|Subscribe to .*|Unsubscribe from .*|Join|Join this channel|Current setting is .*notifications.*|Notification setting.*|Customize channel|Manage videos)$",
       "in2019": true,
       "evidence": [
         "s1",
@@ -636,6 +648,22 @@
       "pages": [
         "channel"
       ]
+    },
+    {
+      "match": "^[\\d.,]+\\s?[KMB]? subscribers?$",
+      "in2019": true,
+      "required": true,
+      "within": "yt-page-header-view-model",
+      "pages": [
+        "channel",
+        "creator"
+      ],
+      "evidence": [
+        "s4",
+        "s19",
+        "s20"
+      ],
+      "note": "The channel name has a labelled subscriber count beneath it. Only display digits supplied by YouTube."
     }
   ]
 }

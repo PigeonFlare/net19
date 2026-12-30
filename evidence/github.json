@@ -55,6 +55,24 @@
       "url": "https://github.blog/2019-11-13-universe-day-one/",
       "date": "2019-11-13",
       "shows": "2019 UI screenshots: code search results, navigation popovers, team review settings, blue selected menu items"
+    },
+    {
+      "id": "s10",
+      "url": "https://www.inf.puc-rio.br/~inf1301/docs/2019_1/aula_17.pdf#page=62",
+      "date": "2019-04",
+      "shows": "Repository title, Watch, Star and Fork share a row above the Code through Settings tabs. The branch selector is below the tabs."
+    },
+    {
+      "id": "s11",
+      "url": "https://www.cs.cornell.edu/courses/cs2112/2019fa/labs/lab04/lab04.pdf#page=10",
+      "date": "2019-09",
+      "shows": "Signed-in repository header with actions beside the name and Code through Settings on a separate line."
+    },
+    {
+      "id": "s12",
+      "url": "https://rladies.org/meetup-presentations_lancaster/2019-05-01-launch/ten-steps-to-tidyverse-contributor/Ten_Steps_to_Becoming_a_Tidyverse_Contributor.pdf#page=24",
+      "date": "2019-05-01",
+      "shows": "The Fork action sits above repository navigation."
     }
   ],
   "features": [
@@ -67,7 +85,7 @@
       "action": "hidden (github.css, data-n19-later from github.js)"
     },
     {
-      "match": "^(banner area|header area|Header|Global|Site|nav area|main area|section area|article area|contentinfo area|Repository|Repository files|Pagination|Events|Sign up for GitHub|Built for developers|Millions of developers and businesses call GitHub home|GitHub customers|All issues|Actions)$",
+      "match": "^(banner area|header area|Header|Global|Global navigation menu|Site|nav area|main area|section area|article area|contentinfo area|Repository|Repository files|Pagination|Events|Sign up for GitHub|Built for developers|Millions of developers and businesses call GitHub home|GitHub customers|All issues|Actions)$",
       "in2019": true,
       "evidence": [
         "s1",
@@ -100,12 +118,15 @@
       "note": "footer links present in 2019 (Docs is the 2019 Help link; Manage cookies / Do not share my personal information are the later names of the legal footer slot beside Terms and Privacy; GitHub on X is GitHub on Twitter)"
     },
     {
-      "match": "^(Code|Issues( [\\d,.k]+)?|Pull requests( [\\d,.k]+)?|Projects( \\d+)?|Wiki|Security( \\d+)?|Insights|Watch.*|Star.*|Fork.*|Notifications|react|facebook|react\\.dev|https?://.+|Readme|MIT license|[\\d,.k]+ (Branches|Tags|Commits|stars|watching|forks)|main branch|Switch branches or tags|Go to file|Find file|Clone or download|Commit [0-9a-f]{7}|commits by .+|View all commits by .+|History|Raw|Blame|Copy path|README(\\.md)?|Branches|Tags)$",
+      "match": "^(Code|Issues( [\\d,.k]+)?|Pull requests( [\\d,.k]+)?|Projects( \\d+)?|Wiki|Security( \\d+)?|Insights|Watch.*|Star.*|Fork.*|You must be signed in to fork a repository|Notifications|react|facebook|react\\.dev|https?://.+|Readme|MIT license|[\\d,.k]+ (Branches|Tags|Commits|stars|watching|forks)|main branch|[0-9a-f]{7,40} branch|Switch branches or tags|Go to file|Find file|Clone or download|Commit [0-9a-f]{7}|commits by .+|View all commits by .+|History|Raw|Blame|Copy path|README(\\.md)?|Branches|Tags)$",
       "in2019": true,
       "evidence": [
         "s4",
         "s5",
-        "s8"
+        "s8",
+        "s10",
+        "s11",
+        "s12"
       ],
       "note": "repo header, tabs, about, numbers, branch/Find file/Clone or download row, latest commit bar, file actions (Go to file is 2019's Find file)"
     },
@@ -232,7 +253,7 @@
       "note": "required: repo tabs"
     },
     {
-      "match": "^(Watch.*|Notifications)$",
+      "match": "^(Watch.*|You must be signed in to change notification settings|Notifications)$",
       "in2019": true,
       "required": true,
       "pages": [
@@ -258,7 +279,7 @@
       "note": "required: Star"
     },
     {
-      "match": "^(Fork.*)$",
+      "match": "^(Fork.*|You must be signed in to fork a repository)$",
       "in2019": true,
       "required": true,
       "pages": [

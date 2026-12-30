@@ -131,18 +131,37 @@ globalThis.net19Theme = (() => {
       if (Number.isFinite(count)) setText(text, count.toLocaleString(document.documentElement.lang || undefined));
     }
   };
+  const shortCount = count => {
+    const n = Number(count.replaceAll(',', ''));
+    return n >= 1000 ? new Intl.NumberFormat('en', { notation: 'compact', maximumSignificantDigits: 3, roundingMode: 'trunc' }).format(n) : count;
+  };
   const channelHeader = header => {
-    const rows = [...header.querySelectorAll('yt-content-metadata-view-model .ytContentMetadataViewModelMetadataRow')];
     let count = '';
-    for (const row of rows) {
-      for (const part of row.querySelectorAll(':scope > span, :scope > a, :scope > .ytContentMetadataViewModelMetadataText')) {
+    for (const row of header.querySelectorAll('yt-content-metadata-view-model [role="group"], .ytContentMetadataViewModelMetadataRow')) {
+      let caption = '';
+      for (const part of row.querySelectorAll(':scope > :is(span, a, .ytContentMetadataViewModelMetadataText):not(.n19-subscribers)')) {
         const text = part.textContent.trim();
-        const kind = /^@/.test(text) ? 'handle' : /subscribers?$/i.test(text) ? 'subscribers' : /videos?$/i.test(text) ? 'videos' : '';
-        if (kind && part.getAttribute('data-n19-part') !== kind) part.setAttribute('data-n19-part', kind);
-        if (kind === 'subscribers') count = (COUNT.exec(text) || [])[1] || '';
+        const full = COUNT.exec(text);
+        const label = part.getAttribute('aria-label') || '';
+        const combined = english() && /^([\d.,]+(?:\s?[KMB])?)\s*$/i.exec(part.firstChild?.nodeType === 3 ? part.firstChild.data.trim() : '');
+        const unit = combined && /^[\d.,]+(?:\s*(?:thousand|million|billion|[KMB]))?\s+(subscribers?)\b/i.exec(label);
+        let kind = '';
+        if (unit) {
+          count = combined[1];
+          caption = count + ' ' + unit[1];
+          kind = 'combined';
+        } else if (full) {
+          count = full[1];
+          kind = 'subscribers';
+        } else if (text.startsWith('@')) kind = 'handle';
+        else if (/videos?$/i.test(text)) kind = 'videos';
+        if (kind && part.dataset.n19Part !== kind) part.dataset.n19Part = kind;
+        else if (!kind && part.dataset.n19Part) delete part.dataset.n19Part;
       }
+      if (caption) setText(own(row, 'n19-subscribers', 'span'), caption);
+      else row.querySelector(':scope > .n19-subscribers')?.remove();
     }
-    countInButton(header.querySelector('yt-flexible-actions-view-model'), count);
+    countInButton(header.querySelector('yt-flexible-actions-view-model'), shortCount(count));
   };
   const TAB_NAMES = { posts: 'Community' };
   const tabs = browse => {
@@ -185,7 +204,8 @@ globalThis.net19Theme = (() => {
   const SORTS = { latest: 'Date added (newest)', popular: 'Most popular', oldest: 'Date added (oldest)' };
   const uploads = browse => {
     const grid = browse.querySelector('ytd-two-column-browse-results-renderer ytd-rich-grid-renderer');
-    const selected = (browse.querySelector('yt-tab-shape[aria-selected="true"]')?.getAttribute('tab-title') || '').toLowerCase();
+    const group = browse.querySelector('ytd-tabbed-page-header yt-tab-group-shape');
+    const selected = (group?.querySelector('yt-tab-shape[aria-selected="true"]')?.getAttribute('tab-title') || '').toLowerCase();
     const bar = grid?.querySelector(':scope > #header');
     const existing = grid?.querySelector(':scope > .n19-uploads');
     if (!grid || !KINDS[selected]) { existing?.remove(); return; }
@@ -205,20 +225,21 @@ globalThis.net19Theme = (() => {
       kindMenu.setAttribute('role', 'menu');
       kindMenu.hidden = true;
       kindMenu.append(...Object.entries(KINDS).map(([tab, label]) => {
-        const item = document.createElement('button');
-        item.type = 'button';
+        const item = document.createElement('a');
         item.setAttribute('role', 'menuitemradio');
         item.dataset.tab = tab;
         item.textContent = globalThis.net19Say?.(label) ?? label;
-        item.addEventListener('click', () => {
-          kindMenu.hidden = true;
-          const target = browse.querySelector(`ytd-tabbed-page-header yt-tab-shape[tab-title="${tab}" i]`);
-          if (target) target.click(); else location.assign(`${channelPath()}/${KIND_PATHS[tab]}`);
-        });
         return item;
       }));
-      kindToggle.addEventListener('click', () => { if (!kindToggle.classList.contains('n19-single')) kindMenu.hidden = !kindMenu.hidden; });
-      document.addEventListener('click', event => { if (!title.contains(event.target)) kindMenu.hidden = true; }, true);
+      const show = open => {
+        kindMenu.hidden = !open;
+        kindToggle.setAttribute('aria-expanded', String(open));
+      };
+      kindToggle.addEventListener('click', () => show(kindMenu.hidden));
+      title.addEventListener('keydown', event => {
+        if (event.key === 'Escape') { show(false); kindToggle.focus(); }
+      });
+      title.addEventListener('focusout', event => { if (!title.contains(event.relatedTarget)) show(false); });
       title.append(kindToggle, kindMenu);
       const play = document.createElement('a');
       play.className = 'n19-play-all';
@@ -235,23 +256,36 @@ globalThis.net19Theme = (() => {
       menu.setAttribute('role', 'menu');
       menu.hidden = true;
       toggle.addEventListener('click', () => { menu.hidden = !menu.hidden; });
-      document.addEventListener('click', event => { if (!sort.contains(event.target)) menu.hidden = true; }, true);
+      sort.addEventListener('focusout', event => { if (!sort.contains(event.relatedTarget)) menu.hidden = true; });
       sort.append(toggle, menu);
       box.append(title, play, spacer, sort);
       if (bar) bar.after(box); else grid.prepend(box);
     }
     const kindToggle = box.querySelector('.n19-uploads-title');
     setText(kindToggle.firstChild, globalThis.net19Say?.(KINDS[selected]) ?? KINDS[selected]);
-    const hasLive = !!browse.querySelector('ytd-tabbed-page-header yt-tab-shape[tab-title="Live" i]');
-    kindToggle.classList.toggle('n19-single', !hasLive);
-    for (const item of box.querySelectorAll('.n19-kind-menu > button')) item.setAttribute('aria-checked', String(item.dataset.tab === selected));
+    const available = Object.keys(KINDS).filter(tab => group.querySelector(`yt-tab-shape[tab-title="${tab}" i]`));
+    const single = available.length < 2;
+    kindToggle.classList.toggle('n19-single', single);
+    kindToggle.disabled = single;
+    const menuKinds = box.querySelector('.n19-kind-menu');
+    if (single && !menuKinds.hidden) menuKinds.hidden = true;
+    kindToggle.setAttribute('aria-expanded', String(!menuKinds.hidden));
+    for (const item of menuKinds.children) {
+      const tab = item.dataset.tab;
+      const href = channelPath() + '/' + KIND_PATHS[tab];
+      if (item.getAttribute('href') !== href) item.setAttribute('href', href);
+      item.setAttribute('aria-checked', String(tab === selected));
+    }
     const id = (document.querySelector('link[rel="canonical"]')?.href || '').match(/\/channel\/UC([\w-]{22})/) || (document.querySelector('link[type="application/rss+xml"]')?.href || '').match(/channel_id=UC([\w-]{22})/);
     const play = box.querySelector('.n19-play-all');
-    if (selected !== 'videos') play.hidden = true;
-    else if (id) { const href = `/playlist?list=UU${id[1]}`; if (play.getAttribute('href') !== href) play.setAttribute('href', href); play.hidden = false; } else play.hidden = true;
+    play.toggleAttribute('hidden', selected !== 'videos' || !id);
+    if (!play.hidden) {
+      const href = `/playlist?list=UU${id[1]}`;
+      if (play.getAttribute('href') !== href) play.setAttribute('href', href);
+    }
     const menu = box.querySelector('.n19-sort-menu');
     const sort = box.querySelector('.n19-sort');
-    sort.hidden = !chips.length;
+    sort.toggleAttribute('hidden', !chips.length);
     const labels = chips.map(chip => (chip.textContent || '').trim());
     if (menu.dataset.labels !== labels.join('|')) {
       menu.dataset.labels = labels.join('|');
@@ -408,6 +442,18 @@ globalThis.net19Theme = (() => {
   const LIBRARY = /^\s*You\s*$/;
   const guide = () => {
     if (!english()) return;
+    const rail = document.querySelector('ytd-mini-guide-renderer #items');
+    const library = rail?.querySelector('.n19-library');
+    const subscriptions = rail?.querySelector('a[href="/feed/subscriptions"]')?.closest('ytd-mini-guide-entry-renderer');
+    if (!subscriptions || rail.querySelector('ytd-mini-guide-entry-renderer a:is([href="/feed/you"], [href="/feed/library"])')) library?.remove();
+    else if (!library) {
+      const link = document.createElement('a');
+      link.className = 'n19-library';
+      link.href = '/feed/library';
+      link.textContent = net19.say('Library') ?? 'Library';
+      link.prepend(icon('M4 6H2v16h16v-2H4V6zm18-4H6v16h16V2zm-2 14H8V4h12v12zm-8-2 6-4-6-4z'));
+      subscriptions.after(link);
+    }
     for (const title of document.querySelectorAll('ytd-mini-guide-entry-renderer .title, ytd-guide-entry-renderer #endpoint .title, ytd-guide-section-renderer #guide-section-title')) {
       if (LIBRARY.test(title.textContent || '') && !title.querySelector('*')) title.textContent = 'Library';
       else if (/^\s*Explore\s*$/.test(title.textContent || '') && !title.querySelector('*') && title.matches('#guide-section-title')) title.textContent = 'Best of YouTube';
