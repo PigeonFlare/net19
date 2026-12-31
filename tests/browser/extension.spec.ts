@@ -538,6 +538,30 @@ test('localized popup errors fit at toolbar width', async () => {
   }
 });
 
+test('YouTube can update views and upload ages when it reuses a video card', async () => {
+  const page = await open('https://www.youtube.com/results?search_query=videos');
+  await expect(page.locator('html')).toHaveAttribute('data-n19-yt', 'www');
+  const update = await page.evaluateHandle(() => {
+    document.documentElement.lang = 'en';
+    const results = document.createElement('ytd-search');
+    results.innerHTML = `<ytd-video-renderer><ytd-video-meta-block><div id="metadata-line">
+      <span>90M</span><span>7y ago</span>
+    </div></ytd-video-meta-block></ytd-video-renderer>
+    <yt-content-metadata-view-model><div class="ytContentMetadataViewModelMetadataRow">
+      <span><span>5.7M</span></span><span><span>12y ago</span></span>
+    </div></yt-content-metadata-view-model>`;
+    const nodes = [...results.querySelectorAll('span:not(:has(span))')].map(span => span.firstChild!);
+    document.body.append(results);
+    return (values: string[]) => nodes.forEach((node, i) => { node.nodeValue = values[i]; });
+  });
+  const labels = page.locator('ytd-search span:not(:has(span)):not(.n19-sep)');
+  await expect(labels).toHaveText(['90M views', '7 years ago', '5.7M views', '12 years ago']);
+  await update.evaluate(write => write(['22K', '13h ago', '332K', '1y ago']));
+  await expect(labels).toHaveText(['22K views', '13 hours ago', '332K views', '1 year ago']);
+  await update.evaluate(write => write(['94K', '10mo ago', '1', '1m ago']));
+  await expect(labels).toHaveText(['94K views', '10 months ago', '1 view', '1 minute ago']);
+});
+
 test('a compiled :has() condition follows the page before it paints, and a wiped marker comes back', async () => {
   const page = await open('https://www.youtube.com/');
   await expect(page.locator('html')).toHaveAttribute('data-n19-yt', 'www');

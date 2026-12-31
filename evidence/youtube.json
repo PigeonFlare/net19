@@ -309,7 +309,7 @@
       "note": "Up next and recommendation shelves; the signed-out empty-feed message is YouTube's empty-state (ytd-background-promo-renderer in s11), restyled as a plain centered 2019 empty state"
     },
     {
-      "match": "^(\\d{1,3}:)?\\d{1,3}:\\d{2}(New)?( \\d{1,2}(:\\d{1,2}){1,2} Now playing)?$",
+      "match": "^((?:\\d{1,3}:)?\\d{1,3}:\\d{2})(New)?(?:\\1Now playing| \\d{1,2}(:\\d{1,2}){1,2} Now playing)?$",
       "in2019": true,
       "evidence": [
         "s1",

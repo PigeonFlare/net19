@@ -344,8 +344,8 @@ globalThis.net19Theme = (() => {
         const leaf = part.firstElementChild || part;
         if (leaf.firstElementChild) return;
         const text = texts[i];
-        const next = spelled(text) || (VIEWS.test(text) ? `${text} views` : null);
-        if (next && leaf.textContent !== next) leaf.textContent = next;
+        const next = spelled(text) || (VIEWS.test(text) ? `${text} ${text === '1' ? 'view' : 'views'}` : null);
+        if (next) net19.rename(leaf, text, next);
       });
       const more = parts.find((part, i) => i > 0 && /^and \S/i.test(part.textContent.trim()));
       if (more) {

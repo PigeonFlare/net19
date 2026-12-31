@@ -60,7 +60,7 @@ function collectFeatures(scopes = []) {
     } catch { return false; }
   };
   const itemName = item => `repeated ${item.tagName.toLowerCase()}${item.getAttribute('role') ? ' role=' + item.getAttribute('role') : ''}`;
-  const region = el => el.closest('header, nav, aside, footer, yt-page-header-view-model, [role=banner], [role=navigation], [role=complementary], [role=contentinfo], [role=toolbar], [role=tablist], [role=menubar]');
+  const region = el => el.closest('header, nav, aside, footer, yt-page-header-view-model, ytd-search-header-renderer, [role=banner], [role=navigation], [role=complementary], [role=contentinfo], [role=toolbar], [role=tablist], [role=menubar]');
   for (const el of document.querySelectorAll(SECTION)) {
     if (!shown(el)) continue;
     const r = el.getBoundingClientRect();
