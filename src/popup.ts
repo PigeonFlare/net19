@@ -1,7 +1,4 @@
-import { type Settings } from './settings';
-import { siteKey, themeCover, themeFor, themePaused, type HandmadeTheme } from './themes';
-
-type State = { settings: Settings };
+import type { PopupState, Settings } from './settings';
 
 async function send<T>(type: string, extra: object = {}): Promise<T> {
   const response = await chrome.runtime.sendMessage({ type, ...extra });
@@ -15,17 +12,17 @@ const error = document.getElementById('error')!;
 const power = document.getElementById('power') as HTMLInputElement;
 const siteSwitch = document.getElementById('site-switch') as HTMLInputElement;
 let settings: Settings;
-let theme: HandmadeTheme | undefined;
-let site = '';
+let site: PopupState['site'];
 let tabId: number | undefined;
 
+const siteEnabled = (config: Settings) => !!site && !site.blocked.some(h => config.disabledHosts.includes(h)) && !config.pausedSites.includes(site.key);
 function paint(): void {
   power.disabled = false;
   power.checked = settings.enabled;
-  siteSwitch.checked = !!theme && !themePaused(theme, settings.disabledHosts) && !settings.pausedSites.includes(site);
+  siteSwitch.checked = siteEnabled(settings);
   siteSwitch.disabled = !settings.enabled;
 }
-const themedHere = (config: Settings) => !!theme && config.enabled && !themePaused(theme, config.disabledHosts) && !config.pausedSites.includes(site);
+const themedHere = (config: Settings) => config.enabled && siteEnabled(config);
 async function save(patch: Partial<Settings>): Promise<void> {
   const before = themedHere(settings);
   power.disabled = siteSwitch.disabled = true;
@@ -49,11 +46,11 @@ async function save(patch: Partial<Settings>): Promise<void> {
 }
 power.addEventListener('change', () => { void save({ enabled: power.checked }); });
 siteSwitch.addEventListener('change', () => {
-  if (!theme) return;
-  const current = theme;
-  const pausedSites = settings.pausedSites.filter(s => s !== site);
-  if (!siteSwitch.checked) pausedSites.push(site);
-  void save({ disabledHosts: settings.disabledHosts.filter(host => !themePaused(current, [host])), pausedSites });
+  if (!site) return;
+  const { key, blocked } = site;
+  const pausedSites = settings.pausedSites.filter(s => s !== key);
+  if (!siteSwitch.checked) pausedSites.push(key);
+  void save({ disabledHosts: settings.disabledHosts.filter(host => !blocked.includes(host)), pausedSites });
 });
 
 const isWeb = (tab?: chrome.tabs.Tab) => !!tab?.url && /^https?:/.test(tab.url);
@@ -69,17 +66,16 @@ async function siteTab(): Promise<chrome.tabs.Tab | undefined> {
 }
 
 void (async () => {
-  const [state, tab] = await Promise.all([send<State>('STATE'), siteTab().catch(() => undefined)]);
-  settings = state.settings;
+  const tab = await siteTab().catch(() => undefined);
   let host = '';
-  try { if (tab?.url && !tab.incognito && /^https?:$/.test(new URL(tab.url).protocol)) host = new URL(tab.url).hostname; } catch { }
-  theme = host ? themeFor(host) : undefined;
-  if (theme && !themeCover(theme, host)) theme = undefined;
-  if (theme) {
-    site = siteKey(host);
+  if (tab?.url && !tab.incognito && isWeb(tab)) {
+    try { host = new URL(tab.url).hostname; } catch { }
+  }
+  ({ settings, site } = await send<PopupState>('STATE', { host }));
+  if (site) {
     tabId = tab?.id;
-    document.getElementById('site')!.textContent = site;
-    siteSwitch.setAttribute('aria-label', theme.name);
+    document.getElementById('site')!.textContent = site.key;
+    siteSwitch.setAttribute('aria-label', site.name);
     document.getElementById('site-row')!.hidden = false;
   }
   paint();

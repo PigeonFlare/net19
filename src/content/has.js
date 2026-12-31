@@ -1,3 +1,4 @@
+import { subtreeRoots } from './subtrees.js';
 (() => {
   const listed = globalThis.net19Has;
   if (!listed?.length || globalThis.net19HasStarted) return;
@@ -25,6 +26,7 @@
   };
   const write = (el, tokens, owned = known) => {
     const current = el.getAttribute(MARK);
+    if (!current && !tokens.length) return;
     const had = current ? current.split(/\s+/).filter(Boolean) : [];
     const next = [...had.filter(token => !owned.has(token)), ...tokens];
     if (had.length === next.length && had.every(token => next.includes(token))) return;
@@ -77,11 +79,7 @@
         for (const node of record.addedNodes) if (node.nodeType === 1) (node.firstElementChild ? scopes.add(node) : dirty.add(node));
       }
     }
-    const roots = [...scopes].filter(root => {
-      if (!root.isConnected) return false;
-      for (let above = root.parentElement; above; above = above.parentElement) if (scopes.has(above)) return false;
-      return true;
-    });
+    const roots = subtreeRoots(scopes);
     if (roots.length > MAX_ROOTS) settleWithin(document.documentElement, seen);
     else for (const root of roots) settleWithin(root, seen);
     for (const el of dirty) settle(el, seen);
@@ -108,8 +106,8 @@
   };
   observer = new MutationObserver(records => {
     if (!whole) {
-      pending.push(...records);
-      if (pending.length > MAX_PENDING) { pending = []; whole = true; }
+      if (pending.length + records.length > MAX_PENDING) { pending = []; whole = true; }
+      else pending.push(...records);
     }
     schedule();
   });

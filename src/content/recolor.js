@@ -1,3 +1,4 @@
+import { subtreeRoots } from './subtrees.js';
 import { rgba } from './color.js';
 
 const lin = c => ((c /= 255) <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4);
@@ -161,12 +162,11 @@ export function createRecolor(theme) {
     return out;
   };
 
-  let pseudoSelector = null, pseudoOpaque = false;
   const PSEUDO = /::?(?:before|after)\b/gi;
   const COLORED = /background|border|color|outline|fill|stroke|box-shadow/i;
   const scanPseudo = () => {
     const found = new Set();
-    pseudoOpaque = false;
+    const probe = document.createDocumentFragment();
     const visit = rules => {
       for (const rule of rules) {
         if (rule.cssRules?.length && !rule.selectorText) { visit(rule.cssRules); continue; }
@@ -176,17 +176,16 @@ export function createRecolor(theme) {
         if (!COLORED.test(rule.style?.cssText || '')) continue;
         for (const part of text.split(',')) if (/::?(?:before|after)\b/i.test(part)) {
           const base = part.replace(PSEUDO, '').trim() || '*';
-          try { document.createDocumentFragment().querySelector(base); found.add(base); } catch { }
+          try { if (!found.has(base)) { probe.querySelector(base); found.add(base); } } catch { }
         }
       }
     };
-    for (const scope of [document, ...[...roots].filter(r => r !== document)]) {
+    for (const scope of roots) {
       for (const list of [scope.styleSheets || [], scope.adoptedStyleSheets || []]) for (const sheetItem of list) {
         if (sheetItem === sheet) continue;
-        try { visit(sheetItem.cssRules); } catch { pseudoOpaque = true; }
+        try { visit(sheetItem.cssRules); } catch { }
       }
     }
-    pseudoSelector = found.size ? [...found].join(',') : '';
     pseudoIndex = new Map();
     const loose = [];
     for (const base of found) {
@@ -201,16 +200,15 @@ export function createRecolor(theme) {
     for (const [key, list] of pseudoIndex) pseudoIndex.set(key, list.join(','));
     pseudoLoose = loose.join(',');
   };
-  let pseudoIndex = new Map(), pseudoLoose = '';
+  let pseudoIndex = null, pseudoLoose = '';
+  const matchesPseudo = (el, key) => { const list = pseudoIndex.get(key); return list && el.matches(list); };
   const decorated = el => {
-    if (pseudoSelector === null) scanPseudo();
-    if (!pseudoSelector) return false;
+    if (!pseudoIndex) scanPseudo();
+    if (!pseudoIndex.size && !pseudoLoose) return false;
     try {
       if (pseudoLoose && el.matches(pseudoLoose)) return true;
-      const keys = [el.localName];
-      if (el.id) keys.push('#' + el.id);
-      for (const c of el.classList) keys.push('.' + c);
-      for (const key of keys) { const list = pseudoIndex.get(key); if (list && el.matches(list)) return true; }
+      if (matchesPseudo(el, el.localName) || el.id && matchesPseudo(el, '#' + el.id)) return true;
+      for (const c of el.classList) if (matchesPseudo(el, '.' + c)) return true;
     } catch { }
     return false;
   };
@@ -282,29 +280,23 @@ export function createRecolor(theme) {
     });
   };
 
-  let queue = new Set(), shallow = new Set(), below = new Set(), full = false, frame = 0;
-  const all = start => {
-    if (!start.querySelectorAll) return [];
-    const out = start.nodeType === 1 ? [start] : [];
-    const walk = scope => {
-      for (const el of scope.querySelectorAll('*')) {
-        out.push(el);
-        const shadow = shadowOf(el);
-        if (shadow) { adopt(shadow); walk(shadow); }
-      }
-    };
-    if (start.nodeType === 1) { const shadow = shadowOf(start); if (shadow) { adopt(shadow); walk(shadow); } }
-    walk(start);
-    return out;
-  };
-  let work = [], urgent = [], urgentSet = new Set(), workSet = new Set(), glyphWork = [], textureWork = [], pictureWork = [], first = true;
+  const queue = new Set(), shallow = new Set(), below = new Set();
+  const work = new Set(), urgent = new Set();
+  let full = false, frame = 0, first = true;
+  let glyphWork = [], textureWork = [], pictureWork = [];
   let exact = new WeakSet(), partsOf = new WeakMap();
-  const enqueue = (el, precise, soon = precise) => {
-    if (precise) exact.add(el);
-    if (soon) { if (!urgentSet.has(el)) { urgentSet.add(el); urgent.push(el); } } else if (!workSet.has(el)) { workSet.add(el); work.push(el); }
+  const walk = (scope, visit) => {
+    const inspect = el => {
+      visit(el);
+      const shadow = shadowOf(el);
+      if (shadow) { adopt(shadow); walk(shadow, visit); }
+    };
+    if (scope.nodeType === 1) inspect(scope);
+    for (const el of scope.querySelectorAll('*')) inspect(el);
   };
   const merge = (old, next) => {
-    if (!old) return next;
+    if (!old?.length) return next;
+    if (!next.length) return old;
     const out = new Map(old.map(([pseudo, list]) => [pseudo, new Map(list)]));
     for (const [pseudo, list] of next) { const m = out.get(pseudo) || new Map(); for (const [p, v] of list) m.set(p, v); out.set(pseudo, m); }
     return [...out].map(([pseudo, m]) => [pseudo, [...m]]).filter(([, list]) => list.length);
@@ -312,7 +304,6 @@ export function createRecolor(theme) {
   const keepSel = ['[data-net19-keep]', theme.keep].filter(Boolean).join(','), reflipSel = theme.reflip || '';
   const kept = el => { try { return !!el.closest(keepSel) && !(reflipSel && el.closest(reflipSel)); } catch { return false; } };
   const read = el => {
-    if (!el.isConnected) return null;
     if (kept(el)) return [];
     if (el.tagName === 'IMG') { glyphWork.push([el, el.currentSrc || el.src]); pictureWork.push(el); return measure(el); }
     if (el.tagName === 'VIDEO' || el.tagName === 'PICTURE') pictureWork.push(el);
@@ -327,12 +318,16 @@ export function createRecolor(theme) {
     return measure(el, cs);
   };
   const settle = (list, size) => {
-    const slice = [...new Set(list.splice(0, size))];
-    for (const el of slice) { workSet.delete(el); urgentSet.delete(el); }
-    const careful = slice.filter(el => el.nodeType === 1 && exact.has(el));
+    const slice = [], careful = [];
+    for (const el of list) {
+      list.delete(el);
+      if (!el.isConnected) continue;
+      slice.push(el);
+      if (exact.has(el)) careful.push(el);
+      if (slice.length === size) break;
+    }
     for (const el of careful) el.setAttribute(READING, '');
-    const stale = careful.filter(el => decided.get(el));
-    for (const el of stale) el.removeAttribute(ATTR);
+    for (const el of careful) if (decided.get(el)) el.removeAttribute(ATTR);
     const results = slice.map(el => {
       const precise = exact.has(el) || !decided.get(el);
       exact.delete(el);
@@ -351,12 +346,7 @@ export function createRecolor(theme) {
     for (const el of careful) if (el.isConnected) getComputedStyle(el).color;
     for (const el of careful) el.removeAttribute(READING);
   };
-  const nearFirst = list => {
-    const near = [], far = [];
-    for (const el of list) (el.nodeType === 1 && el.isConnected && inView(el) ? near : far).push(el);
-    return [near, far];
-  };
-  let idle = 0;
+  let idle = 0, mediaIdle = 0;
   const later = globalThis.requestIdleCallback || (fn => setTimeout(() => fn({ timeRemaining: () => 8, didTimeout: true }), 50));
   const unlater = globalThis.cancelIdleCallback || clearTimeout;
   const background = deadline => {
@@ -364,63 +354,87 @@ export function createRecolor(theme) {
     if (!target) return;
     tints = new WeakMap();
     const started = performance.now(), spare = () => performance.now() - started < 8 && (deadline.didTimeout || deadline.timeRemaining() > 2);
-    while (work.length && spare()) settle(work, 60);
+    while (work.size && spare()) settle(work, 60);
     judgeNow();
-    if (work.length && !idle) idle = later(background, { timeout: 800 });
+    if (work.size && !idle) idle = later(background, { timeout: 800 });
   };
   const process = () => {
     const started = performance.now();
     frame = 0;
     tints = new WeakMap();
     if (!target) return;
-    const carried = urgent.length;
-    if (full) { full = false; pseudoSelector = null; for (const el of all(root)) enqueue(el, false); }
-    const settled = work.length;
-    for (const n of queue) for (const el of all(n)) enqueue(el, !!decided.get(el), true);
-    for (const el of shallow) enqueue(el, true);
-    for (const n of below) for (const el of n.getElementsByTagName('*')) enqueue(el, false);
-    queue = new Set(); shallow = new Set(); below = new Set();
-    const arriving = veil || document.readyState === 'loading';
-    const eager = first || arriving;
+    const eager = first || veil || document.readyState === 'loading';
+    if (first && full && document.body) queue.clear();
     first = false;
-    let near = 0;
+    const visible = new Set();
+    const prioritize = el => {
+      work.delete(el);
+      if (!eager && document.body && inView(el)) { urgent.delete(el); visible.add(el); }
+      else urgent.add(el);
+    };
+    const inserted = el => {
+      if (decided.get(el)) exact.add(el);
+      prioritize(el);
+    };
+    for (const node of subtreeRoots(queue)) walk(node, inserted);
+    for (const el of shallow) {
+      if (!el.isConnected) continue;
+      exact.add(el);
+      if (!visible.has(el) && !urgent.has(el)) prioritize(el);
+    }
+    if (full) {
+      pseudoIndex = null;
+      walk(root, el => { if (!urgent.has(el) && !visible.has(el)) work.add(el); });
+      full = false;
+    } else {
+      for (const node of subtreeRoots(below)) {
+        if (queue.has(node)) continue;
+        for (const el of node.querySelectorAll('*')) {
+          if (urgent.has(el) || visible.has(el) || work.has(el)) continue;
+          if (!eager && document.body && inView(el)) visible.add(el);
+          else work.add(el);
+        }
+      }
+    }
+    queue.clear(); shallow.clear(); below.clear();
     if (document.body && eager) {
-      const [nearUrgent, farUrgent] = nearFirst(urgent), [nearWork, farWork] = nearFirst(work);
-      urgent = [...nearUrgent, ...nearWork]; work = [...farUrgent, ...farWork];
-      for (const el of nearWork) { workSet.delete(el); urgentSet.add(el); }
-      for (const el of farUrgent) { urgentSet.delete(el); workSet.add(el); }
-    } else if (document.body && !eager) {
-      const [nearUrgent, farUrgent] = nearFirst(urgent.splice(carried)), [nearWork, farWork] = nearFirst(work.splice(settled));
-      for (const el of nearWork) { workSet.delete(el); urgentSet.add(el); }
-      work.push(...farWork);
-      near = nearUrgent.length + nearWork.length;
-      urgent = [...nearUrgent, ...nearWork, ...urgent, ...farUrgent];
+      for (const el of work) {
+        if (!el.isConnected) work.delete(el);
+        else if (inView(el)) { work.delete(el); visible.add(el); }
+      }
+      for (const el of urgent) {
+        if (!el.isConnected) continue;
+        if (inView(el)) visible.add(el);
+        else work.add(el);
+      }
+      urgent.clear();
     }
     const budget = eager ? 250 : 10;
-    let done = 0;
     const settling = performance.now();
-    const within = () => done < near ? performance.now() - settling < 50 : performance.now() - started < budget;
-    while (urgent.length && within()) { const size = done < near ? Math.min(200, near - done) : 100; settle(urgent, size); done += size; }
-    while (eager && work.length && within()) settle(work, 400);
-    if (veil && !urgent.length && document.body && sheetsReady()) reveal();
-    if (settleTimer && !urgent.length) settled();
+    while (visible.size && (eager ? performance.now() - started < budget : performance.now() - settling < 50)) settle(visible, eager ? 100 : 200);
+    for (const el of visible) urgent.add(el);
+    while (urgent.size && performance.now() - started < budget) settle(urgent, 100);
+    while (eager && work.size && performance.now() - started < budget) settle(work, 400);
+    if (veil && !urgent.size && document.body && sheetsReady()) reveal();
+    if (settleTimer && !urgent.size) settled();
     judgeNow();
-    if (urgent.length || (eager && work.length)) frame = requestAnimationFrame(process);
-    else if (work.length && !idle) idle = later(background, { timeout: 800 });
-    if (textureWork.length || pictureWork.length) later(sizeGlyphs, { timeout: 500 });
+    if (urgent.size || (eager && work.size)) frame = requestAnimationFrame(process);
+    else if (work.size && !idle) idle = later(background, { timeout: 800 });
   };
   const judgeNow = () => {
+    if (!mediaIdle && (textureWork.length || pictureWork.length)) mediaIdle = later(sizeGlyphs, { timeout: 500 });
     const list = glyphWork; glyphWork = [];
     for (const [el, src] of list) if (el.isConnected) judgeGlyph(el, src, el.offsetWidth, el.offsetHeight);
   };
   const sizeGlyphs = () => {
+    mediaIdle = 0;
     const pictures = pictureWork; pictureWork = [];
     const mark = media => {
       const hosts = [];
       const host = hostOf(media);
       if (host && !host.hasAttribute(PHOTOED)) { host.setAttribute(PHOTOED, ''); hosts.push(host); }
       for (const over of overlays(media)) if (!over.hasAttribute(PHOTOED)) { over.setAttribute(PHOTOED, ''); hosts.push(over); }
-      for (const h of hosts) for (const el of all(h)) enqueue(el, true);
+      for (const h of hosts) walk(h, el => { work.delete(el); exact.add(el); urgent.add(el); });
       if (hosts.length && !frame) frame = requestAnimationFrame(process);
     };
     for (const media of pictures) {
@@ -443,7 +457,7 @@ export function createRecolor(theme) {
   let textured = new WeakSet(), pictured = new WeakSet();
   const busy = host => {
     const r = host.getBoundingClientRect();
-    return host === document.body || host === root || (r.width * r.height > .9 * innerWidth * innerHeight && host.getElementsByTagName('*').length > 250);
+    return host === document.body || host === root || (r.width * r.height > .9 * innerWidth * innerHeight && !!host.getElementsByTagName('*')[250]);
   };
   const hostOf = media => {
     const box = media.getBoundingClientRect();
@@ -483,15 +497,10 @@ export function createRecolor(theme) {
     }
     return true;
   };
-  const schedule = (nodes, everything = false) => {
+  const schedule = (everything = false) => {
     if (!target) return;
-    if (everything) full = true; else for (const n of nodes) if (n?.nodeType === 1) queue.add(n);
-    if (!frame) frame = requestAnimationFrame(process);
-  };
-  const around = el => {
-    const out = [];
-    for (let n = el, i = 0; n && n.nodeType === 1 && i < 8; n = n.parentElement, i++) out.push(n);
-    return out;
+    if (everything) full = true;
+    if (!frame && (full || queue.size || shallow.size)) frame = requestAnimationFrame(process);
   };
   const PAINT_ATTRS = /^(?:class|fill|stroke|color|stop-color)$/;
   const churn = new WeakMap();
@@ -505,24 +514,24 @@ export function createRecolor(theme) {
   const refreshAll = (delay = 300) => {
     clearTimeout(refreshTimer);
     const wait = Math.max(delay, 3000 - (performance.now() - lastRefresh));
-    refreshTimer = setTimeout(() => { lastRefresh = performance.now(); schedule([], true); }, wait);
+    refreshTimer = setTimeout(() => { lastRefresh = performance.now(); schedule(true); }, wait);
   };
 
   const onEvent = event => {
     const el = event.composedPath?.()[0] || event.target;
     if (!target || !(el instanceof Element)) return;
-    for (const n of around(el)) shallow.add(n);
-    const inside = el.getElementsByTagName('*');
-    if (inside.length <= 200) schedule([el]); else { shallow.add(el); schedule([]); }
+    for (let n = el, i = 0; n && i < 8; n = n.parentElement, i++) shallow.add(n);
+    if (!el.getElementsByTagName('*')[200]) queue.add(el);
+    schedule();
   };
   let stylesTimer = 0, lastStyles = 0;
   const onStyles = () => {
     if (stylesTimer) return;
-    stylesTimer = setTimeout(() => { stylesTimer = 0; lastStyles = performance.now(); schedule([], true); }, Math.max(200, 1000 - (performance.now() - lastStyles)));
+    stylesTimer = setTimeout(() => { stylesTimer = 0; lastStyles = performance.now(); schedule(true); }, Math.max(200, 1000 - (performance.now() - lastStyles)));
   };
   const onLoad = event => {
     if (!(event.target instanceof HTMLLinkElement && /stylesheet/i.test(event.target.rel))) return;
-    if (veil || document.readyState === 'loading') schedule([], true); else refreshAll(document.readyState === 'complete' ? 2000 : 300);
+    if (veil || document.readyState === 'loading') schedule(true); else refreshAll(document.readyState === 'complete' ? 2000 : 300);
   };
 
   const baseRules = () => {
@@ -537,7 +546,7 @@ export function createRecolor(theme) {
       `html[${SETTLING}] *,html[${SETTLING}] *::before,html[${SETTLING}] *::after{transition:none!important}`;
   };
 
-  let base = null;
+  let base = null, listeners, loadTimer;
   const start = mode => {
     if (target === mode) { if (root.getAttribute('data-net19-recolor') !== mode) root.setAttribute('data-net19-recolor', mode); return; }
     stop();
@@ -551,37 +560,52 @@ export function createRecolor(theme) {
     (document.head || root).append(base);
     base.textContent = baseRules();
     observer = new MutationObserver(records => {
-      const nodes = [];
       let sheets = false;
       for (const r of records) {
         if (r.type === 'childList') {
           for (const n of r.addedNodes) {
             if (n.nodeType !== 1 || n === base) continue;
-            if (n.tagName === 'STYLE' || n.tagName === 'LINK') sheets = true; else nodes.push(n);
+            if (n.tagName === 'STYLE' || n.tagName === 'LINK') sheets = true; else if (n.isConnected) queue.add(n);
           }
         } else if (!OWN.test(r.attributeName) && r.oldValue !== r.target.getAttribute(r.attributeName) && !animated(r.target, r.attributeName)) { shallow.add(r.target); if (r.target === document.documentElement || r.target === document.body) refreshAll(); else below.add(r.target); }
       }
       if (sheets) { if (veil) full = true; else refreshAll(document.readyState === 'complete' ? 2000 : 300); }
-      schedule(nodes);
+      schedule();
     });
     observer.observe(root, OBSERVE);
     adopt(document);
-    schedule([], true);
-    for (const type of ['pointerover', 'pointerout', 'focusin', 'focusout', 'pointerdown', 'pointerup', 'keyup', 'transitionend', 'animationend']) addEventListener(type, onEvent, { capture: true, passive: true });
-    addEventListener('load', onLoad, true);
-    document.addEventListener('net19-css', onStyles);
-    addEventListener('load', () => { if (base) base.textContent = baseRules(); refreshAll(0); setTimeout(() => refreshAll(0), 2500); }, { once: true });
-    document.addEventListener('DOMContentLoaded', () => { if (base) base.textContent = baseRules(); refreshAll(0); if (veil && !frame && sheetsReady()) reveal(); }, { once: true });
+    schedule(true);
+    listeners = new AbortController();
+    const { signal } = listeners;
+    for (const type of ['pointerover', 'pointerout', 'focusin', 'focusout', 'pointerdown', 'pointerup', 'keyup', 'transitionend', 'animationend']) addEventListener(type, onEvent, { capture: true, passive: true, signal });
+    addEventListener('load', onLoad, { capture: true, signal });
+    document.addEventListener('net19-css', onStyles, { signal });
+    if (document.readyState !== 'complete') addEventListener('load', () => {
+      base.textContent = baseRules();
+      refreshAll(0);
+      loadTimer = setTimeout(() => refreshAll(0), 2500);
+    }, { once: true, signal });
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => {
+      base.textContent = baseRules();
+      refreshAll(0);
+      if (veil && !frame && sheetsReady()) reveal();
+    }, { once: true, signal });
   };
   const stop = () => {
     if (!target) return;
     reveal(); settled();
     target = null; tools = null;
     observer?.disconnect(); observer = null;
-    for (const type of ['pointerover', 'pointerout', 'focusin', 'focusout', 'pointerdown', 'pointerup', 'keyup', 'transitionend', 'animationend']) removeEventListener(type, onEvent, { capture: true });
-    removeEventListener('load', onLoad, true);
-    document.removeEventListener('net19-css', onStyles);
-    cancelAnimationFrame(frame); frame = 0; if (idle) unlater(idle); idle = 0; queue = new Set(); shallow = new Set(); below = new Set(); full = false; work = []; urgent = []; urgentSet = new Set(); workSet = new Set(); glyphWork = []; textureWork = []; pictureWork = []; first = true;
+    listeners.abort();
+    clearTimeout(loadTimer);
+    cancelAnimationFrame(frame);
+    if (idle) unlater(idle);
+    if (mediaIdle) unlater(mediaIdle);
+    clearTimeout(refreshTimer); clearTimeout(stylesTimer);
+    frame = idle = mediaIdle = refreshTimer = stylesTimer = 0;
+    queue.clear(); shallow.clear(); below.clear(); work.clear(); urgent.clear();
+    full = false; first = true;
+    glyphWork = []; textureWork = []; pictureWork = [];
     for (const host of roots) {
       for (const el of host.querySelectorAll?.(`[${ATTR}],[${GLYPH}],[${PLAIN}],[${PHOTOED}]`) || []) for (const a of [ATTR, GLYPH, PLAIN, PHOTOED]) el.removeAttribute(a);
       host.adoptedStyleSheets = host.adoptedStyleSheets.filter(s => s !== sheet);
@@ -593,8 +617,7 @@ export function createRecolor(theme) {
   };
   return {
     start, stop,
-    active: () => target,
-    refresh: () => schedule([], true),
+    refresh: () => schedule(true),
     pause: fn => reading(() => { const s = base?.sheet; if (s) s.disabled = true; try { return fn(); } finally { if (s) s.disabled = false; } }),
   };
 }

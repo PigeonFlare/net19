@@ -100,6 +100,12 @@ test('the device decides light or dark: a light site is recolored for a dark dev
 
 test('switching the device scheme on a loaded page recolors what is in view at once, after a long page, and every switch after that does it again', async () => {
   const page = await context.newPage();
+  const devtools = await context.newCDPSession(page);
+  const errors: string[] = [];
+  devtools.on('Runtime.exceptionThrown', ({ exceptionDetails: e }) => {
+    if (e.url?.startsWith('chrome-extension://') || e.stackTrace?.callFrames.some(f => f.url.startsWith('chrome-extension://'))) errors.push(e.exception?.description ?? e.text);
+  });
+  await devtools.send('Runtime.enable');
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('https://www.youtube.com/');
   await page.waitForLoadState('load');
@@ -122,6 +128,7 @@ test('switching the device scheme on a loaded page recolors what is in view at o
     await expect.poll(() => luma('#dim', 'color'), { timeout: 700 }).toBeGreaterThan(.45);
     await expect(page.locator('#logo')).toHaveAttribute('data-net19-glyph', '');
     await expect(html).not.toHaveAttribute('data-net19-settling', /.*/);
+    expect(errors).toEqual([]);
     await expect.poll(() => page.locator('#menu, #menu *').evaluateAll(els => els.filter(e => e.getAttribute('data-net19-ink') === 'dark' && getComputedStyle(e.closest('#menu')!).backgroundColor.match(/\d+/g)!.slice(0, 3).every(v => +v < 90)).length)).toBe(0);
     await page.emulateMedia({ colorScheme: 'light' });
     await expect(html).not.toHaveAttribute('data-net19-recolor', /.*/);
@@ -163,6 +170,29 @@ test('content inserted after load is recolored in the frame it appears, in-view 
     again();
   }));
   expect(rereads).toBe(0);
+});
+
+test('nested page updates keep surviving controls and shadow content themed', async () => {
+  const page = await open('https://www.youtube.com/');
+  await expect(page.locator('html')).toHaveAttribute('data-net19-recolor', 'dark');
+  await page.evaluate(() => {
+    const host = document.createElement('section');
+    document.body.prepend(host);
+    const group = document.createElement('div');
+    host.append(group);
+    group.innerHTML = '<button id="new-ask">Ask AI</button><button id="normal">Ask Question</button>';
+    const moved = document.createElement('div');
+    group.append(moved);
+    moved.attachShadow({ mode: 'open' }).innerHTML = '<span style="color:#111">Moved text</span>';
+    moved.id = 'relocated';
+    host.after(moved);
+    const transient = document.createElement('button');
+    host.append(transient);
+    transient.remove();
+  });
+  await expect(page.locator('#new-ask')).toHaveAttribute('data-net19-hidden', '');
+  await expect(page.locator('#normal')).toBeVisible();
+  await expect(page.locator('#relocated span')).toHaveAttribute('data-net19-rc', /.+/);
 });
 
 test('pictures keep their exact colors when a page is recolored either way', async () => {
@@ -515,7 +545,7 @@ test('localized popup errors fit at toolbar width', async () => {
         sendMessage: async ({ type }: { type: string }) => {
           if (location.search === '?offline' || (type === 'SETTINGS' && !attempts++)) throw new Error();
           const settings = { enabled: type === 'STATE', disabledHosts: [], pausedSites: [] };
-          return type === 'STATE' ? { settings } : settings;
+          return type === 'STATE' ? { settings, site: { key: 'youtube.com', name: 'YouTube', blocked: [] } } : settings;
         },
       });
     }, { locale, messages });

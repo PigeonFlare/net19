@@ -1,3 +1,4 @@
+import { subtreeRoots } from './subtrees.js';
 import { rgba } from './color.js';
 (() => {
   const theme = globalThis.net19Theme;
@@ -9,7 +10,12 @@ import { rgba } from './color.js';
   const extra = theme.later instanceof RegExp ? theme.later : null;
   const keep = theme.keepLabels instanceof RegExp ? theme.keepLabels : null;
   const label = text => String(text || '').replace(/\s+/g, ' ').replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N})]+$/gu, '').trim();
-  const later = text => { const t = label(globalThis.net19English(label(text))); return t.length > 1 && t.length < 40 && !keep?.test(t) && (LATER.test(t) || !!extra?.test(t)); };
+  const later = text => {
+    if (!text) return false;
+    const raw = label(text), translated = globalThis.net19English(raw);
+    const t = translated === raw ? raw : label(translated);
+    return t.length > 1 && t.length < 40 && !keep?.test(t) && (LATER.test(t) || !!extra?.test(t));
+  };
   const CONTROL = 'button, a, [role="button"], [role="tab"], [role="menuitem"], [role="link"], [role="option"], [class*="chip" i]';
   const ASKING = /^ask (?:gmail|google|photos|drive|maps|youtube|docs)\b|\b(?:or ask\b|ask anything|ask (?:a|any|your) question|ask (?:ai|me|gemini|copilot|rufus)|chat with)/i;
   const hideLater = scope => {
@@ -53,7 +59,7 @@ import { rgba } from './color.js';
   };
   const flip = ([r, g, b, a]) => applyChain([r, g, b], chainOf(getComputedStyle(document.documentElement).filter)).concat(a);
   const shownAs = (c, p) => (p ? flip(c) : c);
-  let flips = new Map();
+  let flips = new WeakMap();
   const parity = el => {
     if (!el || el.nodeType !== 1) return 0;
     if (flips.has(el)) return flips.get(el);
@@ -73,7 +79,7 @@ import { rgba } from './color.js';
   const up = e => e.assignedSlot || e.parentElement || (e.parentNode && e.parentNode.host) || null;
   const holds = (a, el) => { for (let e = el; e; e = up(e)) if (e === a) return true; return false; };
   const MEDIA = 'img, picture, video, canvas, svg image, iframe';
-  let layerOf = new Map(), mediaOf = new Map();
+  let layerOf = new WeakMap(), mediaOf = new WeakMap();
   const tiles = new Map();
   const texture = image => {
     const url = /^url\("?([^")]+)"?\)$/.exec(image.trim())?.[1];
@@ -96,7 +102,7 @@ import { rgba } from './color.js';
         for (let i = 0; i < d.length; i += 4) spread = Math.max(spread, Math.abs(lum([d[i], d[i + 1], d[i + 2]]) - m));
         if (spread > .12) return;
         tiles.set(url, mean);
-        everything = dirty = true; soon(50);
+        touched(50);
       } catch {}
     };
     img.src = url;
@@ -192,7 +198,7 @@ import { rgba } from './color.js';
   const original = new WeakMap(), inline = new WeakMap(), inked = new Set();
   let context = '';
   let blendSeen = new WeakSet();
-  let blendDark = null, fades = new Map();
+  let blendDark = null, fades = new WeakMap();
   const fadeOf = e => { if (!e || e === root || e.nodeType !== 1) return 1; let f = fades.get(e); if (f === undefined) { f = +getComputedStyle(e).opacity * fadeOf(up(e)); fades.set(e, f); } return f; };
   let textCache = null;
   const textElements = () => textCache ||= textWithin([document.body]);
@@ -225,19 +231,20 @@ import { rgba } from './color.js';
   };
   const SHAPES = 'path, circle, rect, polygon, polyline, ellipse, line, use';
   const iconColor = svg => {
-    const colors = new Set();
     let first = null;
-    for (const shape of [...svg.querySelectorAll(SHAPES)].slice(0, 12)) {
+    const shapes = svg.querySelectorAll(SHAPES);
+    for (let i = 0; i < Math.min(12, shapes.length); i++) {
+      const shape = shapes[i];
       const st = getComputedStyle(shape);
       for (const value of [st.fill, st.stroke]) {
         if (!value || value === 'none' || /url\(/.test(value)) continue;
         const c = rgba(value);
         if (!c || c[3] < .3) continue;
-        colors.add(c.slice(0, 3).join());
+        if (first && (first[0] !== c[0] || first[1] !== c[1] || first[2] !== c[2])) return null;
         first ||= c;
       }
     }
-    return colors.size === 1 ? first : null;
+    return first;
   };
   const restoreInk = el => {
     const before = inline.get(el);
@@ -268,7 +275,7 @@ import { rgba } from './color.js';
     const now = [root.className, document.body.className, root.getAttribute('data-net19-mode'), root.getAttribute('data-net19-recolor'), root.hasAttribute('data-net19-settling'), document.styleSheets.length, document.adoptedStyleSheets.length].join('|');
     if (now !== context) { context = now; forget(); added = null; }
     for (const el of inked) if (!el.isConnected) restoreInk(el);
-    flips = new Map(); layerOf = new Map(); mediaOf = new Map(); fades = new Map();
+    flips = new WeakMap(); layerOf = new WeakMap(); mediaOf = new WeakMap(); fades = new WeakMap();
     const view = { w: innerWidth, h: innerHeight };
     const changes = [];
     const dark = root.getAttribute('data-net19-mode') === 'dark';
@@ -399,44 +406,50 @@ import { rgba } from './color.js';
 
   const FULL_PASS_MS = 3000;
   const MAX_ADDED = 300;
-  let dirty = true, everything = true, fresh = new Set(), timer = 0, lastRun = 0, lastFull = -Infinity, cost = 0;
+  let everything = true, fresh = new Set(), timer = 0, lastRun = 0, lastFull = -Infinity, cost = 0;
   const soon = (delay = 250) => {
     if (timer) return;
     timer = setTimeout(() => {
       timer = 0;
-      if (!dirty) return;
       if (root.hasAttribute('data-net19-settling')) { soon(100); return; }
       const wait = Math.max(600, cost * 6) - (performance.now() - lastRun);
       if (wait > 0) { soon(wait); return; }
-      dirty = false; lastRun = performance.now();
+      lastRun = performance.now();
       const full = everything || fresh.size > MAX_ADDED || performance.now() - lastFull >= FULL_PASS_MS;
-      const added = full ? null : [...fresh];
+      const added = full ? null : fresh;
       everything = false; fresh = new Set();
       (globalThis.requestIdleCallback || (f => f()))(() => {
         const began = performance.now();
-        if (full) { protect(); check(); lastFull = performance.now(); } else check(added.filter(node => node.isConnected));
+        if (full) { protect(); check(); lastFull = performance.now(); } else check(subtreeRoots(added));
         cost = performance.now() - began; lastRun = performance.now();
       }, { timeout: 300 });
     }, delay);
   };
-  const touched = (delay = 250) => { everything = dirty = true; soon(delay); };
+  const touched = (delay = 250) => { everything = true; fresh.clear(); soon(delay); };
   const start = () => {
     (document.head || root).append(inkSheet);
     hideLater(document.body);
     protect();
     new MutationObserver(records => {
-      let added = false, changed = false;
+      const added = new Set();
+      let changed = false;
       for (const r of records) {
         if ((r.type === 'attributes' && r.target === root) || r.target === document.head || r.target.parentNode === document.head) continue;
-        if (r.attributeName === 'aria-label' || r.attributeName === 'role') { if (later(r.target.getAttribute('aria-label'))) hideLater(r.target); continue; }
+        if (r.attributeName === 'aria-label' || r.attributeName === 'role') { if (later(r.target.getAttribute('aria-label'))) added.add(r.target); continue; }
         if (r.type === 'childList') {
           textCache = null;
-          for (const n of r.addedNodes) { if (n.nodeType === 1) { hideLater(n); fresh.add(n); added = true; } }
+          for (const n of r.addedNodes) if (n.nodeType === 1) added.add(n);
         }
         else changed = true;
-        if (r.type === 'attributes' && r.attributeName === 'placeholder' && ASKING.test(r.target.getAttribute('placeholder') || '')) hideLater(r.target.parentElement || r.target);
+        if (r.type === 'attributes' && r.attributeName === 'placeholder' && ASKING.test(r.target.getAttribute('placeholder') || '')) added.add(r.target.parentElement || r.target);
       }
-      if (changed) touched(); else if (added) { dirty = true; soon(); }
+      const scopes = subtreeRoots(added);
+      for (const node of scopes) {
+        hideLater(node);
+        if (!everything && !changed) fresh.add(node);
+      }
+      if (changed || fresh.size > MAX_ADDED) touched();
+      else if (scopes.length) soon();
     }).observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style', 'hidden', 'open', 'aria-expanded', 'placeholder', 'aria-label', 'role'] });
     new MutationObserver(records => {
       if (records.some(r => r.attributeName !== 'class' && r.attributeName !== 'data-net19-settling')) forget();

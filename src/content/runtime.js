@@ -43,7 +43,8 @@
   let source = null, known = new Map();
   const english = text => {
     const words = globalThis.net19Theme?.words || null;
-    if (words !== source) { source = words; known = new Map(Object.entries(words || {}).map(([local, label]) => [clean(local), label])); }
+    if (!words || !text) return text;
+    if (words !== source) { source = words; known = new Map(Object.entries(words).map(([local, label]) => [clean(local), label])); }
     return known.get(clean(text)) ?? text;
   };
   const say = label => { const l = lang(); return l === 'en' ? label : WORDS[label]?.[l] ?? null; };

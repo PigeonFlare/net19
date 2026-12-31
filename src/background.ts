@@ -1,5 +1,5 @@
-import { settingsFrom, SETTINGS_KEY, type Settings } from './settings';
-import { SECTION, THEMES, offSections, offStale, safeMatches, siteMatches, themeExcludes, themeFiles, themeFor, themeMatches, themePaused, type FitRecord, type HandmadeTheme } from './themes';
+import { settingsFrom, SETTINGS_KEY, type PopupState, type Settings } from './settings';
+import { SECTION, THEMES, offSections, offStale, safeMatches, siteKey, siteMatches, themeCover, themeExcludes, themeFiles, themeFor, themeMatches, themePaused, type FitRecord } from './themes';
 import { navigationRules } from './navigation';
 
 let sync: Promise<unknown> = Promise.resolve();
@@ -11,20 +11,25 @@ async function settings(): Promise<Settings> {
 
 function syncScripts(): Promise<unknown> {
   sync = sync.catch(() => undefined).then(async () => {
-    const [config, registered] = await Promise.all([settings(), chrome.scripting.getRegisteredContentScripts()]);
-    const active = (theme: HandmadeTheme) => config.enabled && !themePaused(theme, config.disabledHosts);
-    const oldRules = await chrome.declarativeNetRequest.getDynamicRules();
+    const [stored, registered, oldRules] = await Promise.all([
+      chrome.storage.local.get<{ [SETTINGS_KEY]?: unknown; [FIT_KEY]?: Record<string, FitRecord> }>([SETTINGS_KEY, FIT_KEY]),
+      chrome.scripting.getRegisteredContentScripts(),
+      chrome.declarativeNetRequest.getDynamicRules(),
+    ]);
+    const config = settingsFrom(stored[SETTINGS_KEY]);
+    const active = config.enabled ? THEMES.filter(theme => !themePaused(theme, config.disabledHosts)) : [];
     const rules = navigationRules(config);
     if (canonical(oldRules) !== canonical(rules)) await chrome.declarativeNetRequest.updateDynamicRules({ removeRuleIds: oldRules.map(rule => rule.id), addRules: rules });
-    const records = await fitRecords();
+    const records = await fitRecords(stored[FIT_KEY] ?? {});
     const off = offSections(records, Date.now());
-    const desired: chrome.scripting.RegisteredContentScript[] = THEMES.filter(active).map(theme => ({
+    const desired: Script[] = active.map(theme => ({
       id: `net19-theme-${theme.id}`, matches: themeMatches(theme), ...exclude(themeExcludes(theme, config.pausedSites, off)), ...themeFiles(theme), runAt: 'document_start', allFrames: !!theme.frames, persistAcrossSessions: true }));
-    const paused = [...new Set([...config.pausedSites.flatMap(siteMatches), ...off.flatMap(safeMatches)])].sort();
-    const watched = [...new Set(THEMES.filter(active).flatMap(themeMatches))].sort();
-    if (watched.length) desired.push({ id: 'net19-watch', matches: watched, ...exclude(paused), js: ['dist/main.js'], world: 'MAIN', runAt: 'document_start', persistAcrossSessions: true });
-    await reconcile(registered.filter(script => script.id.startsWith('net19-') && !script.id.startsWith(SAFE_ID)), desired);
-    await syncSafe(config, registered, records);
+    const paused = [...new Set(config.pausedSites.flatMap(siteMatches))].sort();
+    const excluded = off.length ? [...new Set([...paused, ...off.flatMap(safeMatches)])].sort() : paused;
+    const watched = [...new Set(desired.flatMap(script => script.matches!))].sort();
+    if (watched.length) desired.push({ id: 'net19-watch', matches: watched, ...exclude(excluded), js: ['dist/main.js'], world: 'MAIN', runAt: 'document_start', persistAcrossSessions: true });
+    desired.push(...safeScripts(config, records, paused));
+    await reconcile(registered.filter(script => script.id.startsWith('net19-')), desired);
   });
   return sync;
 }
@@ -36,25 +41,32 @@ const exclude = (list: string[]) => list.length ? { excludeMatches: list } : {};
 const SAFE_ID = 'net19-safe';
 const FIT_KEY = 'net19-fit';
 
-async function fitRecords(): Promise<Record<string, FitRecord>> {
-  const records = ((await chrome.storage.local.get(FIT_KEY))[FIT_KEY] ?? {}) as Record<string, FitRecord>;
-  const stale = offStale(records, Date.now());
-  if (!stale.length) return records;
-  const kept = Object.fromEntries(Object.entries(records).filter(([key]) => !stale.includes(key)));
+async function fitRecords(records: Record<string, FitRecord>): Promise<Record<string, FitRecord>> {
+  const stale = new Set(offStale(records, Date.now()));
+  if (!stale.size) return records;
+  const kept = Object.fromEntries(Object.entries(records).filter(([key]) => !stale.has(key)));
   await chrome.storage.local.set({ [FIT_KEY]: kept });
   return kept;
 }
 
-async function syncSafe(config: Settings, registered: chrome.scripting.RegisteredContentScript[], records: Record<string, FitRecord>): Promise<void> {
-  const keys = Object.keys(records).filter(key => {
-    const theme = records[key]?.safe && SECTION.test(key) ? themeFor(SECTION.exec(key)![1]) : undefined;
-    return config.enabled && theme && !themePaused(theme, config.disabledHosts);
-  });
-  const group = (narrow: boolean) => [...new Set(keys.filter(key => key.endsWith(' narrow') === narrow).flatMap(safeMatches))].sort();
-  const desired: chrome.scripting.RegisteredContentScript[] = [[SAFE_ID, 'dist/safe.js', group(false)], [`${SAFE_ID}-narrow`, 'dist/safe-narrow.js', group(true)]]
-    .filter(([, , matches]) => matches.length)
-    .map(([id, file, matches]) => ({ id: id as string, js: [file as string], matches: matches as string[], ...exclude([...new Set(config.pausedSites.flatMap(siteMatches))].sort()), runAt: 'document_start', persistAcrossSessions: true }));
-  await reconcile(registered.filter(script => script.id.startsWith(SAFE_ID)), desired);
+function safeScripts(config: Settings, records: Record<string, FitRecord>, paused: string[]): Script[] {
+  if (!config.enabled) return [];
+  const groups = [new Set<string>(), new Set<string>()];
+  for (const [key, record] of Object.entries(records)) {
+    const match = record?.safe && SECTION.exec(key);
+    if (!match) continue;
+    const theme = themeFor(match[1]);
+    if (!theme || themePaused(theme, config.disabledHosts)) continue;
+    const group = groups[match[3] ? 1 : 0];
+    for (const pattern of safeMatches(key)) group.add(pattern);
+  }
+  const scripts: Script[] = [];
+  for (const [index, group] of groups.entries()) {
+    if (!group.size) continue;
+    const suffix = index ? '-narrow' : '';
+    scripts.push({ id: SAFE_ID + suffix, js: [`dist/safe${suffix}.js`], matches: [...group].sort(), ...exclude(paused), runAt: 'document_start', persistAcrossSessions: true });
+  }
+  return scripts;
 }
 
 type Script = chrome.scripting.RegisteredContentScript;
@@ -86,8 +98,17 @@ function isPopup(sender: chrome.runtime.MessageSender): boolean {
 
 async function handle(message: unknown, sender: chrome.runtime.MessageSender): Promise<unknown> {
   if (!message || typeof message !== 'object' || !isPopup(sender)) throw new Error('Invalid sender');
-  const m = message as { type?: string; patch?: Partial<Settings> };
-  if (m.type === 'STATE') return { settings: await settings() };
+  const m = message as { type?: string; host?: string; patch?: Partial<Settings> };
+  if (m.type === 'STATE') {
+    const state: PopupState = { settings: await settings() };
+    const host = typeof m.host === 'string' ? m.host : '';
+    const theme = host && themeFor(host);
+    if (theme && themeCover(theme, host)) {
+      const blocked = state.settings.disabledHosts.filter(h => themePaused(theme, [h]));
+      state.site = { key: siteKey(host), name: theme.name, blocked };
+    }
+    return state;
+  }
   if (m.type === 'SETTINGS') {
     const change = settingsWrites.catch(() => undefined).then(async () => {
       const previous = await settings();

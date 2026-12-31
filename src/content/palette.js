@@ -4,10 +4,11 @@ import { createRecolor } from './recolor.js';
   if (!theme || globalThis.net19PaletteStarted) return;
   globalThis.net19PaletteStarted = true;
   const STYLE_ID = 'net19-palette';
-  const canvas = document.createElement('canvas').getContext('2d');
+  let canvas;
   const normal = value => {
     const text = String(value).trim().toLowerCase();
     if (!/^(#|rgb|hsl)/.test(text)) return null;
+    canvas ||= document.createElement('canvas').getContext('2d');
     canvas.fillStyle = '#010203';
     canvas.fillStyle = text;
     const result = canvas.fillStyle;
@@ -50,8 +51,8 @@ import { createRecolor } from './recolor.js';
     return values;
   };
   const device = matchMedia('(prefers-color-scheme: dark)');
-  const recolor = createRecolor(theme);
-  theme.rejudge = () => recolor.refresh();
+  let recolor;
+  theme.rejudge = () => recolor?.refresh();
   let lastSig = null;
   const signature = root => [root.className, root.getAttribute('style'), ...(theme.watch || []).map(a => root.getAttribute(a)), document.body?.className, document.body?.style.background, document.body?.style.backgroundColor, device.matches].join('|');
   const apply = (force = false) => {
@@ -63,13 +64,19 @@ import { createRecolor } from './recolor.js';
     if (sheet?.sheet) sheet.sheet.disabled = true;
     const shown = root.getAttribute('data-net19-mode');
     if (shown) root.removeAttribute('data-net19-mode');
-    const mode = recolor.pause(detect);
+    const mode = recolor ? recolor.pause(detect) : detect();
     if (shown) root.setAttribute('data-net19-mode', shown);
     if (sheet?.sheet) sheet.sheet.disabled = false;
     const fixed = typeof theme.only === 'function' ? theme.only() : theme.only;
     const wanted = fixed === 'dark' || fixed === 'light' ? fixed : device.matches ? 'dark' : 'light';
     if (root.getAttribute('data-net19-mode') !== wanted) root.setAttribute('data-net19-mode', wanted);
-    if (wanted !== mode) recolor.start(wanted); else recolor.stop();
+    if (wanted !== mode) {
+      recolor ||= createRecolor(theme);
+      recolor.start(wanted);
+    } else if (recolor) {
+      recolor.stop();
+      recolor = null;
+    }
     if (!hasMap || mode === lastMode && !force) return;
     lastMode = mode;
     const table = tables[mode];
@@ -89,7 +96,7 @@ import { createRecolor } from './recolor.js';
   const later = full => {
     rescan = rescan || full;
     if (full && !timer) timer = setTimeout(() => { timer = 0; run(); }, 400);
-    if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; if (!timer) run(); }); }
+    if (!timer && !queued) { queued = true; requestAnimationFrame(() => { queued = false; if (!timer) run(); }); }
   };
   const run = () => { const full = rescan; rescan = false; apply(full); };
   const watch = () => {
@@ -105,13 +112,18 @@ import { createRecolor } from './recolor.js';
     observer.observe(document.documentElement, { attributes: true, attributeFilter: theme.watch || ['class', 'dark', 'data-color-mode', 'data-theme', 'style'] });
     new MutationObserver(() => {
       const root = document.documentElement;
-      if (!root.hasAttribute('data-net19-mode') || (recolor.active() && !root.hasAttribute('data-net19-recolor'))) apply(true);
+      if (!root.hasAttribute('data-net19-mode') || (recolor && !root.hasAttribute('data-net19-recolor'))) apply(true);
     }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-net19-mode', 'data-net19-recolor'] });
     if (hasMap && document.head) observer.observe(document.head, { childList: true });
     if (document.body) observer.observe(document.body, { attributes: true, attributeFilter: ['class', 'style'] });
     new MutationObserver(() => { if (document.body) observer.observe(document.body, { attributes: true, attributeFilter: ['class', 'style'] }); }).observe(document.documentElement, { childList: true });
     addEventListener('load', () => later(true), { once: true });
-    device.addEventListener?.('change', () => later(true));
+    device.addEventListener('change', () => {
+      clearTimeout(timer);
+      timer = 0;
+      rescan = true;
+      later(false);
+    });
   };
   if (document.body) watch();
   else new MutationObserver((_, observer) => { if (document.body) { observer.disconnect(); watch(); } })
