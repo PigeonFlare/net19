@@ -1,0 +1,23 @@
+{
+  "extensionName": {
+    "message": "net19：让 Google、YouTube 等网站恢复 2019 年的界面"
+  },
+  "summary": {
+    "message": "让 Google、YouTube 等 170 个网站恢复 2019 年的界面。免费使用，支持浅色和深色模式，不收集浏览记录。"
+  },
+  "support": {
+    "message": "支持 net19 的开发"
+  },
+  "loadError": {
+    "message": "无法加载设置。请重新打开 net19 菜单。"
+  },
+  "saveError": {
+    "message": "无法保存设置。请重试。"
+  },
+  "reloadNotice": {
+    "message": "设置已保存。请刷新页面以应用更改。"
+  },
+  "actionError": {
+    "message": "net19 无法完成此操作。"
+  }
+}

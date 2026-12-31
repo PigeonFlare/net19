@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "net19: Old 2019 Layout for Google, YouTube, Reddit & More",
-  "version": "0.27.8",
-  "description": "Bring back the classic 2019 design of Google, YouTube and 170+ other popular websites. Light and dark mode, free and private.",
+  "name": "__MSG_extensionName__",
+  "version": "0.27.9",
+  "description": "__MSG_summary__",
   "minimum_chrome_version": "120",
   "permissions": [
     "storage",
@@ -538,5 +538,6 @@
   "incognito": "not_allowed",
   "content_security_policy": {
     "extension_pages": "default-src 'self'; script-src 'self'; object-src 'none'; connect-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; frame-src 'none'"
-  }
+  },
+  "default_locale": "en"
 }

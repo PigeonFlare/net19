@@ -1,0 +1,12 @@
+Sente falta do visual que seus sites favoritos tinham em 2019? O net19 traz esse visual de volta a 170 sites, com o conteúdo de hoje.
+
+Se os vídeos curtos tomaram conta do seu feed ou você prefere pular os resumos de IA, o net19 oculta essas seções nos sites compatíveis. Cada site tem um tema próprio para você ler as notícias, fazer compras ou acompanhar as novidades dos amigos com o visual que já conhece.
+
+• O tema é aplicado assim que a página abre e segue o modo claro ou escuro do seu dispositivo.
+• Clique no ícone do net19 para desativá-lo só no site atual ou em todos os sites.
+• Sites sem tema continuam como estão.
+
+O net19 é gratuito e tem código aberto. Os temas rodam no seu navegador. O desenvolvedor não coleta seus dados de navegação.
+
+Sugira um site ou relate um problema no GitHub.
+https://github.com/PigeonFlare/net19/issues

@@ -1,0 +1,23 @@
+{
+  "extensionName": {
+    "message": "net19 – Google, YouTube und weitere Websites im Design von 2019"
+  },
+  "summary": {
+    "message": "Hol dir das Design von 2019 für 170 Websites wie Google und YouTube zurück. Kostenlos, ohne Tracking, mit Hell- und Dunkelmodus."
+  },
+  "support": {
+    "message": "Entwicklung unterstützen"
+  },
+  "loadError": {
+    "message": "Die Einstellungen konnten nicht geladen werden. Öffne das net19-Menü erneut."
+  },
+  "saveError": {
+    "message": "Die Einstellungen konnten nicht gespeichert werden. Versuch es noch einmal."
+  },
+  "reloadNotice": {
+    "message": "Einstellungen gespeichert. Lade die Seite neu, um die Änderungen zu übernehmen."
+  },
+  "actionError": {
+    "message": "net19 konnte diese Aktion nicht abschließen."
+  }
+}

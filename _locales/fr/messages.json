@@ -1,0 +1,23 @@
+{
+  "extensionName": {
+    "message": "net19 – Google, YouTube et d’autres sites comme en 2019"
+  },
+  "summary": {
+    "message": "Retrouvez l’apparence de 2019 sur 170 sites, dont Google et YouTube. Gratuit, sans suivi, avec un mode clair et un mode sombre."
+  },
+  "support": {
+    "message": "Soutenir le développement"
+  },
+  "loadError": {
+    "message": "Impossible de charger les paramètres. Rouvrez le menu de net19."
+  },
+  "saveError": {
+    "message": "Impossible d’enregistrer les paramètres. Réessayez."
+  },
+  "reloadNotice": {
+    "message": "Paramètres enregistrés. Actualisez la page pour appliquer les modifications."
+  },
+  "actionError": {
+    "message": "net19 n’a pas pu terminer cette action."
+  }
+}

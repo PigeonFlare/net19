@@ -1,8 +1,8 @@
 {
   "name": "net19",
-  "version": "0.27.8",
+  "version": "0.27.9",
   "private": true,
-  "description": "Bring back the classic 2019 design of Google, YouTube and 170+ other popular websites. Light and dark mode, free and private.",
+  "description": "Bring back the 2019 look of 170 sites, including Google and YouTube. Free and private, with light and dark modes.",
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",

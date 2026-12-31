@@ -1,0 +1,12 @@
+L’ancienne présentation de vos sites préférés vous manque ? Avec net19, 170 sites retrouvent leur apparence de 2019 tout en affichant les contenus d’aujourd’hui.
+
+Si les vidéos courtes envahissent votre fil d’actualité ou si vous préférez vous passer des résumés générés par l’IA, net19 masque ces rubriques sur les sites compatibles. Chaque site a son propre thème. Vous retrouvez ainsi vos repères pour lire la presse, faire vos achats ou prendre des nouvelles de vos proches.
+
+• Le thème s’applique dès l’ouverture de la page et suit le mode clair ou sombre de votre appareil.
+• Cliquez sur l’icône de net19 pour désactiver l’extension sur le site actuel ou sur tous les sites.
+• Les sites sans thème conservent leur apparence habituelle.
+
+net19 est une extension gratuite et open source. Les thèmes s’appliquent dans votre navigateur. Le développeur ne collecte pas vos données de navigation.
+
+Vous pouvez proposer un site ou signaler un problème sur GitHub.
+https://github.com/PigeonFlare/net19/issues

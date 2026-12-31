@@ -1,3 +1,4 @@
+import { locales, checkStore } from './store.mjs';
 import { zipSync } from 'fflate';
 import { readdir, readFile, mkdir, writeFile, rm } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
@@ -14,7 +15,12 @@ async function collect(directory, prefix = '') {
   }
 }
 await collect(root);
+for (const locale of locales) {
+  const path = `_locales/${locale}/messages.json`;
+  files[path] = new Uint8Array(await readFile(new URL(path, root)));
+}
 const manifest = JSON.parse(new TextDecoder().decode(files['manifest.json']));
+checkStore(manifest);
 const archive = zipSync(files, { level: 9, mtime: new Date(2000, 0, 1, 0, 0, 0) });
 const output = new URL(`../artifacts/net19-${manifest.version}.zip`, import.meta.url);
 await mkdir(new URL('../artifacts/', import.meta.url), { recursive: true });

@@ -1,0 +1,23 @@
+{
+  "extensionName": {
+    "message": "net19: o visual de 2019 do Google, do YouTube e de outros sites"
+  },
+  "summary": {
+    "message": "Volte ao visual de 2019 em 170 sites, como Google e YouTube. Grátis, com modos claro e escuro e sem coletar seus dados."
+  },
+  "support": {
+    "message": "Apoie o desenvolvimento"
+  },
+  "loadError": {
+    "message": "Não foi possível carregar as configurações. Abra o menu do net19 de novo."
+  },
+  "saveError": {
+    "message": "Não foi possível salvar as configurações. Tente de novo."
+  },
+  "reloadNotice": {
+    "message": "Configurações salvas. Recarregue a página para aplicar as alterações."
+  },
+  "actionError": {
+    "message": "O net19 não conseguiu concluir esta ação."
+  }
+}

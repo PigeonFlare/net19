@@ -15,6 +15,8 @@ A Chrome extension that shows popular websites as they looked in **2019**.
 
 ## Features
 
+- The popup follows Chrome’s language. It supports English, Spanish, Brazilian Portuguese, Japanese, German, French, Russian, Korean and Simplified Chinese. Other languages fall back to English.
+
 - net19 includes [170 site themes](src/themes.ts), including regional domains. Sites outside that list keep their usual appearance.
 - Your device sets light or dark mode. Photos and videos keep their original colors. On narrow screens, sites keep their mobile layouts.
 - Themes hide newer features such as AI summaries and short-video shelves. Wikipedia opens in its legacy skin. Reddit uses its own Classic and Card views.

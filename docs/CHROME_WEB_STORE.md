@@ -16,27 +16,23 @@ After pushing, check the GitHub Actions run for the exact commit. Confirm that t
 
 ## Listing
 
-The name and summary come from `manifest.json`; the store limits them to 75 and 132 characters. The listing is English-only on purpose. Every language a package declares in `_locales` gets its own description field in the dashboard, copied from the English one at the time, and those copies have to be kept clean by hand: 0.23.4 was rejected for keyword spam because nine of them still held an old description with a list of thirteen sites.
+The store uses the name and summary from [Chrome’s message catalogs](../_locales). The popup and its errors use the same catalogs. English is the fallback. Each language also has a separate long description in the dashboard. Uploading a ZIP does not refresh those fields.
 
-Keep site names out of lists. The store rejected 0.23.3 for keyword spam because the summary named seven sites and the description listed thirteen in a row. Name at most two or three sites in any one place, inside a normal sentence, and let the screenshots show the rest.
+| Language | Description |
+| --- | --- |
+| English | [en](store/en.txt) |
+| Spanish | [es](store/es.txt) |
+| Portuguese (Brazil) | [pt_BR](store/pt_BR.txt) |
+| Japanese | [ja](store/ja.txt) |
+| German | [de](store/de.txt) |
+| French | [fr](store/fr.txt) |
+| Russian | [ru](store/ru.txt) |
+| Korean | [ko](store/ko.txt) |
+| Simplified Chinese | [zh_CN](store/zh_CN.txt) |
 
-**Name:** net19: Old 2019 Layout for Google, YouTube, Reddit & More
-
-**Summary:** Bring back the classic 2019 design of Google, YouTube and 170+ other popular websites. Light and dark mode, free and private.
-
-**Description:**
-
-net19 brings the 2019 look back to 170 sites. It hides newer features such as AI summaries and short-video shelves. Pages still show today's content.
-
-• Follow your device's light or dark mode.
-• Keep the site's own mobile layout on narrow screens.
-• Turn off the theme for one site or switch off net19 everywhere.
-
-If a redesign breaks the layout, net19 can restore the site's layout or temporarily pause styling for that section.
-
-Themes run locally. Some load images or fonts, and Reddit menus can request community details and subscriptions from Reddit. The developer collects no browsing data. Source code and the privacy policy are on GitHub.
-
-Recommend a website or report an issue: https://github.com/PigeonFlare/net19/issues
+1. Edit the catalogs and descriptions together. Keep site names in natural sentences and avoid repeated names or lists. The store rejected 0.23.4 after nine localized fields retained an old list of thirteen sites.
+2. Compare each translation with the current English text. After review, run `node scripts/store.mjs es` for Spanish, substituting the locale codes you reviewed. The build and packager check each reviewed pair. Changing the English copy requires a new review of every translation.
+3. After uploading the ZIP, select every language in the dashboard. Compare the name, summary and full description with the files above. Replace stale or inherited descriptions. Save the draft, reload and read back all nine entries before submission. The local checks cannot see the dashboard.
 
 ## Disclosures
 

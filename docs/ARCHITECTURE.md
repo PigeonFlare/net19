@@ -6,6 +6,7 @@ net19 is a set of handmade themes and a service worker that registers them. It d
 
 | Path | What it is |
 | --- | --- |
+| `_locales/*/messages.json` | Chrome translates the extension name, summary, popup and errors. Long store descriptions live separately in `docs/store/`. |
 | `manifest.json`, `popup.html`, `ui.css`, `icons/` | the extension's static files |
 | `themes/<id>.css`, `themes/<id>.js` | one handmade theme per site |
 | `dist/` | everything `npm run build` generates, committed so the folder loads as is and never hand-edited: the scripts built from `src/` and `dist/themes/<id>.css`, compiled from `themes/<id>.css` with layout rules gated and structural `:has()` turned into markers, with their conditions in `dist/themes/<id>.has.js` (see below) |

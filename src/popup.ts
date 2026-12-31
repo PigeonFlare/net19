@@ -5,10 +5,12 @@ type State = { settings: Settings };
 
 async function send<T>(type: string, extra: object = {}): Promise<T> {
   const response = await chrome.runtime.sendMessage({ type, ...extra });
-  if (!response || response.error) throw new Error(response?.error || 'No response from the extension');
+  if (!response || response.error) throw new Error(response?.error || chrome.i18n.getMessage('actionError'));
   return response as T;
 }
 
+document.documentElement.lang = chrome.i18n.getMessage('@@ui_locale').replace('_', '-');
+document.querySelector('.donate')!.textContent = chrome.i18n.getMessage('support');
 const error = document.getElementById('error')!;
 const power = document.getElementById('power') as HTMLInputElement;
 const siteSwitch = document.getElementById('site-switch') as HTMLInputElement;
@@ -31,7 +33,7 @@ async function save(patch: Partial<Settings>): Promise<void> {
   try {
     settings = await send<Settings>('SETTINGS', { patch });
   } catch {
-    error.textContent = 'Couldn’t save settings. Try again.';
+    error.textContent = chrome.i18n.getMessage('saveError');
     error.hidden = false;
     return;
   } finally {
@@ -40,7 +42,7 @@ async function save(patch: Partial<Settings>): Promise<void> {
   if (tabId !== undefined && themedHere(settings) !== before) {
     try { await chrome.tabs.reload(tabId); }
     catch {
-      error.textContent = 'Settings saved. Reload the page to apply them.';
+      error.textContent = chrome.i18n.getMessage('reloadNotice');
       error.hidden = false;
     }
   }
@@ -81,4 +83,7 @@ void (async () => {
     document.getElementById('site-row')!.hidden = false;
   }
   paint();
-})().catch(() => { error.hidden = false; });
+})().catch(() => {
+  error.textContent = chrome.i18n.getMessage('loadError');
+  error.hidden = false;
+});

@@ -109,7 +109,7 @@ async function handle(message: unknown, sender: chrome.runtime.MessageSender): P
 }
 
 chrome.runtime.onMessage.addListener((message, sender, respond) => {
-  void handle(message, sender).then(respond, () => respond({ error: 'net19 could not complete this action.' }));
+  void handle(message, sender).then(respond, () => respond({ error: chrome.i18n.getMessage('actionError') }));
   return true;
 });
 chrome.runtime.onInstalled.addListener(({ reason }) => {

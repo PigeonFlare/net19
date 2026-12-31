@@ -1,6 +1,6 @@
 # net19 privacy policy
 
-Effective December 29, 2026. Applies to net19 0.27.8.
+Effective December 29, 2026. Applies to net19 0.27.9.
 
 net19 restyles 170 popular websites. The developer operates no server and collects no browsing history, account details, analytics or telemetry.
 

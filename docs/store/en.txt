@@ -1,0 +1,12 @@
+Miss the way your favorite sites used to look? net19 brings back the 2019 design of 170 websites while keeping today’s content.
+
+If short videos have taken over your feed or you’d rather skip AI summaries, net19 hides those sections on supported sites. Each site has its own theme, so you can browse the news, shop or catch up with friends in a familiar layout.
+
+• Themes load as the page opens and follow your device’s light or dark mode.
+• Click the net19 icon to turn it off for the current site or everywhere.
+• Sites without a theme stay just as they are.
+
+net19 is free and open source. The themes run in your browser. The developer doesn’t collect your browsing data.
+
+Suggest a site or report a problem on GitHub.
+https://github.com/PigeonFlare/net19/issues

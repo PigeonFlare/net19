@@ -1,0 +1,12 @@
+Vermisst du das frühere Aussehen deiner Lieblingsseiten? Mit net19 sehen 170 Websites wieder aus wie 2019. Die Inhalte bleiben aktuell.
+
+Wenn kurze Videos deinen Feed füllen oder du lieber auf KI-Zusammenfassungen verzichtest, blendet net19 diese Bereiche auf unterstützten Seiten aus. Jede Website hat ein eigenes Design. So kannst du in vertrauter Umgebung Nachrichten lesen, einkaufen oder nachsehen, was es bei deinen Freunden Neues gibt.
+
+• Das Design wird beim Öffnen der Seite geladen und übernimmt den hellen oder dunklen Modus deines Geräts.
+• Klicke auf das net19-Symbol, um die Erweiterung für die aktuelle Website oder für alle Websites auszuschalten.
+• Websites ohne eigenes net19-Design bleiben unverändert.
+
+net19 ist kostenlos und quelloffen. Die Designs werden direkt in deinem Browser angewendet. Der Entwickler erfasst keine Daten über dein Surfverhalten.
+
+Auf GitHub kannst du eine Website vorschlagen oder einen Fehler melden.
+https://github.com/PigeonFlare/net19/issues

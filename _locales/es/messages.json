@@ -1,0 +1,23 @@
+{
+  "extensionName": {
+    "message": "net19: el diseño de 2019 de Google, YouTube y otros sitios"
+  },
+  "summary": {
+    "message": "Recupera el diseño de 2019 en 170 sitios, como Google y YouTube. Gratis, con modo claro y oscuro y sin recopilar tus datos."
+  },
+  "support": {
+    "message": "Apoya el desarrollo de net19"
+  },
+  "loadError": {
+    "message": "No se pudo cargar la configuración. Vuelve a abrir el menú de net19."
+  },
+  "saveError": {
+    "message": "No se pudo guardar la configuración. Inténtalo de nuevo."
+  },
+  "reloadNotice": {
+    "message": "Configuración guardada. Recarga la página para aplicar los cambios."
+  },
+  "actionError": {
+    "message": "net19 no pudo completar esta acción."
+  }
+}

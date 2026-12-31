@@ -1,5 +1,5 @@
 import { chromium, expect, test, type BrowserContext, type Page, type Worker } from '@playwright/test';
-import { mkdir, readFile } from 'node:fs/promises';
+import { mkdir, readdir, readFile } from 'node:fs/promises';
 import sharp from 'sharp';
 import { resolve } from 'node:path';
 
@@ -494,6 +494,48 @@ test('the popup shows no site switch on a site without a theme', async () => {
   const popup = await popupFor('https://www.example.com/', tabId);
   await expect(popup.locator('#site-row')).toBeHidden();
   expect((await popup.locator('body').innerText()).split('\n').map(line => line.trim()).filter(Boolean)).toEqual(['net19', 'Support further development']);
+});
+
+test('localized popup errors fit at toolbar width', async () => {
+  for (const dir of await readdir('_locales', { withFileTypes: true })) {
+    if (!dir.isDirectory()) continue;
+    const locale = dir.name;
+    const messages = JSON.parse(await readFile(`_locales/${locale}/messages.json`, 'utf8'));
+    const popup = await context.newPage();
+    await popup.setViewportSize({ width: 260, height: 240 });
+    await popup.addInitScript(({ locale, messages }) => {
+      Object.assign(chrome.i18n, { getMessage: (key: string) => key === '@@ui_locale' ? locale : messages[key].message });
+      Object.assign(chrome.tabs, {
+        getCurrent: async () => undefined,
+        query: async () => [{ id: 1, url: 'https://www.youtube.com/' }],
+        reload: async () => { throw new Error(); },
+      });
+      let attempts = 0;
+      Object.assign(chrome.runtime, {
+        sendMessage: async ({ type }: { type: string }) => {
+          if (location.search === '?offline' || (type === 'SETTINGS' && !attempts++)) throw new Error();
+          const settings = { enabled: type === 'STATE', disabledHosts: [], pausedSites: [] };
+          return type === 'STATE' ? { settings } : settings;
+        },
+      });
+    }, { locale, messages });
+    const url = `chrome-extension://${extensionId}/popup.html`;
+    const check = async (key: string) => {
+      await expect(popup.getByRole('alert')).toHaveText(messages[key].message);
+      expect(await popup.locator('.row:visible').evaluateAll(rows => rows.every(r => r.scrollHeight <= r.clientHeight && r.scrollWidth <= r.clientWidth))).toBe(true);
+    };
+    await popup.goto(url + '?offline');
+    await expect(popup.locator('html')).toHaveAttribute('lang', locale.replace('_', '-'));
+    await expect(popup.locator('.donate')).toHaveText(messages.support.message);
+    await check('loadError');
+    await popup.goto(url);
+    await popup.locator('#power').click();
+    await check('saveError');
+    await expect(popup.locator('#power')).toBeChecked();
+    await popup.locator('#power').uncheck();
+    await check('reloadNotice');
+    await popup.close();
+  }
 });
 
 test('a compiled :has() condition follows the page before it paints, and a wiped marker comes back', async () => {

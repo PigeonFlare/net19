@@ -1,0 +1,23 @@
+{
+  "extensionName": {
+    "message": "net19：Google や YouTube を2019年のデザインに"
+  },
+  "summary": {
+    "message": "Google や YouTube など、170のサイトを2019年のデザインで表示します。ライトモードとダークモードに対応。無料で使え、閲覧データは収集しません。"
+  },
+  "support": {
+    "message": "net19 の開発を支援する"
+  },
+  "loadError": {
+    "message": "設定を読み込めませんでした。net19 のメニューを開き直してください。"
+  },
+  "saveError": {
+    "message": "設定を保存できませんでした。もう一度お試しください。"
+  },
+  "reloadNotice": {
+    "message": "設定を保存しました。ページを再読み込みすると変更が反映されます。"
+  },
+  "actionError": {
+    "message": "net19 でこの操作を完了できませんでした。"
+  }
+}
