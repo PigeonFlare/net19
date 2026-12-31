@@ -7,6 +7,7 @@ import { createRecolor } from './recolor.js';
   let canvas;
   const normal = value => {
     const text = String(value).trim().toLowerCase();
+    if (/^#[0-9a-f]{6}$/.test(text)) return text;
     if (!/^(#|rgb|hsl)/.test(text)) return null;
     canvas ||= document.createElement('canvas').getContext('2d');
     canvas.fillStyle = '#010203';
@@ -34,21 +35,23 @@ import { createRecolor } from './recolor.js';
   const hasMap = tables.light.size > 0 || tables.dark.size > 0;
   let sheet = null;
   let lastMode = '';
-  const siteValues = () => {
+  const siteValues = table => {
     if (sheet?.sheet) sheet.sheet.disabled = true;
-    const values = [];
+    const declared = new Map();
     const root = document.documentElement;
     for (const selector of ['html', 'body', ...(theme.scopes || [])]) {
       const node = selector === 'html' ? root : document.querySelector(selector);
       if (!node) continue;
       const style = getComputedStyle(node);
-      for (let i = 0; i < style.length; i++) {
+      for (let i = 0, count = style.length; i < count; i++) {
         const name = style[i];
-        if (name.charCodeAt(0) === 45 && name.charCodeAt(1) === 45) values.push([name, style.getPropertyValue(name)]);
+        if (!name.startsWith('--') || declared.has(name)) continue;
+        const to = table.get(normal(style.getPropertyValue(name)));
+        if (to) declared.set(name, to);
       }
     }
     if (sheet?.sheet) sheet.sheet.disabled = false;
-    return values;
+    return declared;
   };
   const device = matchMedia('(prefers-color-scheme: dark)');
   let recolor;
@@ -80,12 +83,11 @@ import { createRecolor } from './recolor.js';
     if (!hasMap || mode === lastMode && !force) return;
     lastMode = mode;
     const table = tables[mode];
-    const declared = new Map();
-    for (const [name, value] of siteValues()) {
-      if (declared.has(name)) continue;
-      const to = table.get(normal(value));
-      if (to) declared.set(name, to);
+    if (!table.size) {
+      if (sheet?.textContent) sheet.textContent = '';
+      return;
     }
+    const declared = siteValues(table);
     const body = [...declared].map(([name, to]) => `${name}:${to} !important`).join(';');
     const selectors = ['html:root', ...(theme.scopes || []).map(s => `html ${s}`)].join(',');
     if (!sheet) { sheet = document.createElement('style'); sheet.id = STYLE_ID; (document.head || root).append(sheet); }

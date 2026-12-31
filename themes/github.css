@@ -101,7 +101,9 @@ header.HeaderMktg nav li:has(> a[href$="/features/ai"], > a[href*="/copilot/"], 
 .UnderlineNav-item.selected::after, .UnderlineNav-item[aria-current]::after { display: none !important; }
 .UnderlineNav-item:hover { background: transparent; border-bottom-color: transparent !important; }
 
-[data-testid="latest-commit"] { color: var(--n19-text-2); }
+[data-testid="latest-commit"] { color: var(--n19-text-2); flex-wrap: wrap !important; }
+[data-testid="latest-commit"] > :first-child, [data-testid="latest-commit"] [data-testid="author-link"] { min-width: 0 !important; }
+[data-testid="latest-commit"] [data-testid="author-link"] a { overflow: hidden !important; text-overflow: ellipsis !important; }
 [class*="DirectoryContent-module__Box_3"], div:has(> [class*="LatestCommit-module__Box"]) { background: var(--n19-commit-bar) !important; border-color: var(--n19-commit-border) !important; border-radius: 3px 3px 0 0 !important; }
 table[aria-labelledby="folders-and-files"] { border-radius: 0 0 3px 3px !important; }
 table[aria-labelledby="folders-and-files"] thead, table[aria-labelledby="folders-and-files"] thead th { background: var(--n19-commit-bar) !important; border-color: var(--n19-commit-border) !important; }

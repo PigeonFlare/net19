@@ -118,7 +118,7 @@
       "note": "footer links present in 2019 (Docs is the 2019 Help link; Manage cookies / Do not share my personal information are the later names of the legal footer slot beside Terms and Privacy; GitHub on X is GitHub on Twitter)"
     },
     {
-      "match": "^(Code|Issues( [\\d,.k]+)?|Pull requests( [\\d,.k]+)?|Projects( \\d+)?|Wiki|Security( \\d+)?|Insights|Watch.*|Star.*|Fork.*|You must be signed in to fork a repository|Notifications|react|facebook|react\\.dev|https?://.+|Readme|MIT license|[\\d,.k]+ (Branches|Tags|Commits|stars|watching|forks)|main branch|[0-9a-f]{7,40} branch|Switch branches or tags|Go to file|Find file|Clone or download|Commit [0-9a-f]{7}|commits by .+|View all commits by .+|History|Raw|Blame|Copy path|README(\\.md)?|Branches|Tags)$",
+      "match": "^(Code|(?:Issues|Pull requests|Security)(?: ?\\d[\\d,.]*k?\\+?(?: \\(\\d[\\d,.]*k?\\+?\\))?)?|Projects( \\d+)?|Wiki|Insights|Watch.*|Star.*|Fork.*|You must be signed in to fork a repository|Notifications|react|facebook|react\\.dev|Visual Studio Code|code\\.visualstudio\\.com|https?://.+|Readme|MIT license|[\\d,.k]+ (Branches|Tags|Commits|stars|watching|forks)|main branch|[0-9a-f]{7,40} branch|Switch branches or tags|Go to file|Find file|Clone or download|Commit [0-9a-f]{7}|commits by .+|View all commits by .+|History|Raw|Blame|Copy path|README(\\.md)?|Branches|Tags)$",
       "in2019": true,
       "evidence": [
         "s4",
@@ -225,7 +225,7 @@
       "note": "required: repo tabs"
     },
     {
-      "match": "^(Issues( [\\d,.k]+)?)$",
+      "match": "^(Issues(?: ?\\d[\\d,.]*k?\\+?(?: \\(\\d[\\d,.]*k?\\+?\\))?)?)$",
       "in2019": true,
       "required": true,
       "pages": [
@@ -239,7 +239,7 @@
       "note": "required: repo tabs"
     },
     {
-      "match": "^(Pull requests( [\\d,.k]+)?)$",
+      "match": "^(Pull requests(?: ?\\d[\\d,.]*k?\\+?(?: \\(\\d[\\d,.]*k?\\+?\\))?)?)$",
       "in2019": true,
       "required": true,
       "pages": [

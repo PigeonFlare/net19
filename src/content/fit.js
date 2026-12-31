@@ -66,9 +66,8 @@
     const near = el.parentElement?.parentElement?.parentElement;
     return !(near && near !== document.body && near !== root && near.contains(top));
   };
-  const measure = (hitTest = false) => {
+  const measure = (found, hitTest = false) => {
     const width = innerWidth, height = innerHeight;
-    const found = document.querySelectorAll(PROBE);
     const stride = Math.max(1, Math.ceil(found.length / MAX_PROBED));
     let shown = 0, onScreen = 0, buried = 0, tested = 0;
     for (let i = 0; i < found.length; i += stride) {
@@ -140,21 +139,27 @@
   const compare = () => {
     const moved = scrollPositions();
     const wasSafe = root.hasAttribute(SAFE), wasBare = root.hasAttribute(BARE);
-    root.removeAttribute(SAFE);
-    root.removeAttribute(BARE);
-    const reveal = document.createElement('style');
-    reveal.textContent = '*::before,*::after{pointer-events:auto!important}';
-    (document.head || root).append(reveal);
-    const full = measure(true);
-    root.setAttribute(SAFE, '');
-    const safe = { ...measure(true), squeezed: squeezedNow() };
-    reveal.remove();
-    let bare = null;
-    if (mayOverHide(safe)) { root.setAttribute(BARE, ''); bare = { ...measure(), squeezed: squeezedNow() }; }
-    root.toggleAttribute(SAFE, wasSafe);
-    root.toggleAttribute(BARE, wasBare);
-    for (const [el, top, left] of moved) { el.scrollTop = top; el.scrollLeft = left; }
-    return { full, safe, bare, result: verdict(full, safe, bare) };
+    const probes = document.querySelectorAll(PROBE);
+    const reveal = new CSSStyleSheet();
+    reveal.replaceSync('*::before,*::after{pointer-events:auto!important}');
+    const sheets = document.adoptedStyleSheets;
+    try {
+      root.removeAttribute(SAFE);
+      root.removeAttribute(BARE);
+      sheets.push(reveal);
+      const full = measure(probes, true);
+      root.setAttribute(SAFE, '');
+      const safe = { ...measure(probes, true), squeezed: squeezedNow() };
+      sheets.pop();
+      let bare = null;
+      if (mayOverHide(safe)) { root.setAttribute(BARE, ''); bare = { ...measure(probes), squeezed: squeezedNow() }; }
+      return { full, safe, bare, result: verdict(full, safe, bare) };
+    } finally {
+      if (sheets.at(-1) === reveal) sheets.pop();
+      root.toggleAttribute(SAFE, wasSafe);
+      root.toggleAttribute(BARE, wasBare);
+      for (const [el, top, left] of moved) { el.scrollTop = top; el.scrollLeft = left; }
+    }
   };
 
   const judge = () => {

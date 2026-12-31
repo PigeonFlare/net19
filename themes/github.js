@@ -70,15 +70,15 @@ globalThis.net19Theme = {
     }
     return !!title;
   };
-  let currentBand, currentTabs;
+  let currentBand, currentTabs, positionChanged = false;
   const measureTabs = () => {
     if (!currentTabs?.isConnected || !currentBand?.isConnected) return;
     const parent = currentTabs.offsetParent;
     if (!parent || getComputedStyle(currentTabs).position !== 'absolute') return;
     const root = document.documentElement;
     const height = Math.ceil(currentTabs.getBoundingClientRect().height) + 'px';
-    if (root.style.getPropertyValue('--n19-tabs-height') !== height) root.style.setProperty('--n19-tabs-height', height);
     const top = currentBand.getBoundingClientRect().bottom - parent.getBoundingClientRect().top - parent.clientTop;
+    if (root.style.getPropertyValue('--n19-tabs-height') !== height) root.style.setProperty('--n19-tabs-height', height);
     if (root.style.getPropertyValue('--n19-tabs-top') !== top + 'px') root.style.setProperty('--n19-tabs-top', top + 'px');
   };
   const sizes = new ResizeObserver(measureTabs);
@@ -87,6 +87,7 @@ globalThis.net19Theme = {
     const band = tabs && document.querySelector('#repo-title-component')?.closest('[class*="PageLayout-Header-"], header:not(.GlobalNav)');
     if (band !== currentBand || tabs !== currentTabs) {
       sizes.disconnect();
+      positionChanged = false;
       currentBand?.removeAttribute('data-n19-repo-band');
       currentBand = band;
       currentTabs = tabs;
@@ -108,7 +109,7 @@ globalThis.net19Theme = {
       inner.append(icon(BOOK), owner, slash, repo); row.append(inner);
       tabs.before(row);
     } else if (own && (band || !tabs || !where || own.querySelector('[data-n19-repo]')?.getAttribute('href') !== `/${where.owner}/${where.repo}`)) own.remove();
-    measureTabs();
+    if (positionChanged) { positionChanged = false; measureTabs(); }
   };
   const globalNav = () => {
     const header = document.querySelector('header.GlobalNav');
@@ -167,6 +168,15 @@ globalThis.net19Theme = {
     }
   };
   const later = net19.frame(fix);
-  net19.onBody(() => { addEventListener('load', later, { once: true }); addEventListener('resize', later); document.fonts.ready.then(later); });
-  net19.watch(fix);
+  const reposition = () => { positionChanged = true; later(); };
+  net19.onBody(() => {
+    addEventListener('load', reposition, { once: true });
+    addEventListener('resize', reposition);
+    document.fonts.ready.then(reposition);
+    new MutationObserver(records => {
+      if (currentBand && records.some(({ target }) => currentBand.compareDocumentPosition(target) & Node.DOCUMENT_POSITION_PRECEDING)) positionChanged = true;
+      later();
+    }).observe(document.documentElement, { childList: true, subtree: true });
+    fix();
+  });
 })();

@@ -71,7 +71,7 @@ export function makeRecolor(target) {
   return { shift, gradient };
 }
 
-const SKIP = new Set(['IMG', 'VIDEO', 'CANVAS', 'IFRAME', 'EMBED', 'OBJECT', 'PICTURE', 'SOURCE', 'TRACK', 'SCRIPT', 'STYLE', 'LINK', 'META', 'NOSCRIPT', 'TEMPLATE', 'BR', 'WBR', 'HEAD', 'TITLE', 'image', 'foreignObject', 'mask', 'clipPath', 'defs', 'linearGradient', 'radialGradient', 'stop', 'filter', 'pattern', 'symbol']);
+const SKIP = new Set(['CANVAS', 'IFRAME', 'EMBED', 'OBJECT', 'SOURCE', 'TRACK', 'SCRIPT', 'STYLE', 'LINK', 'META', 'NOSCRIPT', 'TEMPLATE', 'BR', 'WBR', 'HEAD', 'TITLE', 'image', 'foreignObject', 'mask', 'clipPath', 'defs', 'linearGradient', 'radialGradient', 'stop', 'filter', 'pattern', 'symbol']);
 const SIDES = ['top', 'right', 'bottom', 'left'];
 const OBSERVE = { childList: true, subtree: true, attributes: true, attributeOldValue: true };
 const OWN = /^data-net19-(?:rc|glyph|plain|photo|reading|recolor|mode|pending|settling)$/;
@@ -85,7 +85,8 @@ export function createRecolor(theme) {
   const reveal = () => { clearTimeout(veil); veil = 0; root.removeAttribute(PENDING); };
   let settleTimer = 0;
   const settled = () => { clearTimeout(settleTimer); settleTimer = 0; root.removeAttribute(SETTLING); };
-  const inView = el => { const r = el.getBoundingClientRect(); return (r.width > 0 || r.height > 0) && r.bottom >= 0 && r.top <= innerHeight && r.right >= 0 && r.left <= innerWidth; };
+  const paintable = el => !SKIP.has(el.tagName) && !SKIP.has(el.localName) &&
+    (el.namespaceURI !== 'http://www.w3.org/2000/svg' || SHAPES.test(el.localName));
   const sheetsReady = () => { for (const link of document.querySelectorAll('link[rel~="stylesheet" i]')) if (!link.sheet && !link.disabled && (!link.media || matchMedia(link.media).matches)) return false; return true; };
   const roots = new Set();
   const closedRoot = globalThis.chrome?.dom?.openOrClosedShadowRoot;
@@ -287,7 +288,7 @@ export function createRecolor(theme) {
   let exact = new WeakSet(), partsOf = new WeakMap();
   const walk = (scope, visit) => {
     const inspect = el => {
-      visit(el);
+      if (paintable(el)) visit(el);
       const shadow = shadowOf(el);
       if (shadow) { adopt(shadow); walk(shadow, visit); }
     };
@@ -306,9 +307,7 @@ export function createRecolor(theme) {
   const read = el => {
     if (kept(el)) return [];
     if (el.tagName === 'IMG') { glyphWork.push([el, el.currentSrc || el.src]); pictureWork.push(el); return measure(el); }
-    if (el.tagName === 'VIDEO' || el.tagName === 'PICTURE') pictureWork.push(el);
-    if (SKIP.has(el.tagName) || SKIP.has(el.localName)) return null;
-    if (el.namespaceURI === 'http://www.w3.org/2000/svg' && !SHAPES.test(el.localName)) return null;
+    if (el.tagName === 'VIDEO' || el.tagName === 'PICTURE') { pictureWork.push(el); return null; }
     const cs = getComputedStyle(el);
     if (el.namespaceURI !== 'http://www.w3.org/2000/svg') {
       const m = /url\("?([^")]+)"?\)/.exec(cs.backgroundImage);
@@ -367,6 +366,11 @@ export function createRecolor(theme) {
     if (first && full && document.body) queue.clear();
     first = false;
     const visible = new Set();
+    const width = innerWidth, height = innerHeight;
+    const inView = el => {
+      const r = el.getBoundingClientRect();
+      return (r.width > 0 || r.height > 0) && r.bottom >= 0 && r.top <= height && r.right >= 0 && r.left <= width;
+    };
     const prioritize = el => {
       work.delete(el);
       if (!eager && document.body && inView(el)) { urgent.delete(el); visible.add(el); }
@@ -378,7 +382,7 @@ export function createRecolor(theme) {
     };
     for (const node of subtreeRoots(queue)) walk(node, inserted);
     for (const el of shallow) {
-      if (!el.isConnected) continue;
+      if (!el.isConnected || !paintable(el)) continue;
       exact.add(el);
       if (!visible.has(el) && !urgent.has(el)) prioritize(el);
     }
@@ -390,14 +394,17 @@ export function createRecolor(theme) {
       for (const node of subtreeRoots(below)) {
         if (queue.has(node)) continue;
         for (const el of node.querySelectorAll('*')) {
-          if (urgent.has(el) || visible.has(el) || work.has(el)) continue;
+          if (urgent.has(el) || visible.has(el) || work.has(el) || !paintable(el)) continue;
           if (!eager && document.body && inView(el)) visible.add(el);
           else work.add(el);
         }
       }
     }
     queue.clear(); shallow.clear(); below.clear();
-    if (document.body && eager) {
+    if (eager && work.size + urgent.size <= 400) {
+      for (const el of work) urgent.add(el);
+      work.clear();
+    } else if (document.body && eager) {
       for (const el of work) {
         if (!el.isConnected) work.delete(el);
         else if (inView(el)) { work.delete(el); visible.add(el); }
@@ -413,7 +420,7 @@ export function createRecolor(theme) {
     const settling = performance.now();
     while (visible.size && (eager ? performance.now() - started < budget : performance.now() - settling < 50)) settle(visible, eager ? 100 : 200);
     for (const el of visible) urgent.add(el);
-    while (urgent.size && performance.now() - started < budget) settle(urgent, 100);
+    while (urgent.size && performance.now() - started < budget) settle(urgent, eager ? 400 : 100);
     while (eager && work.size && performance.now() - started < budget) settle(work, 400);
     if (veil && !urgent.size && document.body && sheetsReady()) reveal();
     if (settleTimer && !urgent.size) settled();

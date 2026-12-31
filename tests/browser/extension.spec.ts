@@ -260,6 +260,32 @@ const REDESIGN = (broken: boolean) => `<!doctype html><html><head><meta charset=
   `</head><body><header><a href="/">Home</a></header><ytd-reel-shelf-renderer id="shorts"><a href="/shorts/x">Shorts</a></ytd-reel-shelf-renderer><main id="feed">${Array.from({ length: 24 }, (_, i) => `<p><a href="/v${i}">Video ${i}</a></p>`).join('')}</main></body></html>`;
 const fitRecords = () => worker.evaluate(async () => Object.keys((await chrome.storage.local.get('net19-fit'))['net19-fit'] || {}));
 
+test('the layout check avoids head mutations and checks each page in the same section', async () => {
+  await context.route('https://www.youtube.com/watch?*', route => route.fulfill({
+    contentType: 'text/html', body: REDESIGN(route.request().url().endsWith('broken')),
+  }));
+  const page = await open('https://www.youtube.com/watch?v=good');
+  const verify = async (result: RegExp) => {
+    await expect(page.locator('html')).toHaveAttribute('data-net19-mode', 'dark');
+    const changes = await page.evaluate(async () => {
+      let count = 0;
+      const observer = new MutationObserver(records => { count += records.length; });
+      observer.observe(document.head, { childList: true });
+      document.dispatchEvent(new CustomEvent('net19-fit-check'));
+      await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
+      count += observer.takeRecords().length;
+      observer.disconnect();
+      return count;
+    });
+    await expect(page.locator('html')).toHaveAttribute('data-n19-fit', result);
+    expect(changes).toBe(0);
+    await expect(page.locator('#feed a').first()).toBeVisible();
+  };
+  await verify(/^fit /);
+  await page.goto('https://www.youtube.com/watch?v=broken');
+  await verify(/^unfit /);
+});
+
 test('a theme that stops fitting a redesigned page steps back to its safe layer, with post-2019 features still hidden, then recovers once it fits again', async () => {
   let broken = true;
   await context.route('https://www.youtube.com/redesign', route => route.fulfill({ contentType: 'text/html', body: REDESIGN(broken) }));
@@ -638,6 +664,45 @@ async function headerPage(url: string, body: string, colorScheme: 'light' | 'dar
   return page;
 }
 
+test('GitHub skips tab measurements for unrelated updates and skips unmapped palettes', async () => {
+  const url = 'https://github.com/example/project';
+  const page = await context.newPage();
+  await page.route(url, route => route.fulfill({ contentType: 'text/html', body: `<!doctype html>
+    <html data-color-mode="auto" data-dark-theme="dark" data-light-theme="light">
+    <style>:root { --project-color: #1f2328 }</style><body>
+    <header class="GlobalNav"><nav aria-label="Repository"><a href="/example/project">Code</a></nav></header>
+    <main><header><div id="repo-title-component"><div>Project</div></div></header><section></section></main></body></html>` }));
+  await page.goto(url);
+  const root = page.locator('html');
+  const color = () => root.evaluate(el => getComputedStyle(el).getPropertyValue('--project-color').trim());
+  await page.emulateMedia({ colorScheme: 'light' });
+  await expect.poll(color).toBe('#24292e');
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await expect.poll(color).toBe('#1f2328');
+  const reads = await worker.evaluate(async url => {
+    const [tab] = await chrome.tabs.query({ url });
+    const [probe] = await chrome.scripting.executeScript({
+      target: { tabId: tab.id! },
+      func: async () => {
+        const tabs = document.querySelector<HTMLElement>('nav[aria-label="Repository"]')!;
+        const section = document.querySelector('section')!;
+        const parent = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'offsetParent')!.get!;
+        let count = 0;
+        Object.defineProperty(tabs, 'offsetParent', { configurable: true, get() { count++; return parent.call(tabs); } });
+        for (let n = 0; n < 8; n++) {
+          section.append(document.createElement('div'));
+          await new Promise(requestAnimationFrame);
+        }
+        await new Promise(requestAnimationFrame);
+        Reflect.deleteProperty(tabs, 'offsetParent');
+        return count;
+      },
+    });
+    return probe.result;
+  }, url);
+  expect(reads).toBe(0);
+});
+
 for (const mode of ['light', 'dark'] as const) {
   test(`repository header keeps tabs below the title and actions in ${mode} mode`, async ({}, info) => {
     const page = await headerPage('https://github.com/microsoft/vscode', `<!doctype html><html lang="en"><body style="margin:0">
@@ -645,7 +710,17 @@ for (const mode of ['light', 'dark'] as const) {
       <nav aria-label="Repository" style="height:48px"><a href="/microsoft/vscode">Code</a></nav></header>
       <main><header class="prc-PageLayout-Header-test"><div style="display:flex;justify-content:space-between;flex-wrap:wrap">
       <div id="repo-title-component"><div><span><strong><a href="/microsoft/vscode">vscode</a></strong></span></div></div>
-      <div id="actions"><button>Watch</button><button>Fork</button><button>Star</button></div></div></header></main></body></html>`, mode);
+      <div id="actions"><button>Watch</button><button>Fork</button><button>Star</button></div></div></header>
+      <div style="display:flex;width:480px">
+        <div data-testid="latest-commit" style="display:flex;min-width:0;flex:1;gap:8px">
+          <div style="display:flex;white-space:nowrap">
+            <div data-testid="author-link" style="display:flex"><a href="?author=a">First contributor (first-contributor)</a></div>
+            <div data-testid="author-link" style="display:flex"><a href="?author=b">Second contributor (second-contributor)</a></div>
+          </div>
+          <div><button>Commit checks</button></div>
+        </div>
+        <a href="commits" style="width:180px">Commit history</a>
+      </div></main></body></html>`, mode);
     const tabs = page.locator('header.GlobalNav nav[aria-label="Repository"]');
     const title = page.locator('#repo-title-component');
     await expect(title).toBeVisible();
@@ -673,6 +748,20 @@ for (const mode of ['light', 'dark'] as const) {
       }
     }
     if (!liveHeaders) {
+      const authors = page.locator('[data-testid="author-link"] a');
+      await expect(authors).toHaveCount(2);
+      for (const link of await authors.all()) await link.click({ trial: true });
+      await page.getByRole('button', { name: 'Commit checks' }).click({ trial: true });
+      const start = (await tabs.boundingBox())!.y;
+      await page.locator('main').evaluate(main => {
+        const banner = document.createElement('div');
+        banner.id = 'notice';
+        banner.style.height = '48px';
+        main.prepend(banner);
+      });
+      await expect.poll(async () => (await tabs.boundingBox())!.y).toBe(start + 48);
+      await page.locator('#notice').evaluate(el => el.remove());
+      await expect.poll(async () => (await tabs.boundingBox())!.y).toBe(start);
       const checks = await readFile('scripts/audit/page-checks.js', 'utf8');
       const collisions = () => page.evaluate(`(() => { ${checks}; return net19Layout().collide.filter(c => c.detail.startsWith('navigation overlaps')); })()`);
       expect(await collisions()).toEqual([]);
